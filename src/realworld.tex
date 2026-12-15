@@ -333,16 +333,16 @@ Sch\"onbrunner Schlo\ss, \.Z\'o\l\'c
   \caption{Accents and Special Characters.}\label{accents}
   \begin{tabular}{@{}*3{ll@{\qquad}}ll@{}}
     \toprule
-    Code         & Result       & Code          & Result       & Code & Result    & Code & Result \\
+    Code         & Result       & Code          & Result       & Code      & Result & Code & Result \\
     \midrule
-    \mstA{\`o}   & \mstA{\'o}   & \mstA{\^o}    & \mstA{\~o}                                      \\
-    \mstA{\=o}   & \mstA{\.o}   & \mstA{\"o}    & \mstB{\c}{c}                                    \\[6pt]
-    \mstB{\u}{o} & \mstB{\v}{o} & \mstB{\H}{o}  & \mstB{\k}{a}                                    \\
-    \mstB{\d}{o} & \mstB{\b}{o} & \mstB{\t}{oo} & \mstB{\r}{o}                                    \\[6pt]
-    \mstA{\oe}   & \mstA{\OE}   & \mstA{\ae}    & \mstA{\AE}                                      \\
-    \mstA{\aa}   & \mstA{\AA}   &               &              &      &                           \\[6pt]
-    \mstA{\o}    & \mstA{\O}    & \mstA{\l}     & \mstA{\L}                                       \\
-    \mstA{\i}    & \mstA{\j}    & \verb|!`|     & !`    & \verb|?`| &  ?`                         \\ %chktex 26
+    \mstA{\`o}   & \mstA{\'o}   & \mstA{\^o}    & \mstA{\~o}                                        \\
+    \mstA{\=o}   & \mstA{\.o}   & \mstA{\"o}    & \mstB{\c}{c}                                      \\[6pt]
+    \mstB{\u}{o} & \mstB{\v}{o} & \mstB{\H}{o}  & \mstB{\k}{a}                                      \\
+    \mstB{\d}{o} & \mstB{\b}{o} & \mstB{\t}{oo} & \mstB{\r}{o}                                      \\[6pt]
+    \mstA{\oe}   & \mstA{\OE}   & \mstA{\ae}    & \mstA{\AE}                                        \\
+    \mstA{\aa}   & \mstA{\AA}   &               &              &           &                        \\[6pt]
+    \mstA{\o}    & \mstA{\O}    & \mstA{\l}     & \mstA{\L}                                         \\
+    \mstA{\i}    & \mstA{\j}    & \verb|!`|     & !`           & \verb|?`| & ?`                     \\ %chktex 26
     \bottomrule
   \end{tabular}%
   \index{dotless \i{} and \j}\index{Scandinavian letters}%
@@ -404,7 +404,7 @@ via a BCP-47 tag, since environment names cannot contain the
 \enquote*{\texttt{-}} symbol.
 \begin{example}
 \year=3022 \month=1 \day=19 %!hide
-\begin{lang}{de-AT}
+\begin{lang}{de-DE}
   Heute ist nicht \today.
 \end{lang}
 \end{example}
@@ -2627,7 +2627,7 @@ command in the document body to insert the contents of another file named
 the material input from \emph{filename.tex}.
 
 The second command can be used in the preamble. It allows you to
-instruct \LaTeX{} to only input some of the \mintinline{latex}|\include|d % chktex 27
+instruct \LaTeX{} to only input some of the \texttt{\textbackslash{}include}d
 files.
 \begin{lscommand}
   \csi{includeonly}[{{«\bs carg{filename}», «\bs carg{filename}», ...}}: c]

@@ -30,7 +30,7 @@ the document yourself you will need reasonably recent versions (mine are listed
 in the parentheses) of the following programs:
 
 - `TeXLive` (`2022`, `full`)
-- `git` (`2.36.1`)
+- `gpygments36.1`)
 - `GNU make` (`4.3`)
 - `pygments` (`2.12.0`)
 
@@ -53,6 +53,25 @@ because `pygments` and example cache need to build. Subsequent runs should be
 significantly faster.
 
 The current development builds are also available on [Actions][ci-url] page.
+
+## Persian edition
+
+This fork carries a Persian translation of lshort 7.x in [`persian/`](persian/),
+updated from the old 4.26 translation. It is built with XeLaTeX and the
+`xepersian` package (tested with TeX Live 2026, `xepersian` 26.01.01), reusing
+the images, examples and bibliography from `src/`. Unlike the English build it
+needs no `pygments`; `minted` is replaced by `listings`.
+
+Requirements: `xelatex`, `lualatex` (compiles the standalone examples), `biber`,
+`makeindex`, GNU make, and a Persian font (XB Niloofar, Vazirmatn or Amiri).
+
+```sh
+make persian   # writes lshort-persian.pdf, build files go to pdfbuild-fa/
+```
+
+Files in `persian/` override those in `src/`; a chapter missing there silently
+falls back to English. See [`persian/STATUS.md`](persian/STATUS.md) for the
+translation status, engineering differences and known limitations.
 
 ## Contributing
 

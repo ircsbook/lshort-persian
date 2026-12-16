@@ -15,26 +15,34 @@ permissions:
 jobs:
   build:
     name: Build PDFs
-    runs-on: ubuntu-latest
-    container: ghcr.io/xu-cheng/texlive-full:latest
-
+    # Distro TeX Live (no tlmgr), same approach as the working quran.sty workflow.
+    runs-on: ubuntu-26.04
     steps:
-      - name: Install tools
-        run: |
-          tlmgr update --self
-          tlmgr install hyphen-french hyph-utf8 hyphen-german
-          luaotfload-tool --update
-          apk add make git py3-pygments
-
-      - name: Checkout the repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           submodules: recursive
+
+      - name: Install TeX Live and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            texlive-xetex texlive-luatex texlive-latex-extra \
+            texlive-lang-arabic texlive-lang-other texlive-lang-german \
+            texlive-lang-french texlive-lang-european texlive-bibtex-extra \
+            texlive-science texlive-pictures texlive-plain-generic \
+            texlive-fonts-recommended texlive-fonts-extra \
+            biber python3-pygments make \
+            fonts-hosny-amiri fonts-vazirmatn
+
+      - name: Check TeX Live version
+        run: |
+          xelatex --version
+          lualatex --version
 
       - name: Build English edition
         run: make all
 
-      # Persian text font: XB Niloofar -> Vazirmatn -> Amiri (shipped with TeX Live).
+      # Persian text font: XB Niloofar -> Vazirmatn -> Amiri (lshort.sty).
       - name: Build Persian edition
         run: make persian
 

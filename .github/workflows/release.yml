@@ -21,6 +21,7 @@ jobs:
     steps:
       - name: Install tools
         run: |
+          tlmgr update --self
           tlmgr install hyphen-french hyph-utf8 hyphen-german
           luaotfload-tool --update
           apk add make git py3-pygments

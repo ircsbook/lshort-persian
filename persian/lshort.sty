@@ -390,22 +390,8 @@
 {\clearpage\if@twoside \ifodd\c@page\else
       \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
 
-% section titles should be raggright ... since
-% this is not a trivial change I have to repeat the definitions here ...
-% taken from book.cls
-
-\renewcommand\section{\@startsection {section}{1}{\z@}%
-  {-3.5ex \@plus -1ex \@minus -.2ex}%
-  {2.3ex \@plus.2ex}%
-  {\raggedright\normalfont\Large\bfseries}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {-3.25ex\@plus -1ex \@minus -.2ex}%
-  {1.5ex \@plus .2ex}%
-  {\raggedright\normalfont\large\bfseries}}
-\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
-  {-3.25ex\@plus -1ex \@minus -.2ex}%
-  {1.5ex \@plus .2ex}%
-  {\raggedright\normalfont\normalsize\bfseries}}
+% Section titles: keep the book.cls defaults; xepersian/bidi aligns them
+% to the right in RTL (the old \raggedright overrides forced them left).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Persian (xepersian) setup; this must come after all the other packages.

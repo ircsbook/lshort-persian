@@ -1,0 +1,58 @@
+name: Release
+
+# Builds the English (lshort*.pdf) and Persian (lshort-persian.pdf) editions.
+# Runs on a pushed version tag (and attaches the PDFs to a GitHub release),
+# or manually from the Actions tab (PDFs are kept as a workflow artifact).
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build PDFs
+    runs-on: ubuntu-latest
+    container: ghcr.io/xu-cheng/texlive-full:latest
+
+    steps:
+      - name: Install tools
+        run: |
+          tlmgr install hyphen-french hyph-utf8 hyphen-german
+          luaotfload-tool --update
+          apk add make git py3-pygments
+
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build English edition
+        run: make all
+
+      # Persian text font: XB Niloofar -> Vazirmatn -> Amiri (shipped with TeX Live).
+      - name: Build Persian edition
+        run: make persian
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: |
+            lshort.pdf
+            lshort-letter.pdf
+            lshort-a5.pdf
+            lshort-persian.pdf
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            lshort.pdf
+            lshort-letter.pdf
+            lshort-a5.pdf
+            lshort-persian.pdf

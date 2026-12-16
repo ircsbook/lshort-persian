@@ -1,0 +1,986 @@
+% Persian translation of ../src/spec.tex
+% !TEX root = ./lshort.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contents: Specialities of the LaTeX system
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{ویژگی‌های خاص}\label{specialities}
+\begin{intro}
+  هنگام گردآوری یک نوشتار بزرگ، \LaTeX{} با برخی ویژگی‌های خاص مانند تولید نمایه،
+  پیوند خودکار به صفحه‌های مربوط و چیزهای دیگر کمک می‌کند. شرح بسیار کامل‌تری از ویژگی‌ها
+  و افزونه‌هایی که با \LaTeX{} ممکن است را در {\normalfont\manual{}} و
+  {\normalfont\companion} می‌توان یافت.
+\end{intro}
+
+\section{نمایه‌سازی}\label{sec:indexing}
+یکی از ویژگی‌های بسیار مفید بسیاری از کتاب‌ها \wi{نمایه}ٔ آن‌ها است. با \LaTeX{} و
+برنامهٔ پشتیبان \lr{\texttt{makeindex}}\footnote{در سامانه‌هایی که الزاماً نام پرونده‌های
+  بلندتر از ۸ نویسه را پشتیبانی نمی‌کنند، ممکن است این برنامه \lr{\texttt{makeidx}}
+  نامیده شود.} می‌توان نمایه را به‌آسانی تولید کرد. این مقدمه فقط فرمان‌های پایهٔ تولید
+نمایه را شرح می‌دهد. برای دیدی عمیق‌تر به \companion{} مراجعه کنید.\index{makeindex
+  program}\index{makeidx package}
+
+برای فعال‌کردن قابلیت نمایه‌سازی \LaTeX{}، بستهٔ \pai{makeidx} باید در مقدمه با
+\begin{lscommand}
+  \mintinline{latex}|\usepackage{makeidx}|
+\end{lscommand}
+\noindent بارگذاری شود و فرمان‌های ویژهٔ نمایه‌سازی باید با گذاشتن فرمان
+\begin{lscommand}
+  \csi{makeindex}
+\end{lscommand}
+\noindent در مقدمه فعال شوند.
+
+محتوای نمایه با فرمان‌های
+\begin{lscommand}
+  \csi{index}[\{\carg{key}@\carg{formatted entry}\}: c]
+\end{lscommand}
+\noindent مشخص می‌شود، که در آن \carg{formatted entry} در نمایه ظاهر می‌شود و \carg{key}
+برای مرتب‌سازی به کار می‌رود. \carg{formatted entry} اختیاری است. اگر نباشد از \carg{key}
+استفاده می‌شود. فرمان‌های نمایه را در نقطه‌هایی از متن وارد می‌کنید که می‌خواهید مدخل‌های
+نهایی نمایه به آن‌ها اشاره کنند. \autoref{index} نحو را با چند مثال شرح می‌دهد.
+
+\begin{table}[!tp]
+  \centering
+  \caption{نمونه‌هایی از نحو کلید نمایه.}\label{index}
+  \begin{latin}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Code                                   & Entry                 & Explanation            \\
+    \midrule
+    \rule{0pt}{1.05em}\verb|\index{hello}| & hello, 1              & Plain entry            \\
+    \verb|\index{hello!Peter}|             & \hspace*{2ex}Peter, 3 & Subentry under `hello' \\
+    \verb|\index{Sam@\emph{Sam}}|          & \emph{Sam}, 2         & Formatted entry        \\
+    \verb|\index{Kaese@\emph{K\"ase}}|     & \emph{K\"ase}, 33     & Formatted entry        \\
+    \verb.\index{ecole@\'ecole}.           & \'ecole, 4            & Formatted entry        \\
+    \verb.\index{Jenny|emph}.              & Jenny, \emph{3}       & Formatted page number  \\
+    \verb.\index{Joe@\emph{Joe}|emph}.     & \emph{Joe}, \emph{5}  & Formatted page number  \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+وقتی پروندهٔ ورودی با \LaTeX{} پردازش می‌شود، هر فرمان \verb|\index| یک مدخل نمایهٔ مناسب
+را همراه با شمارهٔ صفحهٔ جاری در پروندهٔ ویژه‌ای می‌نویسد. این پرونده همان نام پروندهٔ ورودی
+\LaTeX{} را دارد، اما با پسوند متفاوت (\verb|.idx|). این پروندهٔ \eei{.idx} را سپس می‌توان
+با برنامهٔ \lr{\texttt{makeindex}} پردازش کرد:
+\begin{lscommand}
+  \texttt{makeindex} \emph{filename}
+\end{lscommand}
+
+برنامهٔ \lr{\texttt{makeindex}} نمایهٔ مرتب‌شده‌ای با همان نام پایهٔ پرونده تولید می‌کند، اما
+این بار با پسوند \eei{.ind}. اگر اکنون پروندهٔ ورودی \LaTeX{} دوباره پردازش شود، این نمایهٔ
+مرتب‌شده در نقطه‌ای از نوشتار گنجانده می‌شود که \LaTeX{}
+\begin{lscommand}
+  \csi{printindex}
+\end{lscommand}
+را بیابد.
+
+بستهٔ \pai{showidx} که با \LaTeX{} همراه است همهٔ مدخل‌های نمایه را در حاشیهٔ متن چاپ
+می‌کند. این برای تصحیح نوشتار و بررسی نمایه بسیار مفید است. مطمئن شوید بسته را پس از بستهٔ
+\pai{hyperref} بارگذاری کنید.
+
+توجه کنید که فرمان \csi{index} اگر با دقت به کار نرود می‌تواند بر طرح‌بندی شما اثر بگذارد.
+
+\begin{chktexignore}
+  \begin{example}
+My Word \index{Word}. As opposed
+to Word\index{Word}. Note the
+position of the full stop.
+\end{example}
+\end{chktexignore}
+
+توجه کنید که \lr{\texttt{makeindex}} از نویسه‌های بیرون از دامنهٔ اسکی چیزی نمی‌داند. برای
+اینکه مرتب‌سازی درست باشد، از نویسهٔ \verb|@| استفاده کنید، همان‌طور که در مثال‌های
+\lr{K\"ase} و \lr{\'ecole} بالا نشان داده شد. (برای مدخل‌های فارسی، که \lr{makeindex}
+ترتیب الفبایی فارسی را نمی‌شناسد، همین ترفند را با کلید مرتب‌سازی لاتین یا با برنامه‌ای
+مانند \lr{\texttt{xindy}} به کار ببرید.)
+
+\section{نصب بسته‌های اضافی}\label{sec:Packages}
+
+بیشتر نصب‌های \LaTeX{} با مجموعهٔ بزرگی از بسته‌های سبک از پیش نصب‌شده می‌آیند، اما بسیاری
+بیشتر در اینترنت در دسترس‌اند. مکان اصلی جست‌وجوی بسته‌های سبک در اینترنت CTAN است
+(\lr{\url{http://www.ctan.org/}}).
+
+بسته‌هایی مانند \pai{geometry}، \pai{hyphenat} و بسیاری دیگر معمولاً از دو پرونده ساخته
+شده‌اند: پرونده‌ای با پسوند \lr{\texttt{.ins}} و دیگری با پسوند \lr{\texttt{.dtx}}.
+اغلب پروندهٔ \lr{\texttt{readme.txt}} هم با شرح کوتاهی از بسته هست. البته باید اول این
+پرونده را بخوانید.
+
+در هر صورت، وقتی پرونده‌های بسته را روی ماشینتان کپی کردید، هنوز باید آن‌ها را به‌گونه‌ای
+پردازش کنید که (الف) توزیع \TeX{} شما را از بستهٔ سبک جدید آگاه کند، و (ب) مستندات را
+در اختیارتان بگذارد. بخش اول چنین انجام می‌شود:
+
+\begin{enumerate}
+  \item \LaTeX{} را روی پروندهٔ \lr{\texttt{.ins}} اجرا کنید. این یک پروندهٔ \eei{.sty}
+        استخراج می‌کند.
+  \item پروندهٔ \eei{.sty} را به جایی ببرید که توزیع شما بتواند آن را بیابد. معمولاً این
+        زیرپوشهٔ \lr{\texttt{\ldots/\emph{localtexmf}/tex/latex}} است (کاربران ویندوز
+        می‌توانند جهت اسلش‌ها را تغییر دهند).
+  \item پایگاه دادهٔ نام پرونده‌های توزیع خود را تازه‌سازی کنید. فرمان به توزیع
+        \LaTeX{} شما بستگی دارد:
+        \lr{\TeXLive{}} --- \lr{\texttt{texhash}}؛ web2c --- \lr{\texttt{maktexlsr}}؛
+        \lr{MiK\TeX{}} --- \lr{\texttt{initexmf -{}-update-fndb}} یا از رابط گرافیکی
+        استفاده کنید.
+\end{enumerate}
+
+\noindent اکنون مستندات را از پروندهٔ \lr{\texttt{.dtx}} استخراج کنید:
+
+\begin{enumerate}
+  \item \hologo{XeLaTeX} را روی پروندهٔ \lr{\texttt{.dtx}} اجرا کنید. این یک پروندهٔ
+        \lr{\texttt{.pdf}} تولید می‌کند. توجه کنید که ممکن است لازم باشد
+        \hologo{XeLaTeX} را چند بار اجرا کنید تا ارجاع‌های متقابل درست شوند.
+  \item بررسی کنید آیا \LaTeX{} در میان پرونده‌های مختلفی که اکنون دارید پروندهٔ
+        \lr{\texttt{.idx}} تولید کرده است. اگر این پرونده را نمی‌بینید، مستندات نمایه
+        ندارد. با مرحلهٔ~\ref{step:final} ادامه دهید.
+  \item برای تولید نمایه، موارد زیر را تایپ کنید:\\
+        \fbox{\lr{\texttt{makeindex -s gind.ist \textit{name}}}}\\
+        (که در آن \lr{\textit{name}} نام پروندهٔ اصلی بدون هیچ پسوندی است).
+  \item \LaTeX{} را یک بار دیگر روی پروندهٔ \lr{\texttt{.dtx}} اجرا کنید.\label{step:next}
+
+  \item آخر اما نه کم‌اهمیت‌تر، برای افزایش لذت مطالعه یک پروندهٔ \lr{\texttt{.ps}} یا
+        \lr{\texttt{.pdf}} بسازید.\label{step:final}
+
+\end{enumerate}
+
+گاهی خواهید دید پروندهٔ \lr{\texttt{.glo}} (واژه‌نامه) تولید شده است. فرمان زیر را میان
+مرحلهٔ~\ref{step:next} و~\ref{step:final} اجرا کنید:
+
+\noindent\lr{\texttt{makeindex -s gglo.ist -o \textit{name}.gls \textit{name}.glo}}
+
+\noindent مطمئن شوید پیش از رفتن به مرحلهٔ~\ref{step:final} \LaTeX{} را یک بار دیگر
+روی پروندهٔ \lr{\texttt{.dtx}} اجرا کنید.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contents: Chapter on pdfLaTeX
+% French original by Daniel Flipo 14/07/2004
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\LaTeX{} و \lr{PDF}}\label{sec:pdftex}\index{PDF}
+\begingroup
+\LshortExampleSetup{hide_hyperref=false}
+
+نخستین انتشار \TeX{} نزدیک به ۱۶ سال پیش از قالب \lr{PDF} بود. پرونده‌های خروجی اصلی
+آن---\eei{.dvi}ها---فقط برای چاپ در نظر گرفته شده بودند. امروزه بسیاری از نوشتارها هرگز
+یا به‌ندرت چاپ می‌شوند و مستقیم روی صفحهٔ نمایش خوانده می‌شوند. قالب \lr{PDF} بهبودهای
+فراوانی برای مشاهدهٔ چنین نوشتارهایی دارد که در \LaTeX{} هسته پیاده‌سازی نشده‌اند. این‌ها
+از طریق بستهٔ \pai*{hyperref} در دسترس‌اند.
+
+\subsection{پیوندهای ابرمتنی}\label{hyperlinks}
+
+پیوندهای ابرمتنی برای پریدن سریع در نوشتار به کار می‌روند. نمونهٔ اصلی استفاده از آن‌ها
+فهرست مطالب است، لازم نیست دستی تا صفحه‌ای مشخص پیمایش کنید---فقط روی فصلی کلیک کنید و
+بی‌درنگ به آنجا منتقل می‌شوید. پیش‌تر می‌دانید که فهرست مطالب را می‌توان با فرمان
+\csi{tableofcontents} حروف‌چینی کرد، اما پیوند ابرمتنی ندارد.
+
+خوشبختانه فرایند به‌روزرسانی نوشتارتان بسیار آسان است: فقط
+\mintinline{latex}|\usepackage{hyperref}| را به‌عنوان \emph{آخرین} بستهٔ بارگذاری‌شده در
+مقدمه‌تان بیفزایید. این کار فرمان‌های درونی \LaTeX{} را بازتعریف می‌کند تا پیوند ابرمتنی
+تولید کنند.
+\begin{example}
+%!hidebegin
+\hypersetup{
+  hidelinks,
+  pdfborder=0 0 1,
+}
+%!showbegin !hideend
+% In preamble
+\usepackage{hyperref}
+%!showend !hide
+% ...
+The reference to this section
+now looks like that:\footnote{
+  Footnotes are also
+  made into hyperlinks.}
+Section~\ref{hyperlinks} is
+on page~\pageref{hyperlinks}.
+The hyperref bibliographic
+entry is~\cite{pack:hyperref}.
+\end{example}
+پیوندها به‌طور پیش‌فرض با یک کادر قرمز اطرافشان علامت‌گذاری می‌شوند. این کادر فقط هنگام
+مشاهدهٔ نوشتار روی صفحه دیده می‌شود و چاپ نخواهد شد. با این حال کادرها نسبتاً زشت‌اند، پس
+ممکن است بخواهید هنگام بارگذاری بسته گزینهٔ \cargv{colorlinks} را بیفزایید.
+\begin{example}
+%!showbegin !hide
+% In preamble
+\usepackage[
+  colorlinks
+]{hyperref}
+%!showend !hide
+% ...
+The reference to this section
+now looks like that:
+Section~\ref{hyperlinks} is
+on page~\pageref{hyperlinks}.
+\end{example}
+این همان گزینه‌ای است که در سرتاسر این کتابچه به کار رفته و در مثال‌های بعدی فرض می‌شود.
+هرچند این پیوندها را از نظر دیداری جذاب‌تر می‌کند، عیب آن این است که پیوندهای رنگی چاپ
+خواهند شد. برای جمع هر دو مزیت می‌توانید بستهٔ \pai*{ocgx2} را با گزینهٔ
+\cargv{ocgcolorlinks} این‌گونه به کار ببرید
+\begin{code}
+\begin{minted}{latex}
+\usepackage{hyperref}
+\usepackage[ocglinks]{ocgx2}
+\end{minted}
+\end{code}
+اما هشدار داده می‌شود که نمایشگرهای \lr{PDF} محبوب آن را خوب پشتیبانی نمی‌کنند. گزینهٔ
+دیگر استفاده از گزینهٔ \cargv{hidelinks} است که پیوندها را قابل‌کلیک می‌کند اما از
+نظر دیداری متمایزشان نمی‌کند.
+
+افزون بر بازتعریف فرمان‌های درونی \LaTeX{}، \pai{hyperref} چند فرمان اضافی هم تعریف
+می‌کند. برای حروف‌چینی نشانی‌های اینترنتی (URL) اکنون می‌توانید از فرمان \csi{url} استفاده
+کنید.
+\begin{example}
+\url{https://www.ctan.org/}
+\end{example}
+اگر می‌خواهید متن متفاوتی برای پیوند قابل‌کلیک نمایش دهید می‌توانید از فرمان
+\begin{lscommand}
+  \csi{href}[URL: m, text: m]
+\end{lscommand}
+استفاده کنید. توجه کنید که اگر می‌خواهید نوشتار هنگام چاپ هم مفید باشد، به هر حال باید
+نشانی‌های کامل را بدهید.
+\begin{example}
+Packages can be found on
+\href{https://www.ctan.org/}{
+  CTAN}.
+\end{example}
+
+فرمان مشابه
+\begin{lscommand}
+  \csi{hyperref}[marker: o, text: m]
+\end{lscommand}
+است که امکان می‌دهد درون نوشتار پیوندی با متن متفاوت بسازید.
+\begin{example}
+\hyperref[hyperlinks]{
+  Hyperlinks section}
+describes the usage of
+hyperlinks.
+\end{example}
+برای پرهیز از تودرتوشدن پیوندها، \pai{hyperref} نسخه‌های ستاره‌دار فرمان‌های \csi{ref} و
+\csi{pageref} را فراهم می‌کند که متن را بدون پیوندکردن تولید می‌کنند.
+\begin{example}
+\hyperref[hyperlinks]{
+  Section~\ref*{hyperlinks}}
+describes the usage of
+hyperlinks.
+
+This ref~\ref*{hyperlinks}
+is not hyperlinked.
+\end{example}
+
+در سرتاسر این کتابچه ارجاع‌هایی مانند «\autoref{hyperlinks} در \autopageref{hyperlinks}»
+دیده‌اید. هرچند این را می‌توان با فرمان \csi{hyperref} که پیش‌تر ذکر شد انجام داد، این
+کاربرد چنان رایج است که \pai{hyperref} دو فرمان فراهم می‌کند که کار را بسیار آسان‌تر
+می‌کنند:
+\begin{lscommand}
+  \csi{autoref}[marker: m] \\
+  \csi{autopageref}[marker: m]
+\end{lscommand}
+کاربرد آن‌ها مانند فرمان‌های \csi{ref} و \csi{pageref} است، اما بر پایهٔ شمارنده‌ای که
+\carg{marker} به آن ارجاع می‌دهد متن اضافی تولید می‌کنند.
+\begin{example}
+\RenewDocumentCommand{\chapterautorefname}{}{chapter} %!hide
+\autoref{hyperlinks} in
+\autoref{specialities} on
+\autopageref{hyperlinks}.
+\end{example}
+نام‌ها با فرمان‌هایی مانند \cs{autorefchaptername} یا \cs{autorefsectionname} کنترل
+می‌شوند. برای فهرست کامل مستندات \pai*{hyperref} را ببینید.
+
+تاکنون از رنگ‌های پیش‌فرض برای نشانی‌ها و پیوندها استفاده کرده‌ایم. این‌ها را می‌توان با
+فرمان \csi{hypersetup} تغییر داد. این فرمان فهرستی از کلید-مقدار می‌پذیرد که ظاهر پیوندها
+را سفارشی می‌کند. رنگ‌ها را می‌توان با \cargv{linkcolor}، \cargv{citecolor} و
+\cargv{urlcolor} مشخص کرد. اگر بستهٔ \pai{xcolor} بارگذاری شده باشد، می‌توانید رنگ‌ها را
+همان‌طور که در \autoref{sec:colors} شرح داده شده مشخص کنید.
+\begin{chktexignore}
+\begin{example}
+\hypersetup{
+  urlcolor = pink,
+  citecolor = purple,
+  linkcolor = teal!50!yellow,
+}
+\url{https://www.ctan.org/} \\
+\cite{pack:hyperref} \\
+\autoref{hyperlinks}
+\end{example}
+\end{chktexignore}
+
+همچنین می‌توانید کادرهای اطراف پیوندها را تنظیم کنید. کلید پایه \cargv{pdfborder} است.
+این کلید سه عدد می‌پذیرد: شعاع گوشهٔ افقی، شعاع گوشهٔ عمودی و ضخامت کادر.
+\begin{example}
+\hypersetup{pdfborder = 0 0 1}
+\url{https://www.ctan.org/} \\
+\hypersetup{pdfborder = 10 10 3}
+\url{https://www.ctan.org/} \\
+\hypersetup{pdfborder = 10 5 2}
+\url{https://www.ctan.org/} \\
+\hypersetup{pdfborder = 2 7 5}
+\url{https://www.ctan.org/}
+\end{example}
+رنگ کادرها را می‌توان با کلیدهای \cargv{linkbordercolor}، \cargv{citebordercolor} و
+\cargv{urlbordercolor} تنظیم کرد، به شرط آنکه بستهٔ \pai{xcolor} بارگذاری شده باشد.
+\begin{chktexignore}
+  \begin{example}
+\hypersetup{
+  pdfborder = 0 0 2,
+  urlbordercolor = violet,
+  citebordercolor = pink,
+  linkbordercolor = teal,
+}
+\url{https://www.ctan.org/} \\
+\cite{pack:hyperref} \\
+\autoref{hyperlinks}
+\end{example}
+\end{chktexignore}
+
+\subsection{فراداده‌های نوشتار}\label{sec:pdfmeta}
+
+چیز دیگری که با بستهٔ \pai{hyperref} می‌توان تنظیم کرد فراداده‌های نوشتار است. این‌ها
+اطلاعاتی دربارهٔ نوشتار شما هستند که در خود نوشتار دیده نمی‌شوند اما نمایشگر \lr{PDF}
+ممکن است به شیوه‌های گوناگون از آن‌ها استفاده کند. برای مثال عنوان نوشتار ممکن است در نوار
+بالای پنجره نشان داده شود.
+
+اطلاعات اضافی دربارهٔ نوشتارتان را می‌توان با کلید \cargv{pdfinfo} تنظیم کرد. خود این کلید
+فهرستی از کلید-مقدار ویژگی‌های نوشتار می‌پذیرد.
+\begin{minted}{latex}
+\hypersetup{
+  pdfinfo = {
+    Title = Title of the Book,
+    Author = {Us, Ourselves and We},
+    Subject = Book creation with LaTeX,
+    Creator = Our House,
+    Keywords = {LaTeX, typesetting},
+    Producer = LuaTeX,
+  }
+}
+\end{minted}
+
+همچنین می‌توانید نحوهٔ ارائهٔ نوشتارتان هنگام باز شدن را کنترل کنید. برای مثال می‌توانید
+انتخاب کنید نشانک‌ها نشان داده شوند (\cargv{bookmarksopen})، پیوندهای بیرونی در پنجره‌های
+جدید باز شوند (\cargv{pdfnewwindow})، صفحه‌ها در ابتدا با پنجره هم‌اندازه شوند
+(\cargv{pdffitwindow}).
+
+اگر می‌خواهید فراداده را بدون بازتعریف فرمان‌های درونی \LaTeX{} برای تولید پیوند تنظیم
+کنید، می‌توانید \mintinline{latex}{implicit=false} را به گزینه‌های بستهٔ \pai{hyperref}
+بدهید.
+\endgroup
+
+\subsection{مشکلات طرح کلی (Outline)}
+
+بستهٔ \pai{hyperref} به‌طور خودکار از فهرست مطالب تولیدشده توسط نوشتار به‌عنوان طرح کلی
+نوشتار برای پیمایش آسان‌تر استفاده می‌کند. اگر عنوان‌های بخش‌های شما محتوای غیرمتنی داشته
+باشند (برای مثال «\LaTeX») این ممکن است مشکلاتی ایجاد کند. در این صورت بستهٔ \pai{hyperref}
+آن را نادیده می‌گیرد و هشدار زیر گزارش می‌شود
+\begin{code}
+\begin{verbatim}
+Package hyperref Warning:
+Token not allowed in a PDFDocEncoded string:
+\end{verbatim}
+\end{code}
+برای دورزدن این مشکل می‌توانید از فرمان
+\begin{lscommand}
+  \csi{texorpdfstring}[\bs TeX{} text: m, outline text: m]
+\end{lscommand}
+استفاده کنید. آرگومان اولش، \carg{\TeX{} text}، متنی است که درون نوشتار نمایش داده
+می‌شود، در حالی که دومی جایگزینی است که \pai{hyperref} به کار می‌برد. مثالی از آن تغییر
+\begin{minted}{latex}
+\section{\LaTeX{} is awesome!}
+\end{minted}
+به
+\begin{minted}{latex}
+\section{\texorpdfstring{\LaTeX}{LaTeX} is awesome!}
+\end{minted}
+است.
+
+هرچند روش بالا ممکن است برای برخی فرمول‌های ریاضی پیچیده که باید در طرح کلی خوب چاپ شوند
+لازم باشد، معمولاً متن‌های جایگزین برای یک فرمان مفروض نسبتاً آشکارند. در این حالت می‌توانید
+از فرمان
+\begin{lscommand}
+  \csi{pdfstringdefDisableCommands}[commands: m]
+\end{lscommand}
+استفاده کنید که به شما امکان می‌دهد جایگزین‌های عمومی برای برخی فرمان‌ها تعریف کنید.
+آرگومان \carg{commands} فهرستی از بازتعریف‌هایی است که هنگام ارزیابی عنوان‌های طرح کلی
+انجام می‌شود. فرمان‌ها را می‌توان با فرمان \csi{RenewExpandableDocumentCommand} بازتعریف
+کرد. برای شرح چگونگی بازتعریف فرمان‌ها \autoref{sec:new_commands} را ببینید. مثالی از
+استفادهٔ این فرمان
+\begin{minted}{latex}
+\pdfstringdefDisableCommands {
+  \RenewExpandableDocumentCommand{\ldots}{}{...}
+  \RenewExpandableDocumentCommand{\LaTeX}{}{LaTeX}
+  \RenewExpandableDocumentCommand{\emph}{m}{*#1*}
+}
+\end{minted}
+است.
+
+\section{ساختن ارائه‌ها}\label{sec:beamer}
+\begingroup
+\LshortExampleSetup{
+  paperheight=4.5cm,
+  paperwidth=6cm,
+  template=beamer,
+  standalone,
+}
+
+\TeX{} و \LaTeX{} عمدتاً برای ساختن نوشتارهای متنی طراحی شده‌اند و در آنجا می‌درخشند. با
+این حال می‌توان از آن‌ها برای ساختن ارائه (اسلاید) هم استفاده کرد. در ارائه‌هایی که با
+\LaTeX{} ساخته می‌شوند می‌توانید از همهٔ ویژگی‌های \LaTeX{} مانند نشانه‌گذاری منطقی،
+حروف‌چینی ریاضی و همهٔ جادوی حروف‌چینی که به آن عادت کرده‌اید استفاده کنید. هرچند این
+ارائه‌ها فقط پرونده‌های \lr{PDF} هستند، ممکن است از آنچه در این زمینه با \lr{PDF} ممکن است
+شگفت‌زده شوید.
+
+از نظر تاریخی چند راه برای ساختن ارائه وجود داشته است؛ برای مثال کلاس استاندارد
+\cli{slides} در \LaTeX{} یا بستهٔ \pai{powerdot}. هرچند این‌ها هنوز پشتیبانی می‌شوند، این
+کتابچه بر بستهٔ \pai*{beamer} تمرکز می‌کند که امروزه محبوب‌ترین گزینه است. این بخش فقط
+سطح قابلیت‌های \pai{beamer} را می‌خراشد. برای راهنمای عمیق‌تر به راهنمای
+کاربر~\cite{pack:beamer} که با \pai{beamer} توزیع می‌شود مراجعه کنید.
+
+\subsection{کاربرد پایه}
+
+بستهٔ \pai{beamer} کلاس \cli{beamer} را فراهم می‌کند که همهٔ بسته‌های لازم را بارگذاری
+می‌کند. محیط بنیادی \ei{frame} است که یک صفحه به ارائهٔ شما می‌افزاید.\footnote{نرم‌افزارهای
+  ارائهٔ دیگر اغلب از اصطلاح «اسلاید» به جای فریم استفاده می‌کنند، اما اسلایدها در
+  \pai{beamer} مفهومی کمی متفاوت‌اند.}
+\begin{example}
+%!showbegin !hide
+\documentclass{beamer}
+%!showend !hide
+
+\begin{document}
+\begin{frame}
+  Small is beautiful.
+\end{frame}
+\end{document}
+\end{example}
+نحو کامل \ei{frame} چنین است
+\begin{lscommand}
+  \ei*{frame}[options: o, title: m, subtitle: m]
+\end{lscommand}
+که در آن \carg{options} فهرست کلید-مقداری است که به فریم اعمال می‌شود، در حالی که
+\carg{title} و \carg{subtitle} در بالای اسلاید نمایش داده می‌شوند. با وجود آکولادها،
+این‌ها آرگومان‌های اختیاری‌اند و در مثال قبلی حذف شده بودند.
+\begin{example}
+\begin{document} %!hide
+\begin{frame}{%
+  Interesting title}{%
+  Even more interesting
+  subtitle}
+
+  Not so interesting contents.
+\end{frame}
+\end{document} %!hide
+\end{example}
+عنوان و زیرعنوان را می‌توان با فرمان‌های \csi{frametitle} و \csi{framesubtitle} هم مشخص
+کرد.
+
+مانند کلاس‌های استاندارد، می‌توانید با فرمان‌های \csi{title}، \csi{author} و \csi{date}
+عنوان، نویسنده و تاریخ را در مقدمه مشخص کنید. فرمان \csi{maketitle} از این تنظیمات برای
+ساختن فریم عنوان استفاده می‌کند.
+\begin{example}
+\author{Jane Doe}
+\title{Interesting Title}
+\date{\today}
+% ...
+
+\begin{document} %!hide
+\maketitle
+\end{document} %!hide
+\end{example}
+افزون بر آن، \csi{subtitle}، \csi{institute} و \csi{titlegraphic} برای افزودن اطلاعات
+اضافی به فریم عنوان در دسترس‌اند. \csi{date} اغلب برای نگه‌داشتن نام همایش به کار می‌رود،
+چون آموزنده‌تر از تاریخ دقیق است. برخی پوسته‌ها (که بعداً بحث می‌شود) این فیلدها را در هر
+اسلاید نمایش می‌دهند. اگر دیدید برای چنین کاربردی بیش از حد بلندند، می‌توانید نسخه‌های
+کوتاه‌تر را با آرگومان اختیاری مشخص کنید، به این صورت:
+\begin{minted}{latex}
+  \title[Short Title]{A Title That Is Too Long}
+\end{minted}
+
+فرمان‌های بخش‌بندی مانند \csi{section} برای استفاده میان فریم‌ها در نظر گرفته شده‌اند و
+ساختار ارائه را تعریف می‌کنند. استفاده از آن‌ها بر خود فریم‌ها اثر دیداری ندارد، اما یک
+\csi{tableofcontents} زیبا با مدخل‌های درست پیوندشده می‌دهند.
+\begin{example}
+\begin{document} %!hide
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{A Section}
+\begin{frame}
+  % ...
+\end{frame}
+\section{A Longer Section}
+% ...
+\subsection{A Subsection}
+% ...
+%!hidebegin
+\begin{frame}
+  a dummy frame so the table of contents renders properly
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+\cli{beamer} فرمان‌های ویژه‌ای برای تأکید بر اطلاعات روی اسلاید دارد. فرمان \csi{alert}
+آرگومانش را با رنگ قرمز روشن حروف‌چینی می‌کند. محیط \ei{block} محتوایش را با عنوان و جدا از
+بقیهٔ متن نمایش می‌دهد.
+\begin{example}
+\begin{document} %!hide
+\begin{frame} %!hide
+Here we will talk about
+\alert{emphasis}. It is a
+\emph{very} interesting topic.
+\begin{block}{Font Shape}
+  \emph{Italic type} is often
+  used.
+\end{block}
+\begin{block}{Colour}
+  A distinct \alert{colour}
+  also works.
+\end{block}
+\end{frame} %!hide
+\end{document} %!hide
+\end{example}
+\pai{beamer} بسیاری از محیط‌های \pai{amsmath}\footnote{\pai{amsmath} به‌طور خودکار توسط
+  \cli{beamer} بارگذاری می‌شود.} از جمله \ei{theorem} و \ei{proof} را هم بازتعریف
+می‌کند تا بلوک تولید کنند.
+
+خواهید دید که بیشتر فرمان‌ها و محیط‌های \LaTeX{}، مانند \cs{ref}ها یا \env{itemize}،
+همان‌طور که انتظار دارید با \cli{beamer} کار می‌کنند. یک استثنای قابل‌توجه ورودی عیناً
+(verbatim) و ساختارهای مشابه شرح‌داده‌شده در \autoref{sec:code_listings} است. استفاده از
+آن‌ها نیاز دارد گزینهٔ \cargv{fragile} را به گزینه‌های فریم بدهید.
+\begin{example}
+\begin{document} %!hide
+\begin{frame}[fragile]
+  Inside \verb|fragile| frames
+  you can use the verbatim
+  freely.
+  \begin{verbatim}
+Hello!
+  \end{verbatim}
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+\subsection{مشخصات هم‌پوشانی (Overlay)}
+
+تاکنون فریم‌های ما ایستا بوده‌اند---همهٔ محتوایشان را یک‌جا نشان می‌دهند. اما می‌توان فریم
+را تکه‌تکه نشان داد تا مخاطب با اطلاعات بیش از حد غرق نشود.
+
+ساده‌ترین راه برای این کار فرمان \csi{pause} است. این فرمان فریم را طوری تقسیم می‌کند که
+محتوای پیش از مکث در صفحهٔ جاری ارائه شود، در حالی که بقیهٔ فریم در صفحهٔ بعد ارائه شود.
+این فریم‌های جزئی اسلاید نامیده می‌شوند.
+\begin{example}[
+  vertical_mode,
+  to_page=3,
+  paperheight=2.8cm,
+  paperwidth=3.7cm,
+  examplewidth=.95\linewidth,
+]
+\begin{document} %!hide
+\begin{frame}
+  This will be shown first. \pause Then this. \pause
+  And finally this.
+\end{frame}
+\end{document} %!hide
+\end{example}
+هنگام ارائه، این اثر آشکارشدن عبارت‌ها یکی‌یکی را دارد.
+
+فرمان قدرتمندتر تقسیم فریم
+\begin{lscommand}
+  \csi{onslide}[<\carg{overlay specification}>: c]
+\end{lscommand}
+هم هست. آرگومان \carg{overlay specification} مشخص می‌کند محتوا باید روی کدام اسلایدها
+ظاهر شود. می‌تواند یک عدد منفرد باشد (اسلایدها از ۱ شروع می‌شوند)، بازه‌ای از عددها (با
+\cargv{-} جدا شده) یا فهرستی از آن دو با ویرگول.
+\begin{chktexignore}
+\begin{example}[
+  vertical_mode,
+  to_page=3,
+  paperheight=2.8cm,
+  paperwidth=3.7cm,
+  examplewidth=.95\linewidth,
+]
+\begin{document} %!hide
+\begin{frame}
+  \onslide<1> One. \onslide<2> Two. \onslide<1,3> One and
+  three. \onslide<2-> Two onwards. \onslide<1-2> One to two.
+\end{frame}
+\end{document} %!hide
+\end{example}
+\end{chktexignore}
+در درون، فرمان \csi{pause} از \csi{onslide} با یک شمارنده استفاده می‌کند، پس می‌توان آن‌ها
+را هر طور که می‌خواهید با هم ترکیب کرد (هرچند برای تنظیم درست شمارهٔ اسلایدها دقت لازم
+است).
+
+فرمان مشابه \csi{uncover} است. این فرمان همان آرگومان اختیاری \carg{overlay
+  specification} را می‌پذیرد، اما فقط به آرگومان اجباری‌اش اعمال می‌کند.
+\begin{chktexignore}
+\begin{example}[
+  vertical_mode,
+  to_page=3,
+  paperheight=2.8cm,
+  paperwidth=3.7cm,
+  examplewidth=.95\linewidth,
+]
+\begin{document} %!hide
+\begin{frame}
+  \uncover<1>{One.} \uncover<2>{Two.} \uncover<1,3>{One
+    and three.} All.
+\end{frame}
+\end{document} %!hide
+\end{example}
+\end{chktexignore}
+فرمان‌های بیشتری هم آرگومان \carg{overlay specification} را می‌پذیرند و بسیاری فرمان‌ها و
+محیط‌های از پیش موجود هم توسط \pai{beamer} برای پشتیبانی از آن گسترش یافته‌اند. برای مثال‌های
+بیشتر به راهنمای کاربر آن~\cite{pack:beamer} مراجعه کنید.
+
+به‌طور پیش‌فرض محتوا تا زمانی که آشکار نشود نامرئی می‌ماند. اگر نمی‌خواهید اسلایدهایتان
+فضای خالی فراوان داشته باشند، یا ترجیح می‌دهید مخاطب را غافلگیر نکنید، می‌توانید این رفتار
+را تنظیم کنید تا متن پوشانده‌شده شفاف حروف‌چینی شود. برای این کار از \csi{setbeamercovered}
+با گزینهٔ \cargv{transparent} استفاده کنید.
+\begin{example}[
+  vertical_mode,
+  to_page=3,
+  paperheight=2.8cm,
+  paperwidth=3.7cm,
+  examplewidth=.95\linewidth,
+]
+\setbeamercovered{transparent}
+% ...
+
+\begin{document} %!hide
+\begin{frame}
+  This will be shown first. \pause Then this. \pause
+  And finally this.
+\end{frame}
+\end{document} %!hide
+\end{example}
+از میان آرگومان‌های ممکن دیگر این فرمان‌ها، \cargv{dynamic} متن را هرچه دیرتر نشان داده شود
+شفاف‌تر می‌کند.\footnote{اثر در مثال زیر کمی تقویت شده تا بهتر دیده شود. گونهٔ پیش‌فرض
+  وقتی \csi{pause}های بیشتری هست بهتر کار می‌کند.}
+\begin{example}[
+  vertical_mode,
+  to_page=3,
+  paperheight=2.8cm,
+  paperwidth=3.7cm,
+  examplewidth=.95\linewidth,
+]
+\setbeamercovered{dynamic}
+\setbeamercovered{still covered={\opaqueness<1>{40}\opaqueness<2>{10}}} %!hide
+% ...
+
+\begin{document} %!hide
+\begin{frame}
+  This will be shown first. \pause Then this. \pause
+  And finally this.
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+\subsection{سفارشی‌سازی}
+
+اگر ظاهر پیش‌فرض ارائه را نمی‌پسندید، \pai{beamer} گزینه‌های فراوانی برای سفارشی‌سازی آن
+فراهم می‌کند. پایه‌ای‌ترین فرمان‌ها \csi{usetheme} و \csi{usecolortheme} هستند. این‌ها به شما
+اجازه می‌دهند از میان مجموعه‌ای از پوسته‌های از پیش تعریف‌شده که سبک و رنگ‌های ارائه را
+تغییر می‌دهند انتخاب کنید.
+
+\begin{example}
+\usetheme{Madrid}
+\usecolortheme{wolverine}
+\author{Jane Doe}
+\title{Title}
+\date{Yesterday}
+% ...
+
+\begin{document} %!hide
+\begin{frame}{Title}
+  Normal text.
+  \alert{Alerted text}.
+  \begin{block}{Block}
+    A block.
+  \end{block}
+\end{frame}
+\end{document} %!hide
+\end{example}
+فهرست کامل پوسته‌های موجود را در مرجع~\citetitle{AnotherBeamerThemeMatrix} می‌توان دید.
+
+فرمان \csi{usefonttheme} را می‌توان به شیوهٔ مشابهی به کار برد. به‌طور پیش‌فرض متن در
+فریم‌ها با قلم بدون سریف حروف‌چینی می‌شود. این انتخاب معنا دارد، چون روی
+پروژکتورهای با وضوح پایین‌تر خواندنش آسان‌تر است، اما با نمایشگر با وضوح بالا اهمیت
+کمتری دارد. می‌توانید گزینهٔ \cargv{serif} را به \csi{usefonttheme} بدهید تا به قلم
+پیش‌فرض \LaTeX{} تغییر دهید.
+\begin{example}
+\usefonttheme{serif}
+% ...
+
+\begin{document} %!hide
+\begin{frame}{Is serif better?}
+  Often repeated assertion is
+  that serif fonts are easier
+  to read on paper, however,
+  this is not scientifically
+  confirmed.
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+سفارشی‌سازی بیشتر با فرمان‌های
+\begin{lscommand}
+  \csi{setbeamerfont}[element: m, attributes: m] \\
+  \csi{setbeamercolor}[element: m, attributes: m]
+\end{lscommand}
+ممکن است. آرگومان \carg{element} عنصری است که قلم یا رنگ سفارشی باید به آن اعمال شود، در
+حالی که \carg{attributes} ویژگی‌های قلم مانند \cargv{size}، \cargv{shape} و
+\cargv{family} و رنگ‌های پیش‌زمینه و پس‌زمینه، \cargv{fg} و \cargv{bg}، را مشخص می‌کند.
+قلم‌ها بیشتر در \autoref{sec:fontspec} و رنگ‌ها در \autoref{sec:colors} بحث شده‌اند.
+\begin{example}
+\setbeamercolor{frametitle}{
+  fg=red,
+  bg=lime,
+}
+\setbeamerfont{block title}{
+  series=\bfseries,
+  family=\ttfamily,
+}
+% ...
+
+\begin{document} %!hide
+\begin{frame}{Frame Title}
+  Normal text.
+  \begin{block}{Block title}
+    More text.
+  \end{block}
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+\LaTeX{} به‌طور پیش‌فرض ریاضیات را با قلم سریف حروف‌چینی می‌کند. وقتی \pai{beamer} همین
+حروف‌چینی را با قلم بدون سریف می‌کوشد، ممکن است همهٔ نمادها (مثلاً حروف یونانی) وجود نداشته
+باشند. اگر ارائهٔ شما سنگین ریاضی است، شاید بهتر باشد به قلم ریاضی بدون سریف و قلم متن
+متناسب تغییر دهید. تغییر قلم‌های ریاضی بیشتر در \autoref{sec:math_fonts} شرح داده شده است.
+\begin{example}
+\usepackage{unicode-math}
+\setsansfont{Fira Sans}
+\setmathfont{Fira Math}
+\setoperatorfont{\mathsf}
+% ...
+
+\begin{document} %!hide
+\begin{frame} %!hide
+With these fonts Greek
+variables don't look silly
+next to the Latin ones.
+\[ x + b = \chi + \beta \]
+\[ \lim_{x \to 0}
+   \frac{\sin(x)}{x} = 1 \]
+\end{frame} %!hide
+\end{document} %!hide
+\end{example}
+
+\pai{beamer} به‌طور پیش‌فرض روی صفحه‌هایی با نسبت ابعاد \(4 : 3\) حروف‌چینی می‌کند. اگر
+پروژکتور نسبت ابعاد دیگری دارد، ممکن است ترجیح دهید با آن هماهنگ شوید. می‌توانید این کار
+را با دادن \cargv{aspectratio} به گزینه‌های \cs{documentclass} انجام دهید. این گزینه
+یک عدد صحیح تکی می‌پذیرد که نسبت مطلوب را کدگذاری می‌کند. برای مثال \cargv{169} به‌صورت
+\(16:9\) و \cargv{54} به‌صورت \(5:4\) تفسیر می‌شود. نسبت‌های پهن‌تر به‌ویژه وقتی مفیدند که
+بخواهید نوار کناری فهرست مطالب را در اسلایدهایتان بگنجانید.
+\begin{example}[paperwidth=8cm]
+%!showbegin !hide
+\documentclass[
+  aspectratio=169
+]{beamer}
+%!showend !hide
+
+\begin{document}
+\begin{frame}
+  Wide is beautiful.
+\end{frame}
+\end{document}
+\end{example}
+
+\subsection{جزوه‌ها (Handouts)}
+
+یکی از ویژگی‌های \pai{beamer} امکان ساختن آسان جزوه است. ساده‌ترین راه برای این کار افزودن
+گزینهٔ \cargv{handout} به فرمان \cs{documentclass} است. این کار کلاس \cli{beamer} را وادار
+می‌کند همهٔ \csi{pause}ها و فرمان‌های مشابه را نادیده بگیرد تا نوشتارهایی با صفحه‌های کمتر
+تولید کند.
+\begin{example}[template=empty]
+\documentclass[handout]{beamer}
+
+% !hidebegin
+\geometry{
+  paperheight=\height,
+  paperwidth=\width,
+}
+
+\setbeamersize{
+  text margin left=0.6cm,
+  text margin right=0.6cm,
+}
+% !hideend
+\begin{document}
+\begin{frame}
+  All of the \pause text is on
+  \pause a single slide, \pause
+  even though \pause pauses
+  are present.
+\end{frame}
+\end{document}
+\end{example}
+این حالت هنگام ساختن ارائه هم مفید است، چون فریم‌ها را بدون اثرهای آشکارسازی به‌صورت کل
+پیش‌نمایش می‌دهد.
+
+در درون، تولید جزوه با استفاده از مشخصات هم‌پوشانی با حالت‌ها انجام می‌شود. حالت پیش‌فرض
+\cargv{beamer} است، در حالی که گزینهٔ \cargv{handout} به حالت \cargv{handout} تغییر
+می‌دهد. می‌توانید حالت‌ها را صریحاً درون مشخصات هم‌پوشانی با دادن
+\cargv{\carg{mode}:\carg{spec}} مشخص کنید. چند مشخصهٔ حالت را می‌توان با جداکردن آن‌ها با
+\cargv{|}~(خط عمودی) مشخص کرد. اگر حالتی مشخص نشود، حالت \cargv{beamer} فرض می‌شود.
+\begin{example}[
+  template=empty,
+  vertical_mode,
+  to_page=2,
+  paperheight=3cm,
+  paperwidth=4cm,
+  examplewidth=.7\linewidth,
+]
+\documentclass[handout]{beamer}
+
+% !hidebegin
+\geometry{
+  paperheight=\height,
+  paperwidth=\width,
+}
+
+\setbeamersize{
+  text margin left=0.6cm,
+  text margin right=0.6cm,
+}
+% !hideend
+\begin{document}
+\begin{frame}
+  Some text \pause with pauses.
+  \onslide<beamer: 3-| handout: 2-> This text
+  will be on a separate slide, even in handout.
+\end{frame}
+\end{document}
+\end{example}
+اغلب می‌خواهید برخی بخش‌ها را فقط در یک حالت نشان دهید---برای ارائهٔ توضیحات اضافی در
+جزوه‌ها، یا پنهان‌کردن چیزهایی که فقط هنگام ارائه معنا دارند. این به‌آسانی با استفاده از
+اسلاید صفرم ویژه‌ای که در نوشتار رندرشده نمی‌آید انجام می‌شود. نمونه‌ای از انجام این کار
+در \autoref{lst:zero_slides} آمده است.
+\begin{listing}
+  \begin{example}[
+    template=empty,
+    vertical_pages,
+    to_page=2,
+    paperheight=3cm,
+    paperwidth=4cm,
+    examplewidth=.7\linewidth,
+  ]
+\documentclass[handout]{beamer}
+
+% !hidebegin
+\geometry{
+  paperheight=\height,
+  paperwidth=\width,
+}
+
+\setbeamersize{
+  text margin left=0.6cm,
+  text margin right=0.6cm,
+}
+% !hideend
+\begin{document}
+\begin{frame}
+  A frame.
+\end{frame}
+\begin{frame}<handout: 0>
+  A frame only visible in presentation.
+\end{frame}
+\begin{frame}<0>
+  A frame only visible in handout.
+\end{frame}
+\end{document}
+\end{example}
+  \caption{مثالی از استفادهٔ اسلایدهای صفرم برای پنهان‌کردن محتوا در ارائه و در جزوه.}\label{lst:zero_slides}
+\end{listing}
+\endgroup
+
+جزوه‌هایی که این‌گونه ساخته می‌شوند هنوز از ساختار اسلاید استفاده می‌کنند---عنوان‌ها، فضای
+خالی فراوان و رنگ‌های روشن. به‌عنوان جایگزین، حالت \cargv{article} نوشتار را به شیوه‌ای
+مشابه یک مقالهٔ معمولی حروف‌چینی می‌کند. به دلیل تفاوت‌های آشکارتر میان طرح‌بندی‌ها، این
+ممکن است نسبت به حالت \cargv{handout} به تنظیم بیشتری نیاز داشته باشد، اما نتیجه اغلب
+برای جزوهٔ چاپی بسیار مناسب‌تر است.
+
+تغییر به حالت \cargv{article} با تغییر به حالت‌های دیگر \pai{beamer} فرق دارد. به جای
+دادن گزینه‌ها به کلاس، کلاس با \cli{article} جایگزین می‌شود و \pai{beamerarticle} در مقدمه
+گنجانده می‌شود. برای مثال \autoref{lst:article_mode} را ببینید. بستهٔ \pai{beamerarticle}
+همهٔ فرمان‌ها و محیط‌های \pai{beamer} را تعریف می‌کند تا در مقاله خروجی معقولی تولید کنند.
+\begin{listing}
+  \begin{lined}{\textwidth}
+    \begin{example}[standalone]
+%!showbegin !hide
+% \documentclass{beamer}
+\documentclass{article}
+%!showend !hide
+
+\usepackage{beamerarticle}
+
+\title{Handouts}
+\author{Me and Myself}
+
+\begin{document}
+\maketitle
+
+\begin{frame}
+  Handouts are \alert{very}
+  important.
+\end{frame}
+
+\begin{frame}
+  Almost as important as the
+  presentations.
+\end{frame}
+\end{document}
+\end{example}
+  \end{lined}
+  \caption{مثالی از استفادهٔ \pai{beamer} در حالت مقاله.}\label{lst:article_mode}
+\end{listing}
+
+چون مفهوم اسلاید در مقاله وجود ندارد،\footnote{دقیق‌تر بگوییم، فقط محتوای اسلاید اول
+  حروف‌چینی می‌شود.} مشخصات هم‌پوشانی بی‌فایده خواهند بود. با این حال اسلاید صفرم ویژه
+به‌طور عادی کار می‌کند و می‌توان آن را برای پنهان‌کردن محتوا به کار برد.
+\begin{example}[standalone, paperheight=3cm]
+%!hidebegin
+\usepackage{beamerarticle}
+
+\begin{document}
+%!hideend
+\begin{frame}<0>
+  Additional information for
+  the article.
+  \uncover<article: 2->{This
+    won't print.}
+\end{frame}
+
+\begin{frame}<article: 0>
+  Additional information for
+  the presentation.
+\end{frame}
+\end{document} %!hide
+\end{example}
+
+چون مشخصات هم‌پوشانی اغلب برای فراهم‌کردن محتوا برای یک حالت واحد به کار می‌رود، میان‌بری
+وجود دارد: اگر فقط نام حالت را بدهید، این معادل تنظیم همهٔ حالت‌های دیگر به اسلاید صفرم و
+گذاشتن اسلاید اول برای حالت مشخص‌شده است. این معمولاً به کدی خواناتر می‌انجامد.
+\begin{example}[standalone, paperheight=3cm]
+%!hidebegin
+\usepackage{beamerarticle}
+
+\begin{document}
+%!hideend
+\begin{frame}<article>
+  Content for the article.
+\end{frame}
+
+\begin{frame}<beamer>
+  Content for the presentation.
+\end{frame}
+\end{document} %!hide
+\end{example}

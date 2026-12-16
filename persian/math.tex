@@ -1,0 +1,2191 @@
+% Persian translation of ../src/math.tex
+% !TEX root = ./lshort.tex
+
+\chapter{حروف‌چینی فرمول‌های ریاضی}\label{chap:math}
+
+\begin{intro}
+  سامانهٔ حروف‌چینی \TeX{} در حروف‌چینی ریاضیات تقریباً همه‌جاگیر شده است. بسیاری از
+  نرم‌افزارها حتی امکان برون‌ریزی فرمول‌های ریاضی خود به \LaTeX{} (برای مثال
+  SageMath~\cite{sagemath}) یا وارد کردن عبارت‌های ریاضی را با نحو \LaTeX{} یا مشتق از آن
+  (برای مثال ویکی‌پدیا~\cite{enwiki:1091087776}) فراهم می‌کنند. در این فصل یاد می‌گیرید
+  چگونه فرمول‌های ریاضی را در نوشتار خود درج کنید.
+\end{intro}
+
+\section{ریاضیات مدرن}
+
+هرچند \LaTeX{} هسته به‌تنهایی می‌تواند خروجی ریاضی باکیفیتی تولید کند، چند زمینه هست که
+ویژگی‌های مفیدی در آن‌ها غایب است و برخی تصمیم‌های طراحی در ۳۰ سال گذشته خوب پیر نشده‌اند.
+
+\emph{\wil{American Mathematical Society}} از همان روزهای اول به \TeX{} علاقهٔ فراوان داشت
+و از توسعهٔ چند افزونهٔ مورد استقبال برای بهبود توانایی‌های ریاضی \LaTeX{} حمایت مالی کرد.
+این افزونه‌ها با نام‌های \hologo{AmSTeX} و \hologo{AmSLaTeX} شناخته می‌شوند.
+
+امروزه ویژگی‌های \hologo{AmSLaTeX} و چند ویژگی اضافی را بستهٔ \pai*{mathtools} فراهم
+می‌کند. این بسته بستهٔ \pai{amsmath} را در درون بارگذاری می‌کند، چند تنظیم را اصلاح
+می‌کند، چند رفتار را رفع می‌کند و چند فرمان اضافی می‌افزاید. توصیه می‌کنیم آن را همراه
+بستهٔ \pai*{unicode-math} بارگذاری کنید تا بهترین تجربهٔ نوشتن ریاضیات را داشته باشید.
+
+\TeX{} اصلی برای حروف‌چینی ریاضیات از کدگذاری قلم مخصوص خود استفاده می‌کرد که هنوز به‌طور
+پیش‌فرض در \LaTeX{} به کار می‌رود. در سال‌های اخیر استاندارد جدیدی پدیدار شده است:
+افزونه‌های ریاضی \lr{OpenType}،\footnote{ساختار درونی آن در واقع بر پایهٔ جدول‌های قلم
+  \TeX{} است.} که استفاده از نویسه‌های استاندارد یونیکد را درون نوشتارها ممکن می‌کند.
+بستهٔ \pai{unicode-math} پشتیبانی از این قلم‌ها را در \LaTeX{} می‌افزاید، به شما اجازه
+می‌دهد نمادهای بیشتری به کار ببرید و فرمان‌های دسترسی به نمادهای ریاضی را کمی یکدست‌تر
+می‌کند. مشکل \pai{unicode-math} این است که برخی بسته‌های ریاضی قدیمی‌تر به کدگذاری قلم
+ریاضی کلاسیک تکیه دارند. پس اگر مجبور به استفاده از آن‌ها هستید، برای حفظ سلامت روانتان
+بستهٔ \pai{unicode-math} را به کار نبرید.
+
+در سرتاسر این بخش فرض می‌کنیم مقدمهٔ شما این دو خط را به همین ترتیب دارد:
+\begin{minted}{latex}
+\usepackage{mathtools}
+\usepackage[
+  math-style=ISO,
+  warnings-off={mathtools-colon, mathtools-overbracket},
+]{unicode-math}
+\end{minted}
+کلید \cargv{math-style=ISO} یک ناسازگاری کوچک در \TeX{} اصلی را دربارهٔ شکل حروف بزرگ
+یونانی رفع می‌کند. کلید \cargv{warnings-off} دو هشدار دربارهٔ بازنویسی برخی فرمان‌های
+\pai{mathtools} را غیرفعال می‌کند.\footnote{این‌ها \csi{overbracket}، \csi{underbracket}،
+  \csi{coloneq}، \csi{dblcolon}، \csi{coloneqq}، \csi{Coloneqq} و \csi{eqqcolon} هستند.
+  اگر قصد استفاده از آن‌ها را دارید، این گزینهٔ بسته را غیرفعال کنید و آن هشدارها را
+  بخوانید.}
+
+\begin{description}
+  \item[\textbf{نکتهٔ نسخهٔ فارسی:}] در یک نوشتار فارسی با \pai{xepersian}، فرمول‌ها
+    همیشه چپ‌به‌راست حروف‌چینی می‌شوند و به‌طور خودکار از قلم ریاضی استفاده می‌کنند؛
+    همین‌طور که در این فصل می‌بینید، می‌توانید فرمول‌ها را مستقیم درون متن فارسی بنویسید.
+\end{description}
+
+\section{معادله‌های منفرد}\label{sec:single_equations}
+
+\LaTeX{} میان دو سبک حروف‌چینی فرمول‌ها تمایز می‌گذارد: \emph{\wi{سبک متنی}} و
+\emph{\wi{سبک نمایشی}}. سبک متنی برای حروف‌چینی ریاضیات درون‌خطی در متن جاری به کار می‌رود،
+مانند این: \(\sum_{k=0}^\infty \frac{1}{k}\)، در حالی که سبک نمایشی برای حروف‌چینی معادله‌های
+بزرگ‌تر در خط خودشان به کار می‌رود، مانند این:
+\[
+  \sum_{k=0}^\infty \frac{1}{k}.
+\]
+
+برای حروف‌چینی فرمول درون‌خطی آن را میان فرمان‌های \csi{(} و \csi{)} بگذارید، در حالی که
+\csi{[} و \csi{]} آن را در حالت نمایشی حروف‌چینی می‌کنند.
+\begin{chktexignore}
+\begin{example}
+Not like this 3-1=0,
+but like this \(3-1=2\)
+or this
+\[
+  3 - 1 = 2
+\]
+\end{example}
+\end{chktexignore}
+
+اغلب می‌خواهیم به فرمول یا معادله‌ای مشخص در نوشتار ارجاع دهیم. برای ممکن‌کردن این، محیط
+ویژهٔ \ei{equation} وجود دارد که فرمول را در حالت نمایشی حروف‌چینی می‌کند و شماره‌ای در
+سمت راست می‌افزاید. معادله‌ها را می‌توان برچسب زد و با فرمان‌های شرح‌داده‌شده در
+\autoref{sec:crossref} به آن‌ها ارجاع داد.
+\begin{example}
+\begin{equation}
+  \label{trivial}
+  2 + 2 = 4
+\end{equation}
+Equation~\ref{trivial}
+is true.
+\end{example}
+فرمان‌های \csi{eqref} و \csi{tag} ارجاع متقابل در بافت ریاضی را حتی ساده‌تر می‌کنند. اولی
+مشابه فرمان \cs{ref} است اما برچسبش را درون پرانتز می‌گذارد تا با ظاهر برچسب معادله
+هماهنگ باشد. دومی به شما اجازه می‌دهد برچسب نمایان معادله را سفارشی کنید.
+\begin{example}
+\begin{equation}
+  \tag{Ingsoc's theorem}
+  \label{ingsoc}
+  2 + 2 = 5
+\end{equation}
+Equation~\eqref{ingsoc} is false.
+\end{example}
+نسخهٔ ستاره‌دار آن، \ei{equation*}، مترادف \csi{[} است.
+
+\subsection{حالت ریاضی}
+
+فرمان‌ها و محیط‌هایی که در بخش قبل آمدند نسخهٔ ویژه و بهینه‌شده برای ریاضیات از زبان
+\LaTeX{} را فعال می‌کنند. این حالت معمولاً با نام \emph{\wi{حالت ریاضی}} شناخته می‌شود.
+\LaTeX{} معمولاً در \emph{حالت متن} کار می‌کند. تفاوت‌های فراوانی میان این دو حالت وجود دارد.
+برای شروع، بیشتر فاصله‌ها در حالت ریاضی نادیده گرفته می‌شوند.
+\begin{example}
+\(123xyz\) is the same as \(
+  1 2 3 x y z
+\).
+\end{example}
+فاصله‌های اطراف نمادها به‌طور منطقی از عبارت‌های ریاضی استنتاج می‌شوند. بیشتر دربارهٔ آن‌ها
+در \autoref{sec:math-spacing} صحبت خواهیم کرد. چون مفهوم پاراگراف در فرمول‌های ریاضی وجود
+ندارد، گذاشتن خط خالی درون حالت ریاضی مجاز \emph{نیست}. انجام این کار به خطای «Bad math
+environment delimiter.» می‌انجامد.
+
+تفاوت دیگر این است که همهٔ حروف به‌عنوان متغیر ریاضی در نظر گرفته می‌شوند. متغیرها با قلم
+\textit{ایتالیک} چاپ می‌شوند و فاصلهٔ اطراف هر حرف از حالت متن بیشتر است.
+\begin{example}
+Compare office to \(office\).
+\end{example}
+اگر می‌خواهید درون فرمول متن عادی حروف‌چینی کنید، می‌توانید از فرمان \csi{text} استفاده
+کنید.
+\begin{example}
+\( 1 + \text{one} = 2\)
+\end{example}
+
+سرانجام، فرمان‌ها و نحو اضافی برای حروف‌چینی نمادگذاری ریاضی در دسترس قرار می‌گیرند. برای
+مثال نویسه‌های \ai{\^{}} و \ai{\_} اکنون می‌توانند به‌ترتیب برای حروف‌چینی
+\wi{بالانویس}ها و \wi{زیرنویس}ها به کار روند.
+\begin{example}
+\( a^2 + b^2 = c^2 \) \\
+\( A_x = G_{a\times c} \)
+\end{example}
+
+\section{بلوک‌های سازندهٔ فرمول‌های ریاضی}
+
+در این بخش مهم‌ترین فرمان‌های به‌کاررفته در حروف‌چینی ریاضی را شرح می‌دهیم. نمادهایی که
+اینجا معرفی می‌شوند فقط گزینهٔ بسیار کوچکی از آنچه در دنیای \LaTeX{} موجود است هستند. اگر
+نمادهای اضافی نیاز دارید حتماً~\cite{detexify, unicode-math-symbols, latexcomp} را ببینید،
+چون احتمال زیادی دارد از قبل وجود داشته باشند.
+
+\subsection{حساب پایه}
+
+احتمالاً می‌توانید بر پایهٔ مثال‌های قبلی حدس بزنید جمع، تفریق و تساوی چگونه حروف‌چینی
+می‌شوند. برای حروف‌چینی نمادهای ضرب و تقسیم می‌توانید از فرمان‌های \csi{times} و \csi{div}
+استفاده کنید.
+\begin{example}
+\( (4 \times 6) \div 3 = 8 \)
+\end{example}
+اگر ترجیح می‌دهید برای ضرب از نقطه یا برای تقسیم از اسلش استفاده کنید، می‌توانید به‌ترتیب
+از \csi{cdot} و \csi{divslash} استفاده کنید. برای حروف‌چینی تساوی نقض‌شده می‌توانید پیش از
+علامت مساوی \csi{not} بگذارید.
+\begin{example}
+\( (5 \cdot 3) \divslash 2
+  \not= 7 \)
+\end{example}
+به‌طور جایگزین می‌توانید از \csi{neq} استفاده کنید که همان نتیجه را می‌دهد. نمادگذاری
+\csi{not} عمومی‌تر است، زیرا با نمادهای بسیار بیشتری کار می‌کند.
+
+برای حروف‌چینی نابرابری‌های ضعیف می‌توانید از فرمان‌های \csi{leq} (کوچک‌تر یا مساوی) و
+\csi{geq} (بزرگ‌تر یا مساوی) استفاده کنید. اگر نسخه‌های خمیده را ترجیح می‌دهید، آن‌ها را با
+\csi{leqslant} و \csi{geqslant} عوض کنید.
+\begin{example}
+\( 1 \leq 2 \) vs.\
+\(1 \leqslant 2\)
+\end{example}
+
+توان‌ها با نویسهٔ بالانویس \ai{\^{}}\index{exponent} نوشته می‌شوند. \LaTeX{} اندازه و
+موقعیت بالانویس را با ارتفاع نویسهٔ قبلی تطبیق می‌دهد. این معمولاً درست است، اما وقتی
+پرانتز وجود دارد موقعیت ممکن است کمی پایین‌تر باشد.
+\begin{example}
+\( a^2 \) is fine, but what
+about \( (a^2)^2 \)?
+\end{example}
+در مثال بالا، بالانویس دوم از بالانویس اول درون پرانتز خبر ندارد و فقط با ارتفاع پرانتز
+بسته تطبیق می‌یابد. برای رفع این مشکل پرانتزها را درون یک گروه بگذارید.
+\begin{example}
+\( {(a^2)}^2 \) is better.
+\end{example}
+در \autoref{sec:delimiters} دربارهٔ پرانتزهای بزرگ‌شونده هم صحبت خواهیم کرد که این مشکل را
+ندارند.
+
+برای وارد کردن \wi{ریشهٔ دوم} از فرمان \csi{sqrt} استفاده کنید. این فرمان به‌طور خودکار
+روی عبارتی که به‌عنوان آرگومان دریافت کرده خط می‌کشد.
+\begin{example}
+From Homer's theorem it
+follows that
+\[
+  \sqrt{a} + \sqrt{b} = \sqrt{c}
+\]
+so we can see that
+\(c = \sqrt{2x^2+7}\).
+\end{example}
+نحو کامل \csi{sqrt} در واقع چنین است
+\begin{lscommand}
+  \csi{sqrt}[n: o, expr: m]
+\end{lscommand}
+آرگومان اختیاری \carg{n} به شما اجازه می‌دهد رادیکال‌های \carg{n}‌ام را حروف‌چینی کنید.%
+\footnote{نام \csi{sqrt} از این نظر کمی گمراه‌کننده است \smiley.}
+\begin{example}
+Find three positive integers
+\(a, b\) and \(c\), such that
+\[
+  a = \sqrt[7]{b^7 + c^7}
+\]
+\end{example}
+
+سرانجام، حروف‌چینی کسرهای ساخته‌شده با فرمان
+\begin{lscommand}
+  \csi{frac}[numerator:m, denominator:m]
+\end{lscommand}
+ممکن می‌شود.
+\begin{example}
+And since
+\[
+  \frac{a}{b} \leq
+  \frac{a+c}{b+d} \leq
+  \frac{c}{d}
+\]
+it follows that
+\(x = \frac{\sqrt{z+3}}{y^3}\).
+\end{example}
+
+\subsection{منطق و نظریهٔ مجموعه‌ها}
+
+عمل‌های منطقی پایه را می‌توان با فرمان‌های نسبتاً گویای زیر حروف‌چینی کرد: \csi{lnot}،
+\csi{land}، \csi{lor}، \csi{implies} و \csi{iff}.
+\begin{example}
+\[
+  p \land q \iff
+  \lnot (p \implies \lnot q)
+\]
+\end{example}
+یک استلزام رو به چپ هم با نام \csi{impliedBy} هست. برخی نمادهای منطقی کمتر جاافتاده را
+هم می‌توان با نام‌های کمتر شهودی یافت، مانند \csi{veebar} که \(\veebar\) را تولید می‌کند و
+برخی برای ترکیب فصلی انحصاری به کار می‌برند. اگر قصد استفاده از آن‌ها را دارید، حتماً
+از فرمان‌هایی که در \autoref{sec:simple_commands} شرح داده شد برای ساختن مترادف‌های
+معنادار استفاده کنید.
+
+نمادهای سور را می‌توان با فرمان‌های \csi{forall} و \csi{exists} حروف‌چینی کرد.
+\begin{example}
+\[
+  \lnot\forall_{q} P(q) \iff
+  \exists_{q}\lnot P(q)
+\]
+\end{example}
+
+برای حروف‌چینی مجموعه‌ها از فرمان‌های \csiv|{| و \csiv|}| استفاده کنید.
+\begin{example}
+\( \{1, 2, 3, \ldots, 100\} \)
+\end{example}
+برای نشان‌دادن عضویت در مجموعه («عضوی از ... است») می‌توانید از فرمان \csi{in}
+استفاده کنید.\footnote{سعی کنید نام نسخهٔ برگردانده‌شدهٔ آن را حدس بزنید.}
+مجموعه‌هایی که با یک گزاره تعریف می‌شوند اغلب با نمادگذاری سازنده‌ی مجموعه (set-builder)
+و دونقطه نوشته می‌شوند. روش ساده‌لوحانه این است که چنین بنویسیم:
+\begin{example}
+\( \{x \in X:
+  \exists_n x^n = 1\} \)
+\end{example}
+اما نتیجه درست به نظر نمی‌رسد. دلیلش همان فاصله‌گذاری خودکار بر پایهٔ معنای ریاضی است که
+پیش‌تر ذکر شد. نویسهٔ \mintinline{latex}|:| در \LaTeX{} برای نسبت‌ها مانند \(1:2\) به کار
+می‌رود، به همین دلیل در دو طرفش فاصلهٔ برابر دارد. برای حروف‌چینی دونقطه در نمادگذاری
+سازندهٔ مجموعه به جای آن از فرمان \csi{colon} استفاده کنید.
+\begin{example}
+\(\{ X \ni x\colon
+  \exists_n x^n = 1\} \)
+\end{example}
+
+نمادهای معمول شمول مجموعه‌ها با \csi{subset}، \csi{subseteq} و \csi{subsetneq} در دسترس‌اند،
+در حالی که نسخه‌های برگردانده‌شدهٔ آن‌ها با \csi{supset}، \csi{supseteq} و \csi{supsetneq}
+در دسترس‌اند. نماد اجتماع مجموعه‌ها پشت \csi{cup} پنهان است و اشتراک مجموعه‌ها \csi{cap}
+است. تفاضل مجموعه‌ها هم فقط \csi{setminus} است. ممکن است \csi{emptyset} را هم مفید بیابید.
+\begin{example}
+% TODO: Waiting for unicode-math fix
+\RenewDocumentCommand{\setminus}{}{\smallsetminus}
+\[
+  \emptyset
+  \subset X \setminus X
+  \subseteq X \cap \emptyset
+  \subsetneq X
+  \supseteq X \cup X
+\]
+\end{example}
+
+\subsection{حروف یونانی}
+
+هر ریاضی‌دانی می‌داند الفبای لاتین کافی نیست. دسترسی به الفبای یونانی به آسانی تایپ
+\csi{alpha}، \csi{beta}، \csi{gamma}، \ldots{} برای حروف کوچک و \csi{Alpha}، \csi{Beta}،
+\csi{Gamma}، \ldots{} برای حروف بزرگ است.%
+\csih{alpha}\csih{beta}\csih{gamma}\csih{delta}\csih{epsilon}\csih{zeta}%
+\csih{eta}\csih{theta}\csih{iota}\csih{kappa}\csih{lambda}\csih{mu}%
+\csih{nu}\csih{xi}\csih{omicron}\csih{pi}\csih{rho}\csih{sigma}\csih{tau}%
+\csih{upsilon}\csih{phi}\csih{chi}\csih{psi}\csih{omega}\csih{Alpha}%
+\csih{Beta}\csih{Gamma}\csih{Delta}\csih{Epsilon}\csih{Zeta}\csih{Eta}%
+\csih{Theta}\csih{Iota}\csih{Kappa}\csih{Lambda}\csih{Mu}\csih{Nu}\csih{Xi}%
+\csih{Omicron}\csih{Pi}\csih{Rho}\csih{Sigma}\csih{Tau}\csih{Upsilon}%
+\csih{Phi}\csih{Chi}\csih{Psi}\csih{Omega}
+\begin{example}
+Let \(\epsilon\) be a small
+number, and let  \(\Epsilon\)
+be a large number.
+\end{example}
+همان‌طور که در بالا می‌بینید، در بیشتر قلم‌ها (از جمله قلم پیش‌فرض \LaTeX{}) میان برخی
+حروف بزرگ یونانی و معادل‌های لاتینشان تفاوت دیداری وجود ندارد. اگر می‌خواهید از آن‌ها
+استفاده کنید، مطمئن شوید در نوشتارتان با هم تداخل نمی‌کنند.
+
+برخی حروف یونانی گونه‌های تعریف‌شده دارند. این‌ها با گذاشتن واژهٔ \lr{\texttt{var}} پیش
+از نام حرف در دسترس‌اند؛ برای مثال \csi{varepsilon}. فهرست همهٔ گونه‌های تعریف‌شده در
+\autoref{tbl:greek_variants} آمده است.
+\begin{table}
+  \ExplSyntaxOn
+  \NewDocumentCommand{\VariantShowcase}{m}{
+    \csi{var#1} & \(\use:c{var#1}\) & \(\use:c{#1}\)
+  }
+  \ExplSyntaxOff
+  \caption{گونه‌های موجود حروف یونانی.}\label{tbl:greek_variants}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    فرمان & گونه & اصلی  \\
+    \midrule
+    \VariantShowcase{epsilon} \\
+    \VariantShowcase{kappa}   \\
+    \VariantShowcase{phi}     \\
+    \VariantShowcase{pi}      \\
+    \VariantShowcase{rho}     \\
+    \VariantShowcase{sigma}   \\
+    \VariantShowcase{theta}   \\
+    \VariantShowcase{Theta}   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+توجه کنید که همهٔ حروف یونانی در حالت ریاضی، مانند همهٔ حروف لاتین، متغیر ریاضی
+شمرده می‌شوند. به‌ویژه \csi{pi} \emph{نباید} برای نشان‌دادن ثابت مشهور به کار رود.
+
+\subsection{قلم‌های ریاضی و چگونگی استفاده از آن‌ها}
+
+هنگام نوشتن ریاضیات تمایل داریم بسته به شیئی که نمادهای ریاضی نمایندگی می‌کنند از
+قلم‌های متفاوتی استفاده کنیم. برای مثال متغیرها با قلم ایتالیک حروف‌چینی می‌شوند، در حالی که
+مجموعه‌های نام‌دار اغلب قلم تزئینی دوخطی (به نام «\lr{blackboard bold}» هم شناخته
+می‌شود) می‌گیرند، برای مثال \(\symbb{N}\). می‌توانید با خانوادهٔ فرمان‌های \cs{sym...} به
+قلم‌های گوناگون دسترسی داشته باشید. برای مثال برای حروف‌چینی حروف دوخطی از فرمان
+\csi{symbb} استفاده کنید.
+\begin{example}
+\[
+  \forall_{p \in \symbb{P}}
+  \exists_{n \in \symbb{N}}
+  p < 5 \lor p^2 = 24n + 1
+\]
+\end{example}
+همهٔ فرمان‌های تغییر قلم در \autoref{tbl:sym_commands} فهرست شده‌اند.
+\begin{table}
+  \ExplSyntaxOn
+  \NewDocumentCommand{\Ncmmr}{m}{
+    \setmathfont{NewCMMath-Regular.otf}
+    #1
+    \setmathfont{latinmodern-math.otf}
+  }
+
+  \NewDocumentCommand{\LStr}{}{ABCabc\ \ldots}
+  \NewDocumentCommand{\GStr}{}{
+    \Alpha\Beta\Gamma\alpha\beta\gamma\ \ldots}
+  \NewDocumentCommand{\NStr}{}{123\ \ldots}
+  \ExplSyntaxOff
+  \caption{فرمان‌هایی که قلم نمادهای ریاضی را تغییر می‌دهند. میدان مثال خالی نشان می‌دهد
+    یونیکد در مجموعهٔ مورد نظر نگاره‌ای تعریف نکرده است.}\label{tbl:sym_commands}
+  \begin{minipage}{\linewidth}
+    \centering
+    \begin{latin}
+    \begin{tabular}{@{}*4l@{}}
+      \toprule
+                      & \multicolumn{3}{c}{Example}                                                           \\
+      \cmidrule(l){2-4}
+      Command         & Latin                        & Greek                          & Numerals              \\
+      \midrule
+
+      \csi{symup}     & \(\symup{\LStr}\)            & \(\symup{\GStr}\)              & \(\symup{\NStr}\)     \\
+      \csi{symbfup}   & \(\symbfup{\LStr}\)          & \(\symbfup{\GStr}\)            & \(\symbfup{\NStr}\)   \\
+      \csi{symit}     & \(\symit{\LStr}\)            & \(\symit{\GStr}\)              &                       \\
+      \csi{symbfit}   & \(\symbfit{\LStr}\)          & \(\symbfit{\GStr}\)            &                       \\
+      \csi{symsfup}   & \(\symsfup{\LStr}\)          &                                & \(\symsfup{\NStr}\)   \\
+      \csi{symbfsfup} & \(\symbfsfup{\LStr}\)        & \(\symbfsfup{\GStr}\)          & \(\symbfsfup{\NStr}\) \\
+      \csi{symsfit}   & \(\symsfit{\LStr}\)          &                                &                       \\
+      \csi{symbfsfit} & \(\symbfsfit{\LStr}\)        & \(\symbfsfit{\GStr}\)          &                       \\
+      \csi{symtt}     & \(\symtt{\LStr}\)            &                                & \(\symtt{\NStr}\)     \\
+      \csi{symbb}\footnote{
+        In the Greek set, only the four presented glyphs (\cs{Gamma}, \cs{Pi},
+        \cs{gamma} and \cs{pi}) are defined by the Unicode standard.
+      }               & \(\symbb{\LStr}\)            & \(\symbb{\Gamma\Pi\gamma\pi}\) & \(\symbb{\NStr}\)     \\
+      \csi{symbbit}\footnote{
+        Only the five presented glyphs (\texttt{D}, \texttt{d}, \texttt{e},
+        \texttt{i} and \texttt{j}) are defined by the Unicode standard.
+      }               & \(\symbbit{Ddeij}\)          &                                &                       \\
+      \csi{symscr}\footnote{
+        The default font does not contain lowercase glyphs. Here they are shown
+        using a different font.
+      }               & \Ncmmr{\(\symscr{\LStr}\)}   &                                &                       \\
+      \csi{symbfscr}\footnote{
+        Same as above.
+      }               & \Ncmmr{\(\symbfscr{\LStr}\)} &                                &                       \\
+      \csi{symfrak}   & \(\symfrak{\LStr}\)          &                                &                       \\
+      \csi{symbffrak} & \(\symbffrak{\LStr}\)        &                                &                       \\
+      \bottomrule
+    \end{tabular}
+    \end{latin}
+  \end{minipage}
+\end{table}
+
+از نوشتن مستقیم این فرمان‌ها در فرمول‌هایتان بپرهیزید. به جای آن باید بسته‌بندی‌های منطقی
+حول آن‌ها بسازید. برای مثال استاندارد \citetitle{iso80000-2}~\cite{iso80000-2} بیان می‌کند
+ثابت‌های ریاضی باید با قلم رومی (راست) نوشته شوند. نوشتن \mintinline{latex}|\symrm{e}| هر بار
+که می‌خواهیم به پایهٔ لگاریتم طبیعی اشاره کنیم کد را کم‌خوانا می‌کند، پس برای ثابت‌هایی که
+می‌خواهیم به کار ببریم بسته‌بندی‌های ساده‌ای می‌سازیم.
+\begin{example}[vertical_mode, examplewidth=0.7\linewidth]
+\NewDocumentCommand{\e}{}{\symrm{e}}
+\NewDocumentCommand{\im}{}{\symrm{i}}
+\NewDocumentCommand{\cpi}{}{\symrm{\pi}}
+\[ \e^{\im\cpi} + 1 = 0 \]
+\end{example}
+
+توابعی مانند \(\sin\) یا \(\log\) باید به سبک رومی نوشته شوند، اما برای این کار نباید از
+فرمان \csi{symrm} استفاده کنید. همان‌طور که نام فرمان نشان می‌دهد، برای نمادهای ریاضی در نظر
+گرفته شده است. چون در «\(\sin\)» حروف \(s\)، \(i\) و \(n\) نماد نیستند، بلکه اجزای نام یک
+عملگر واحدند، فرمان‌های جداگانه‌ای برای حروف‌چینی آن‌ها وجود دارد. خوشبختانه لازم نیست
+مستقیم به آن‌ها دسترسی داشته باشید چون بسیاری از توابع استاندارد از قبل تعریف شده‌اند.
+\begin{example}
+\NewDocumentCommand{\cpi}{}{\symrm{\pi}} %!hide
+\NewDocumentCommand{\e}{}{\symrm{e}} %!hide
+\( \cos(2\cpi) = \ln(\e) \)
+\end{example}
+فهرست کامل توابع از پیش تعریف‌شده در \autoref{tbl:functions} آمده است.
+\begin{table}
+  \caption{همهٔ توابع از پیش تعریف‌شدهٔ \LaTeX{}.}\label{tbl:functions}
+  \begin{tabular}{llllll}
+    \toprule
+    \csi{arccos} & \csi{cos}  & \csi{csc} & \csi{exp}  & \csi{ker}    & \csi{limsup} \\
+    \csi{arcsin} & \csi{cosh} & \csi{deg} & \csi{gcd}  & \csi{lg}     & \csi{ln}     \\
+    \csi{arctan} & \csi{cot}  & \csi{det} & \csi{hom}  & \csi{lim}    & \csi{log}    \\
+    \csi{arg}    & \csi{coth} & \csi{dim} & \csi{inf}  & \csi{liminf} & \csi{max}    \\
+    \csi{sinh}   & \csi{sup}  & \csi{tan} & \csi{tanh} & \csi{min}    & \csi{Pr}     \\
+    \csi{sec}    & \csi{sin}                                                         \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+اگر این‌ها برایتان کافی نیست، از فرمان \csi{DeclareMathOperator} برای تعریف عملگرهای
+خودتان استفاده کنید. این فرمان را فقط در مقدمه می‌توان به کار برد.
+\begin{example}[vertical_mode, examplewidth=0.6\linewidth]
+%!showbegin !hide
+% In preamble
+\DeclareMathOperator{\argh}{argh}
+% ...
+%!showend !hide
+\[ \argh(x) = \sinh(\max(x, x^2)) \]
+\end{example}
+
+\subsection{عملگرهای بزرگ}
+
+در ابتدای \autoref{sec:single_equations} از عملگر جمع برای نمایش برخی قابلیت‌های حروف‌چینی
+ریاضی استفاده کردیم. برای حروف‌چینی آن از فرمان \csi{sum} استفاده کنید؛ حد پایین و بالای
+آن با عملگرهای زیرنویس و بالانویس مشخص می‌شود.
+\begin{example}
+\(
+  \sum_{k=0}^{n} \frac{1}{k^2}
+\)
+\end{example}
+ظاهر آن در سبک متنی با ظاهرش در سبک نمایشی بسیار فرق دارد.
+\begin{example}
+\[
+  \sum_{k=0}^{n} \frac{1}{k^2}
+\]
+\end{example}
+
+این نمونه‌ای از چیزی است که معمولاً «عملگر بزرگ» نامیده می‌شود. عملگرهای دیگری از این
+دست هم هستند، مانند \csi{prod} برای حاصل‌ضرب یا \csi{bigwedge} برای ترکیب عطفی. برخی
+توابع فهرست‌شده در \autoref{tbl:functions} هم عملگر بزرگ‌اند.
+\begin{example}
+\[
+  c = \max_{x\in X} f(x)
+\]
+\end{example}
+
+می‌توانید با نسخهٔ ستاره‌دار فرمان \csi{DeclareMathOperator} عملگرهای بزرگ خودتان را
+تعریف کنید.
+\begin{example}[vertical_mode, examplewidth=0.6\linewidth]
+%!showbegin !hide
+% In preamble
+\DeclareMathOperator*{\nut}{Nut}
+% ...
+%!showend !hide
+\[ \nut_y = \lim_{x \to y} \argh{x} \]
+\end{example}
+
+اگر حدی بلند دارید، شاید منطقی باشد آن را به جای افقی به‌صورت عمودی حروف‌چینی کنید. این
+کار با فرمان \csi{substack} انجام می‌شود. درون آن می‌توانید \cs{\bs} را بگذارید تا نشان
+دهید خط‌های جدید کجا باید شروع شوند.
+\begin{example}
+\[
+  \sum^n_{
+    \substack{0<i<n \\
+    j\subseteq i}
+  }
+   P(i,j) = Q(i,j)
+\]
+\end{example}
+
+نماد انتگرال هم یک عملگر بزرگ است، اما فقط حد پایین را به چپ جابه‌جا می‌کند.
+\begin{example}
+\[
+  \int_a^b \liminf_{a \to x} a^2
+\]
+\end{example}
+از آنجا که نماد به‌شدت به راست خمیده است، حروف‌چینی انتگرال‌های چندگانه به فاصلهٔ بیش از
+حد اطراف آن‌ها می‌انجامد. برای فاصله‌گذاری بهتر به جای آن‌ها از \csi{iint}، \csi{iiint}،
+\csi{iiiint} استفاده کنید.
+\begin{example}
+\[ \int\int\int\int \]
+vs.\
+\[ \iiiint \]
+\end{example}
+
+اگر می‌خواهید رفتار جایگذاری حد عملگرهای بزرگ را سرکوب کنید و کنار آن‌ها متن عادی،
+زیرنویس یا بالانویس حروف‌چینی کنید، می‌توانید آن‌ها را ساده با آکولاد احاطه کنید.
+\begin{example}
+\[
+  {\sum_{a}}^b
+  \qquad%!hide
+  {\int}_a^b
+  \qquad%!hide
+  {\nut^b}_a
+\]
+\end{example}
+اما اگر حدی بلند وجود داشته باشد ممکن است این به فاصلهٔ بیش از حد پیش از زیرنویس یا
+بالانویس‌ها بینجامد.
+\begin{example}
+\[ {\sum_{loooooong}}^{b} \]
+\end{example}
+برای رفع این مشکل از فرمان
+\begin{lscommand}
+  \csi{sideset}[left: m, right: m, symbol: m]
+\end{lscommand}
+استفاده کنید. این فرمان \carg{symbol} را پیش از حروف‌چینی حدهایش با فرمان‌های left و right
+احاطه می‌کند.
+\begin{example}[vertical_mode, examplewidth=0.7\linewidth]
+\[ \sideset{^{a}}{^{b}}{\sum}_{loooooong} \]
+\end{example}
+
+\subsection{آکسان‌های ریاضی}\label{sec:math_accents}
+
+برای نشان‌دادن میانگین حسابی گرفته‌شده روی یک متغیر از نمادگذاری با نوار روی متغیر
+استفاده می‌شود: \(\bar x\). اگر \autoref{accents} را در \autopageref{accents} به یاد
+داشته باشید، ممکن است فکر کنید می‌توان آن را به‌صورت \mintinline{latex}|\=x| نوشت. اما این
+کار نمی‌کند. در واقع هیچ‌یک از فرمان‌های آن جدول در حالت ریاضی کار نمی‌کنند. دلیل مفهومی
+خوبی برای این وجود دارد---آکسان‌های فهرست‌شده در آنجا برای حروف‌چینی حروف غیرلاتینی
+در نظر گرفته شده‌اند که در زبان‌های گوناگون به کار می‌روند. نویسهٔ \mintinline{latex}|\"u|
+قرار است نمایندهٔ \lr{u-umlaut} باشد و اگر در قلم جاری وجود داشته باشد نگارهٔ درست آن
+انتخاب می‌شود. در ریاضی ما \lr{u-umlaut} نمی‌خواهیم---می‌خواهیم عملگر «دو نقطه بالا» را روی
+متغیر \(u\) اعمال کنیم. بنابراین برای این کار فرمان‌های متفاوتی به کار می‌روند.
+
+برای آنکه واقعاً روی یک متغیر نوار بگذارید می‌توانید از فرمان \csi{bar} استفاده کنید.
+آکسان‌های دیگر\index{mathematical!accents} شامل \csi{hat}، \csi{grave}، \csi{acute}،
+\csi{tilde} یا \csi{ddot} هستند. برای فهرست کامل \cite{unicode-math-symbols} را ببینید.
+\begin{example}
+\(\bar{x}\) \(\hat{x}\)
+\(\grave{x}\) \(\acute{x}\)
+\(\tilde{x}\) \(\ddot{x}\)
+\end{example}
+
+بعضی آکسان‌ها نسخهٔ «پهن» هم دارند. این‌ها می‌توانند بیش از یک نویسه را در بر بگیرند.
+در مثال زیر \csi{hat} را با \csi{widehat} مقایسه کنید.
+\begin{example}
+\(\hat{ABC}\) vs.\
+\(\widehat{ABC}\)
+\end{example}
+نسخهٔ پهن آکسان \csi{bar} \csi{overline} نام دارد. اگر بخواهید دورهٔ گردش (repetend) یک
+کسر اعشاری را علامت بزنید مفید است.
+\begin{example}
+\(0.123\overline{456789}\)
+\end{example}
+
+برخی آکسان‌های پهن حتی حد دارند. برای مثال فرمان‌های \csi{overbrace} و \csi{underbrace}
+به شما امکان می‌دهند آکولادهای افقی بسازید که عبارتی بالا یا پایین آن‌ها قرار دارد.
+\begin{example}
+\[
+  \underbrace{
+    \overbrace{(a+b+c)}^6
+    \times
+    \overbrace{(d+e+f)}^7
+  }_{\text{meaning of life}}=42
+\]
+\end{example}
+
+حتی می‌توانید با \csi{overset} و \csi{underset} آکسان‌های ریاضی خودتان را بسازید.
+\begin{example}
+\(\overset{\text{foo}}{x}\)
+\(\underset{\times}{A}\)
+\end{example}
+این فرمان‌ها را هنگام ساختن \wi{رابطه‌های دوتایی} سفارشی هم می‌توان به کار برد. دقت کنید
+فرمان‌های موجود را بازنویسی نکنید!
+\begin{example}
+\(a \overset{\text{def}}{=} b\)
+vs.\ \(a \eqdef b\)
+\end{example}
+
+\subsection{جداکننده‌ها (پرانتزها و مانند آن)}\label{sec:delimiters}
+
+افزون بر پرانتز، کروشه و آکولاد استاندارد، \LaTeX{} انواع نمادها را برای
+\wi{جداکننده‌ها} فراهم می‌کند، مانند:
+\begin{example}
+\[
+  \langle x \rangle
+  \; %!hide
+  \lBrack x \rBrack
+  \; %!hide
+  \lfloor x \rfloor
+  \; %!hide
+  \lvert x \rvert
+\]
+\end{example}
+هرچند همهٔ آن‌ها برای ریاضیات «ویلایی» به‌خوبی کار می‌کنند، وقتی عبارت درون آن‌ها بلند
+می‌شود اوضاع زشت می‌شود.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\[
+  {\lfloor
+    \frac
+    {{\langle\sum_{k=1}^{\infty} k^{-4}\rangle}^3}
+    {\frac{{\lvert\{a,b,c\}\rvert}^8}{{(x^4)}^3}}
+  \rfloor}^6
+\]
+\end{example}
+
+برای رفع این مشکل می‌توانید از فرمان‌های \csi{left} و \csi{right} استفاده کنید. آن‌ها یک
+آرگومان---جداکننده‌ای که باید کشیده شود---می‌گیرند و اندازهٔ آن را بر پایهٔ محتوایی که
+احاطه می‌کنند تنظیم می‌کنند. باید هر \csi{left} را با \csi{right} متناظر ببندید، اما لازم
+نیست از جداکنندهٔ یکسان استفاده کنند.
+\begin{chktexignore}
+\begin{example}
+\[
+  \left(
+    \frac{1}{1 +
+      \frac{1}{1 +
+        \frac{1}{1 +
+          \frac{1}{1 +
+            \sqrt{2}}}}}
+  \right]
+\]
+\end{example}
+\end{chktexignore}
+اگر می‌خواهید جداکننده را فقط در یک سمت عبارت حروف‌چینی کنید، می‌توان مقدار ویژه‌ای داد:
+نویسهٔ نقطه \ai{.} که به‌عنوان جداکنندهٔ نامرئی رفتار می‌شود.
+\begin{example}
+\[
+  x = \left.
+    \sum_{k=1}^{\infty}
+      \frac{1}{k^2}
+  \right\}
+\]
+\end{example}
+
+هرچند گاهی استفادهٔ مستقیم از فرمان‌های \csi{left} و \csi{right} ضروری است، ساده‌ترین حالت
+یعنی استفاده از چند جداکنندهٔ از پیش تعریف‌شده در هر دو سمت رایج‌ترین است. برای این کاربرد
+فرمان
+\begin{lscommand}
+  \csi{DeclarePairedDelimiter}[name: M, left delim: m, right delim: m]
+\end{lscommand}
+واقعاً مفید است. این فرمان فرمان \carg{name} را تعریف می‌کند که ساده آرگومانش را میان
+\carg{left delim} و \carg{right delim} می‌گذارد، در حالی که نسخهٔ ستاره‌دار آن
+علاوه بر آن هنگام حروف‌چینی جداکننده‌ها از فرمان‌های \csi{left} و \csi{right} هم استفاده
+می‌کند.
+\begin{chktexignore}
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\DeclarePairedDelimiter{\size}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\mean}{\langle}{\rangle}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\group}{(}{)}
+\[
+  \floor*{
+    \frac
+    {\mean*{\sum_{k=1}^{\infty} k^{-4}}^3}
+    {\frac{\size*{\set{a,b,c}}^8}{\group*{x^4}^3}}
+  }^6
+\]
+\end{example}
+\end{chktexignore}
+
+در برخی شرایط ویژه ممکن است بخواهید اندازهٔ جداکننده را خودتان انتخاب کنید. این را می‌توانید
+با فرمان‌های \csi{big}، \csi{Big}، \csi{bigg} و \csi{Bigg} انجام دهید. این‌ها را می‌توان یا
+پیش از نماد جداکننده با پسوندهای «l» و «r» گذاشت، یا به‌صورت آرگومان اختیاری به جداکنندهٔ
+تعریف‌شده داد.
+\begin{chktexignore}
+  \begin{example}
+\DeclarePairedDelimiter{%
+  \set}{\{}{\}}
+\( \bigl[ \ddagger \Biggr) \)
+\quad %!hide
+\( \set[\Big]{1,\frac{3}{4}} \)
+\end{example}
+\end{chktexignore}
+
+اگر \csi{DeclarePairedDelimiter} برای شما کافی نیست، فرمان قدرتمندتر
+\csi{DeclarePairedDelimiterX} هم هست. این فرمان به شما امکان می‌دهد جداکننده‌هایی تعریف
+کنید که از بیش از یک بخش تشکیل شده‌اند (مانند براکت‌های دیراک) و آرگومان‌هایشان را
+دستکاری کنید. برای شرح کامل مستندات بستهٔ \pai*{mathtools} را ببینید.
+
+\section{معادله‌های چندخطی}\index{long equations}
+
+محیط‌های ریاضی که تاکنون بحث شد فقط حروف‌چینی معادلهٔ تک‌خطی را اجازه می‌دهند. اما گاهی
+ممکن است معادله بیش از حد بلند باشد و جا نشود.
+\begin{example}
+\begin{equation}
+  a = b + c + d + e + f
+  + g + h + i + j
+  + k + l + m + n + o + p
+\end{equation}
+\end{example}
+در این حالت لازم است شکست خط درون معادله وارد شود. هنگام این کار مهم است چند قاعده را برای
+بهبود خوانایی به یاد داشته باشید:
+\begin{enumerate}
+  \item به‌طور کلی همیشه باید معادله را \emph{پیش از} علامت تساوی یا عملگر شکست.
+  \item شکست پیش از علامت تساوی بر شکست پیش از هر عملگر ترجیح دارد.
+  \item شکست پیش از عملگر جمع یا تفریق بر شکست پیش از عملگر ضرب ترجیح دارد.
+  \item هر نوع شکست دیگر باید در صورت امکان اجتناب شود.
+\end{enumerate}
+
+این بخش چند محیط را برای حروف‌چینی معادله‌ها با شکست خط درونشان معرفی می‌کند. این‌ها و
+موارد بیشتر با جزئیات بیشتر در مستندات بستهٔ \pai*{amsmath} شرح داده شده‌اند.
+
+\subsection{معادله‌های بلند}\label{sec:multline}
+
+ساده‌ترین راه نمایش معادله‌های بلند محیط \ei{multline} است. این محیط امکان می‌دهد شکست خط
+را با فرمان \csi{\bs} وارد کنید.
+\begin{example}
+\begin{multline}
+  a + b + c + d + e
+  + f + g + h + i \\
+  = j + k + l + m + n
+\end{multline}
+\end{example}
+اولین خط در محیط \ei{multline} چپ‌چین و آخرین خط راست‌چین است، در حالی که بقیه وسط‌چین‌اند.
+\begin{example}
+\begin{multline}
+  a + b + c + d + e \\
+  + f + g + h + i \\
+  = j + k + l + m + n
+\end{multline}
+\end{example}
+
+اگر نمی‌خواهید برخی خط‌های میانی وسط‌چین باشند، می‌توانید از فرمان‌های \csi{shoveleft} و
+\csi{shoveright} استفاده کنید تا خط را به چپ‌چین یا راست‌چین مجبور کنید.
+\begin{example}
+\begin{multline}
+  a + b + c \\
+  \shoveleft{+ d + e + f} \\
+  \shoveright{+ g + h + i} \\
+  = j + k + l + m + n
+\end{multline}
+\end{example}
+
+همان‌طور که با \ei{equation*} هست، نسخهٔ ستاره‌دار \ei{multline*} هم وجود دارد که شمارهٔ
+معادله را سرکوب می‌کند.
+
+\subsection{چند معادلهٔ ترازنشده}\index{equation!multiple}
+
+هنگام حروف‌چینی چند معادله درون چند محیط \env{equation}، فاصلهٔ ناخواسته‌ای میان آن‌ها پدید
+می‌آید.
+\begin{example}
+\begin{equation}
+  2 + 2 = 4
+\end{equation}
+\begin{equation}
+  2 \times 2 = 4
+\end{equation}
+\begin{equation}
+  2 + 2 \times 2 = 6
+\end{equation}
+\end{example}
+برای حذف فاصلهٔ اضافی از محیط \ei{gather} استفاده کنید. این محیط امکان می‌دهد با فرمان
+\csi{\bs} خط را بشکنید و هر معادله را وسط‌چین می‌کند.
+\begin{example}
+\begin{gather}
+  2 + 2 = 4 \\
+  2 \times 2 = 4 \\
+  2 + 2 \times 2 = 6
+\end{gather}
+\end{example}
+فرمان‌های شماره‌گذاری معادله، مانند \csi{eqref}، \csi{label} و \csi{tag}، اکنون به خطی که
+در آن حضور دارند اعمال می‌شوند. افزون بر آن فرمان \csi{notag} به شما امکان می‌دهد شماره‌گذاری
+را برای یک خط مشخص سرکوب کنید.
+\begin{example}
+\begin{gather}
+  2 + 2 = 4
+    \tag{Easy}\label{easy} \\
+  2 \times 2 = 4 \notag \\
+  2 + 2 \times 2 = 6
+    \label{hard}
+\end{gather}
+Note:~\eqref{easy} is easier
+than~\eqref{hard}.
+\end{example}
+مثال بالا همچنین نشان می‌دهد وسط‌چین‌شدن معادله‌ها درون محیط ممکن است به طول برچسب بستگی
+داشته باشد. اگر برچسب‌ها و\slash{}یا معادله‌هایتان بلند شد این را به خاطر داشته باشید.
+
+مثل همیشه، نسخهٔ ستاره‌دار محیط، \ei{gather*}، همهٔ شماره‌های معادله را سرکوب می‌کند.
+
+\subsection{چند معادلهٔ تراز‌شده}\label{sec:aligned_equations}
+
+اگر معادله‌های گردآمده نقطهٔ میانی طبیعی دارند، ممکن است محیط \ei{align} برای حروف‌چینی
+آن‌ها بسیار مناسب‌تر باشد. این محیط به شما امکان می‌دهد با درج نویسهٔ \ai{\&}، مانند
+محیط \env{tabular}، معادله‌ها را هم‌تراز کنید. توجه کنید \ai{\&} باید \emph{پیش از} هر
+عملگر دوتایی بیاید تا فاصله‌گذاری درست تولید شود.
+\begin{example}
+\begin{align}
+  2 + 2 & = 2 \times 2 \\
+  3 + 3 & \neq 3 \times 3 \\
+  2 + 2 \times 2 & < 8
+\end{align}
+\end{example}
+
+محیط \ei{align} اجازه می‌دهد با استفاده از \ai{\&} به‌عنوان جداکننده چند تکه ریاضی را در یک
+خط بگذارید. این تکه‌ها جفت‌جفت در نظر گرفته می‌شوند، پس هر نویسهٔ ترازبندی دوم فاصلهٔ
+بزرگ‌تری برای جا دادن فاصلهٔ میان ستون‌ها تولید می‌کند.
+\begin{example}
+\begin{align}
+  a & \succeq b & c & \leq d \\
+  a & \geq d & d & \prec c
+\end{align}
+\end{example}
+
+محیط \ei{align} هنگام نوشتن تبدیل‌های یک معادله روی چند خط هم بسیار مفید است.
+\begin{example}
+\begin{align}
+  \sum_{k=0}^n k
+    &= \sum_{k=0}^{n-1} k + n \\
+    &= \frac{n(n-1)}{2} + n \\
+    &= \frac{n(n+1)}{2}
+\end{align}
+\end{example}
+حتی می‌توانیم از ستون‌های اضافی برای افزودن توضیح خط‌به‌خط با فرمان \csi{text} استفاده کنیم.
+\begin{example}
+\begin{align*}
+  \sum_{k=0}^n k
+    &= \sum_{k=0}^{n-1} k + n
+      && \text{definition} \\
+    &= \frac{n(n - 1)}{2} + n
+      && \text{induction} \\
+    &= \frac{n(n + 1)}{2}
+      && \text{trivial}
+\end{align*}
+\end{example}
+
+فرمان \csi{phantom} از \autoref{sec:math_phantoms} به ما امکان می‌دهد دستگاه‌های معادله را
+درست هم‌تراز کنیم.
+\begin{example}
+\begin{align}
+  a + b + c
+    &= d + e + f \nonumber \\
+    & \phantom{=}\ + g + h
+               \nonumber \\
+    & \phantom{=}\ + i \\
+    &= j + k + l
+\end{align}
+\end{example}
+\LaTeX{} نمادهای رابطه را در فاصله‌های ضخیم \csi{;} و نمادهای دوتایی را در فاصله‌های متوسط
+\csi{:} می‌گذارد. نمادهای \(=\) و \(+\) در مثال ما هر کدام از همین نوع‌اند. فرمان
+\csi{phantom} از \(=\) وضعیت رابطه را برمی‌دارد و دو فاصلهٔ ضخیم کم می‌ماند. از سوی دیگر،
+\LaTeX{} علامت \(+\) پس از \csi{phantom} را نماد دوتایی تفسیر می‌کند و یک فاصلهٔ متوسط کاذب
+می‌سازد. پس به یک فاصلهٔ عادی اضافی نیاز داریم:
+\verb*|\ |\verb| = \; + \; - \:|.
+
+اگر این رویکرد به نظرتان کمی پیچیده است، به \autoref{sec:IEEEeqnarray_intro} نگاه کنید.
+
+\subsection{معادله‌ها به‌عنوان بلوک‌های سازنده}
+
+همهٔ محیط‌هایی که در بالا معرفی شدند را می‌توان با افزودن «\lr{-ed}» به نامشان درون
+معادله‌های دیگر به کار برد. دیگر معادله‌های درونشان را شماره‌گذاری نمی‌کنند و یک آرگومان
+اختیاری موقعیت‌دهی عمودی می‌پذیرند، با همان معنایی که tabular می‌پذیرد (\autoref{sec:tables}
+را در \autopageref{sec:tables} ببینید).
+\begin{example}
+\[
+  \begin{multlined}[t]
+    1 + 2 \\
+    + 3 + 4
+  \end{multlined} =
+  \begin{gathered}[c]
+    1 + 2 \\
+    + 3 + 4
+  \end{gathered} =
+  \begin{aligned}[b]
+    1 & + 2 \\
+      & + 3 + 4
+  \end{aligned}
+\]
+\end{example}
+این‌ها وقتی مفیدند که برای مثال بخواهید معادله‌ای را به چند خط با ترازبندی بشکنید ولی فقط
+یک شمارهٔ معادله حفظ شود.
+\begin{example}
+\begin{equation}
+  \begin{aligned}
+    2 + 2 \times 2
+      &= 2 \times 2 + 2 \\
+      &\neq 2 \times (2 + 2) \\
+  \end{aligned}
+\end{equation}
+\end{example}
+در صورت نیاز می‌توان آن‌ها را آزادانه تودرتو هم به کار برد.
+\begin{example}
+\begin{align}
+  a + b + c
+    &= \begin{multlined}[t]
+      d + e \\
+      + e + f \\
+      + h
+    \end{multlined} \\
+    &= \begin{aligned}[t]
+      i &+ j \\
+        &- k \\
+        &\div m \\
+        &\times n
+    \end{aligned} \\
+    &= o + p + q
+\end{align}
+\end{example}
+
+\subsection{محیط IEEEeqnarray}\label{sec:IEEEeqnarray_intro}
+
+اگر محیط‌های تعریف‌شده در \ei{amsmath} نیازهای شما را برآورده نمی‌کنند، می‌توانید
+\ei{IEEEeqnarray} از بستهٔ \pai*{IEEEtrantools} را امتحان کنید. این محیط به شما امکان
+می‌دهد، مانند محیط \env{tabular}، ترازبندی هر ستون ریاضی را جداگانه مشخص کنید. اینجا چند
+قابلیت پایهٔ آن را ارائه می‌کنیم. اطلاعات بیشتر دربارهٔ \lr{\texttt{IEEEeqnarray}} را در
+پیوست F از~\cite{IEEEtran_HOWTO} می‌توان یافت.
+
+برای مشخص‌کردن ترازبندی ستون‌ها از \cargv{l}، \cargv{c} و \cargv{r} استفاده کنید. نسخهٔ
+حروف بزرگ آن‌ها فاصلهٔ کوچکی نیز اطراف ستون می‌افزاید که در مورد عملگرهای دوتایی مفید است.
+برای مثال برای تقلید محیط \ei{align} می‌توانیم از \cargv{rCl} استفاده کنیم، یعنی سه ستون:
+ستون اول راست‌تراز، ستون میانی وسط‌چین با کمی فاصلهٔ بیشتر در اطرافش و ستون سوم چپ‌تراز.
+\begin{example}
+\begin{IEEEeqnarray}{rCl}
+  a & = & b + c \\
+  & = & d + e + f + g + h \\
+  & = & i + j + k
+\end{IEEEeqnarray}
+\end{example}
+
+برخلاف محیط‌های \pai{amsmath}، \ei{IEEEeqnarray} نمی‌کوشد از برخورد معادله و شمارهٔ آن
+جلوگیری کند.
+\begin{example}
+\begin{IEEEeqnarray}{rCl}
+  a & = & b + c \\
+  & = & d + e + f
+    + g + h + i + j \\
+  & = & k + l + m + n.
+\end{IEEEeqnarray}
+\end{example}
+برای پرهیز از این، از \csi{IEEEeqnarraynumspace} روی خط مشکل‌دار استفاده کنید. این فرمان
+کل معادله را به چپ می‌برد تا شمارهٔ موجود روی آن خط جا شود.
+\begin{example}
+\begin{IEEEeqnarray}{rCl}
+  a & = & b + c  \\
+  & = & d + e + f
+    + g + h + i + j
+    \IEEEeqnarraynumspace \\
+  & = & k + l + m + n.
+\end{IEEEeqnarray}
+\end{example}
+
+همچنین می‌توانید از \csi{IEEEeqnarraymulticol} برای تنظیم فقط یک خط درون محیط استفاده کنید،
+که کاربردش مشابه محیط \cs{multicol} است.
+\begin{example}
+\begin{IEEEeqnarray}{rCl}
+  \IEEEeqnarraymulticol{3}{l}{
+    a + b + c + d = e + f
+  } \\
+  e + f & = & g + h \\
+  & = & i + j + k + l + m
+\end{IEEEeqnarray}
+\end{example}
+
+اگر خط مشخصی نباید شمارهٔ معادله داشته باشد، می‌توان شماره را با \csi{notag}، همان‌طور که
+پیش‌تر بحث شد، سرکوب کرد. افزون بر این \pai{IEEEtrantools} فرمان‌های \csi{IEEEyesnumber} و
+\csi{IEEEyessubnumber} را تعریف می‌کند. فرمان اول را می‌توان برای روشن‌کردن شماره‌گذاری
+درون نسخهٔ ستاره‌دار یک محیط به کار برد.
+\begin{example}
+\begin{IEEEeqnarray*}{rCl}
+  a & = & b + c \\
+  & = & d + e \IEEEyesnumber\\
+  & = & f + g
+\end{IEEEeqnarray*}
+\end{example}
+فرمان دوم شماره‌گذاری را به نشان‌دادن زیرعبارت‌ها تغییر می‌دهد.
+\begin{example}
+\begin{IEEEeqnarray}{rCl}
+  a & = & b + c \\
+  & = & d + e \notag \\
+  & = & f + g
+    \IEEEyessubnumber
+\end{IEEEeqnarray}
+\end{example}
+توجه کنید که فرمان‌های \cs{label} باید در نهایت پس از این‌ها بیایند.
+
+این هم رویکرد جایگزینی برای مثال \csi{phantom} بالا. به \csi{negmedspace} اضافی‌ای که برای
+جداکردن درست علامت جمع از نام متغیر لازم است توجه کنید. فرمان \csi{negmedspace{}} یک فاصلهٔ
+منفی متوسط می‌افزاید که فاصله‌ای را که \LaTeX{} در فرمولی مانند \(a+b\) میان متغیر و عملگر
+می‌گذارد خنثی می‌کند، در حالی که وقتی \LaTeX{} تصمیم می‌گیرد نماد بعدی رابطه است یا
+عملگر یگانی، نقش یک متغیر را بازی می‌کند.
+\begin{example}
+\begin{IEEEeqnarray*}{rCl}
+a & = & b + c + d \\
+& & + e \quad \text{too narrow!}\\
+& & \negmedspace{} + e \\
+& = & f + 2e
+\end{IEEEeqnarray*}
+\end{example}
+
+\section{یکاها}\label{sec:units}\index{units (SI)}\index{SI}
+
+هنگام کار با داده‌های دنیای واقعی، اغلب خود را در حال نوشتن یکاهایی مانند
+\lr{\qty{10}{\kg}} یا \lr{\qty{25}{\coulomb\per\mole}} می‌یابید. در نگارش فنی انتقال دقیق
+مقدارها برای پرهیز از خطا و ابهام حیاتی است. \emph{دستگاه بین‌المللی یکاها}
+(\emph{SI})~\cite{si} مجموعهٔ مفصلی از قواعد حروف‌چینی دارد. برای مثال ممکن است متوجه شده
+باشید در جملهٔ اول فاصلهٔ میان \lr{\num{10}} و \lr{\unit{\kg}} از فاصلهٔ میان واژه‌ها کمتر
+است.
+
+خوشبختانه به لطف ماهیت منطقی نشانه‌گذاری \LaTeX{} و بستهٔ عالی \pai*{siunitx} لازم نیست
+بیشتر قواعد را بدانید. فقط از فرمان‌های ویژهٔ یکایی که بسته فراهم می‌کند استفاده کنید و
+همهٔ یکاها در نوشتارتان درست حروف‌چینی می‌شوند.
+
+\subsection{دام‌های یکاهای ساده‌لوحانه واردشده}
+
+ساده‌لوحانه ممکن است یکاها را این‌گونه بنویسید:
+\begin{example}
+The speed of light
+is exactly 299792458 m/s.
+\end{example}
+این ممکن است در ابتدا خوب به نظر برسد، اما اگر نوشتار بلندتر شود احتمالاً به وضعیتی
+می‌رسید که شکست خط ناخوشایندی رخ می‌دهد.
+\begin{example}
+\ldots{} The speed of light
+is 299792458 m/s. Thus, we
+can calculate \ldots
+\end{example}
+یک فاصلهٔ نشکن این مشکل را رفع می‌کند، اما مشکل بعدی از قبل در کمین است---فاصلهٔ میان
+عددها. ارقام عددهای بلند باید گروه‌بندی شوند تا خواندنشان آسان‌تر شود. مثال بالا باید این‌گونه
+نوشته شود:
+\begin{example}
+The speed of light is
+299~792~458~m/s.
+\end{example}
+چالش دیگری هنگام نوشتن یکاها درون حالت ریاضی پدید می‌آید
+\begin{example}
+\(10~\frac{m}{s}
+  \times 12~s = 120~m\)
+\end{example}
+اینجا باید مطمئن شویم یکاها با قلم رومی نوشته می‌شوند. مثال بالا باید آن‌گاه این‌گونه
+نوشته شود
+\begin{example}
+\(10~\frac{\textrm{m}}
+  {\textrm{s}}
+  \times 12~\textrm{s}
+  = 120~\textrm{m}\)
+\end{example}
+امیدواریم این مثال‌ها نشان داده باشند چرا به روش بهتری نیاز است.
+
+\subsection{فرمان‌های پایهٔ بستهٔ \pai{siunitx}}
+
+فرمان‌های پایهٔ بستهٔ \pai{siunitx} عبارت‌اند از
+\begin{lscommand}
+  \csi{num}[options: o, number: m]\\
+  \csi{unit}[options: o, unit: m]\\
+  \csi{qty}[options:o, number:m, unit:m]
+\end{lscommand}
+فرمان \csi{num} یک عدد را حروف‌چینی می‌کند، \csi{unit} یک یکا را و \csi{qty} یک کمیت را،
+یعنی عددی که پس از آن یکایی می‌آید. همهٔ فرمان‌ها یک آرگومان اختیاری \carg{options} دارند
+که فهرستی از جفت‌های کلید-مقدار با ویرگول است و می‌تواند بر خروجی فرمان اثر بگذارد.
+آرگومان \carg{unit} را می‌توان به یکی از دو سبک داد، «تحت‌اللفظی» یا «تفسیرشده».
+
+در حالت تحت‌اللفظی یکاها به‌صورت رشته‌ای از حروف وارد می‌شوند
+\begin{example}
+\unit{kg} is a unit,
+\qty{10}{m/s} is a quantity
+\end{example}
+فاصله‌ها در حالت تحت‌اللفظی نادیده گرفته می‌شوند. اگر می‌خواهید حاصل‌ضرب یکاها را درج
+کنید، یا نقطه \ai{.} یا تیلدا \ai{\~{}} به کار ببرید.
+\begin{example}
+\unit{N} is
+not \unit{kg m / s^2},
+but \unit{kg.m / s^2}
+or \unit{kg~m / s^2}
+\end{example}
+
+در مقابل، در حالت تفسیرشده یکاها با ماکروهای از پیش تعریف‌شده وارد می‌شوند:
+\begin{example}
+\unit{\kilo\gram} is a unit,
+\qty{10}{\metre\per\second}
+is a quantity
+\end{example}
+در نگاه اول ممکن است این کمتر راحت به نظر برسد، اما این به بسته امکان می‌دهد ساختار
+منطقی یکاها را بشناسد، یعنی قالب‌بندی را می‌توان در لحظه تغییر داد.
+\begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+Which one do you prefer:
+\(\unit{\newton} = \unit{
+  \kilo\gram\metre\per\square\second}\),
+\(\unit{\newton} = \unit[per-mode = fraction]{
+  \kilo\gram\metre\per\second\squared}\) or
+\(\unit{\N} = \unit[per-mode = symbol]{
+  \kg\m\per\s\tothe{2}}\)?
+\end{example}
+فرمان‌های \csi{gram}، \csi{kilo}، \csi{per} نسبتاً گویای خودشان هستند. همان‌طور که می‌بینید،
+از گزینهٔ \cargv{per-mode} هم برای اثرگذاشتن بر سبک یکا استفاده کردیم. در حالی که فرمان
+\csi{tothe} بالانویس‌های دلخواه را حروف‌چینی می‌کند، فرمان \csi{of} زیرنویس‌های دلخواه را
+که به آن‌ها توصیف‌گر (qualifier) گفته می‌شود حروف‌چینی می‌کند.
+\begin{example}
+\unit{\kg\of{mol}},
+\unit{\bel\of{i}}
+\end{example}
+
+توجه کنید که فرمان \csi{per} به‌طور پیش‌فرض فقط روی یکای بعدی کار می‌کند. اگر می‌خواهیم روی
+همهٔ یکاهای بعدی اعمال شود می‌توانیم از گزینهٔ \cargv{sticky-per} استفاده کنیم.
+\begin{example}[examplewidth=0.7\linewidth, vertical_mode]
+The unit of thermal conductivity is
+\unit{\watt\per\metre\per\kelvin}
+or equivalently
+\unit[sticky-per]{\m\kg\per\s\cubed\K}.
+\end{example}
+
+گاهی ممکن است بخواهید یکاها رنگ متفاوتی بگیرند تا برجسته‌تر شوند. این را می‌توان با
+\cargv{unit-color} انجام داد. گزینه‌های \cargv{number-color} و \cargv{color} را می‌توان برای
+رنگ‌کردن فقط مقدارهای عددی یا کل کمیت‌ها به کار برد. اگر می‌خواهید یک یکای واحد را درون یکای
+مرکب برجسته کنید، می‌توانید از فرمان \csi{highlight} استفاده کنید.
+\begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\qty[unit-color = red   ]{9.81}{\m\per\s\squared},
+\qty[number-color = blue]{9.81}{\m\per\s\squared},
+\qty[color = green      ]{9.81}{\m\per\s\squared},
+\qty{9.81}{\m\per\highlight{orange}\s\squared}
+\end{example}
+
+اکنون توجه‌مان را به عددها معطوف کنیم. مقدارهای عددی همیشه از نقطه به‌عنوان جداکنندهٔ
+اعشار استفاده می‌کنند، صرف‌نظر از نمادی که وارد شده است. اگر می‌خواهید از ویرگول به‌عنوان
+جداکنندهٔ اعشار استفاده کنید، گزینهٔ \cargv{output-decimal-marker} را تغییر دهید.
+\begin{example}
+\NewDocumentCommand{\cpi}{}{\symrm{\pi}} %!hide
+\(\cpi \approx \num{3.14159}\)
+\\ %!hide
+\(\cpi \approx \num{3,14159}\)
+\\ %!hide
+\(\cpi \approx \num[
+  output-decimal-marker={,}
+]{3.14159}\)
+\end{example}
+
+عددها را می‌توان با نمادگذاری نمایی هم وارد کرد. نمادهای پیش از نما و پایه را می‌توان با
+گزینه‌های \cargv{exponent-product} و \cargv{exponent-base} کنترل کرد
+\begin{example}
+\(\qty{1}{\tonne}
+  = \qty{1e6}{\g}\) \\
+\(\qty{1}{\gibi\byte} = \qty[
+  exponent-base = 2,
+]{1e30}{\byte}\) \\
+\(\qty{1}{\L} = \qty[
+  exponent-product = \cdot,
+]{1e-3}{\cubic\m}\)
+\end{example}
+
+اگر می‌خواهیم همهٔ عددها صرف‌نظر از شکل واردشده در نمادگذاری نمایی قالب‌بندی شوند، می‌توانیم
+از گزینهٔ \cargv{exponent-mode} استفاده کنیم.
+\begin{example}
+\(2^{16} = \num{65536}\) \\
+\(2^{16} = \num[
+  exponent-mode = scientific,
+]{65536}\) \\
+\(2^{16} = \num[
+  exponent-mode = engineering,
+]{65536}\) \\
+\(2^{16} = \num[
+  exponent-mode = fixed,
+]{65.536e3}\) \\
+\(2^{16} = \num[
+  exponent-mode = fixed,
+  fixed-exponent = 5,
+]{65.536e3}\)
+\end{example}
+
+در برخی رشته‌ها ممکن است رایج باشد که عدم‌قطعیت را کنار عددها بنویسند. این را می‌توان به
+چند روش انجام داد. برای سفارشی‌کردن ظاهر عدم‌قطعیت‌ها از گزینهٔ \cargv{uncertainty-mode}
+استفاده کنید.
+\begin{example}
+\(M_{\oplus} = \qty{
+  5.9722(6) e24}{\kg}\)
+  \\ %!hide
+\(M_{\oplus} = \qty{
+  5.9722 +- 0.0006 e24}{\kg}\)
+  \\ %!hide
+\(M_{\oplus} = \qty{
+  5.9722 \pm 0.0006 e24}{\kg}\)
+  \\ %!hide
+\(M_{\oplus} = \qty[
+    uncertainty-mode = separate
+  ]{5.9722(6) e24}{\kg}\)
+  \\ %!hide
+\(M_{\oplus} = \qty[
+  uncertainty-mode = full
+]{5.9722(6) e24}{\kg}\)
+\end{example}
+
+\pai{siunitx} به‌طور پیش‌فرض کمیت‌ها را در حالت ریاضی حروف‌چینی می‌کند. اگر برای متن نوشتار
+قلم متفاوتی به کار می‌برید این می‌تواند به‌ویژه ناهماهنگ باشد. یک راه‌حل ساده تنظیم گزینهٔ
+\cargv{mode} روی \cargv{text} است.
+\begin{example}
+\sffamily %!hide
+\qty{1}{\degreeCelsius} is
+equal to \qty{1}{\kelvin},
+but \qty[
+  mode = text,
+]{0}{\degreeCelsius} is \qty[
+  mode = text,
+]{-273.15}{\kelvin}.
+Bizarre, isn't it?
+\end{example}
+اگر نوشتار شما هم ریاضی و هم متن عادی دارد، احتمالاً بهتر است از یک قلم ریاضی متناسب
+استفاده کنید. دربارهٔ این بیشتر در
+\autoref{sec:math_fonts} بخوانید.
+
+رفتار فرمان‌ها در حروف‌چینی یکاها و کمیت‌ها را می‌توان حتی بیشتر سفارشی کرد. برای فهرست
+کامل گزینه‌ها مستندات بستهٔ \pai{siunitx} را ببینید.
+
+برای پرهیز از تکرار گزینه‌ها با هر فرمان، از فرمان
+\begin{lscommand}
+  \csi{sisetup}[options: m]
+\end{lscommand}
+استفاده کنید. می‌توان آن را در مقدمه برای اطمینان از سبک یکنواخت در سرتاسر نوشتار به کار
+برد، یا درون نوشتار وقتی سبک فقط باید در یک عنصر مشخص، مانند یک جدول، تغییر کند. این
+گزینه‌ها را می‌توان به‌صورت گزینه‌های بسته هم داد. \autoref{sistandaloneexa} نمونه‌ای از
+استفادهٔ بسته را در یک نوشتار کامل نشان می‌دهد.
+\begin{listing}
+  \begin{example}[standalone,
+    template=empty,
+    examplewidth=\linewidth,paperwidth=12cm,
+    paperheight=5.5cm,
+    vertical_mode]
+\documentclass{article}
+
+\usepackage[paperheight=\height,paperwidth=\width,margin=0.3cm]{geometry} %!hide
+\sloppy %!hide
+\usepackage{booktabs}
+\usepackage[per-mode = fraction, unit-color = red]{siunitx}
+
+\begin{document}
+Units are typeset like this: \qty{9.81}{\m\per\s\squared}.
+\begin{table}[h]
+  \centering
+  \sisetup{exponent-mode = fixed, fixed-exponent = 1}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    No. & Result (\unit{\kg}) \\
+    \midrule
+    1   & \num{12.3}          \\
+    2   & \num{0.3}           \\
+    3   & \num{1e2}           \\
+    \bottomrule
+  \end{tabular}
+  \caption{Measurement results.
+    Here custom options are used.}\label{table}
+\end{table}
+
+Now we are back to normal: \qty{3.637e-4}{\m\squared\per\s}.
+\end{document}
+\end{example}
+  \caption{مثالی از استفادهٔ \pai{siunitx} در یک نوشتار.}%
+  \label{sistandaloneexa}
+\end{listing}
+
+\subsection{فرمان‌های دیگر \pai{siunitx}}
+
+افزون بر فرمان‌های پایه که در بالا شرح داده شد، \pai{siunitx} چند فرمان مفید دیگر هم تعریف
+می‌کند.
+
+زاویه‌ها از این نظر ویژه‌اند که هنگام تقسیم‌بندی از پایهٔ \(60\) به جای پایهٔ \(10\)
+استفاده می‌کنند. فرمان
+\begin{lscommand}
+  \csi{ang}[options: o, angle: m]
+\end{lscommand}
+برای ساده‌کردن وارد کردن آن‌ها وجود دارد. اگر آن‌ها با نقطه‌ویرگول به‌عنوان جداکننده وارد
+شوند، عددهای بعدی دقیقه و ثانیه فرض می‌شوند. اگر به‌صورت عدد اعشاری داده شوند، همان‌طور
+نمایش داده می‌شوند.
+\begin{example}
+\ang{10}
+\qquad %!hide
+\ang{1;2;3}
+\qquad %!hide
+\ang{;;20} \\
+\ang{32.5}
+\qquad %!hide
+\qty{60}{\degree}
+\end{example}
+
+هنگام فهرست‌کردن چند عدد می‌توانیم از فرمان
+\begin{lscommand}
+  \csi{numlist}[options: o, numbers: m]
+\end{lscommand}
+استفاده کنیم، که در آن \carg{numbers} با نقطه‌ویرگول جدا می‌شوند. این فرمان به بافت
+حساس است، یعنی هنگام استفاده با \pai{polyglossia} نتایج درست تولید می‌کند.
+\begin{example}[standalone, paperwidth=5cm, paperheight=2cm]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{german}\usepackage{siunitx}%!hide
+\begin{document}%!hide
+\numlist{1;2;3;4}
+
+\begin{german}
+  \numlist{1;2;3;4}
+\end{german}
+\end{document}%!hide
+\end{example}
+
+این بسته فرمان‌های اختصاصی برای کار با حاصل‌ضرب و بازهٔ عددها هم دارد. عددها در حاصل‌ضرب
+باید با حرف \verb|x| جدا شوند.
+\begin{example}[standalone, paperwidth=5cm, paperheight=2.5cm]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{german}\usepackage{siunitx}%!hide
+\begin{document}%!hide
+Pick a number from
+range \numrange{1}{10}. \\
+\numproduct{2x5} is \(10\). \\
+\begin{german}
+  \numrange{1}{10}
+\end{german}
+\end{document}%!hide
+\end{example}
+
+همهٔ این فرمان‌ها نسخه‌های کمیتی هم دارند.
+\begin{example}
+Obtained results:
+\qtylist{2;5;7}{\L}.\\
+Acceptable range is
+\qtyrange{1}{10}{\kg}. \\
+This area is
+\qtyproduct{2x5}{\metre}.
+\end{example}
+
+اگر با مکانیک کوانتومی سروکار داریم، ممکن است عددهای مختلط مفید باشند. برای حروف‌چینی آن‌ها
+از \csi{complexnum} و \csi{complexqty} استفاده کنید. می‌توان آن‌ها را هم به شکل دکارتی و هم
+به شکل مختصات قطبی وارد کرد.
+\begin{example}[examplewidth=0.5\linewidth]
+The conjugate of
+\complexnum{2+3i} is
+\complexnum{2-3i}
+which is approximately
+\complexnum{3.6056:-56.310}. \\
+Why is my scale showing my
+weight is
+\complexqty{65+i21}{\kg}?
+\end{example}
+
+گاهی یکایی که می‌خواهیم استفاده کنیم موجود نیست. برای مثال، در سرتاسر این کتاب یکای
+پوینت تایپوگرافی هنگام صحبت دربارهٔ اندازهٔ قلم به کار می‌رود. برای تعریف آن می‌توانیم از
+فرمان
+\begin{lscommand}
+  \csi{DeclareSIUnit}[options:o, unit:m, symbol:m]
+\end{lscommand}
+استفاده کنیم. \carg{unit} ماکرویی است که در حالت تفسیرشده به کار می‌بریم، در حالی که
+\carg{symbol} نمادِ حروف‌چینی‌شده است. \carg{options} به ما اجازه می‌دهد پیش‌فرض‌هایی برای،
+مثلاً، فاصله‌گذاری یکا در کمیت‌ها تعریف کنیم.
+\begin{example}
+\DeclareSIUnit{\pt}{pt}
+The default font size
+in \LaTeX{} is \qty{10}{\pt}.
+\end{example}
+
+این فرمان را همچنین می‌توان وقتی خواست ظاهر یک یکای از پیش تعریف‌شده را تنظیم کرد به کار
+برد. برای مثال لیتر پیش‌فرض با «\lr{L}» بزرگ حروف‌چینی می‌شود، اما ممکن است بخواهید آن را
+به «\lr{l}» کوچک تغییر دهید.
+\begin{example}
+Litre before redefining:
+\unit{\L}. \\
+\DeclareSIUnit{\litre}{l}
+Litre after redefining:
+\unit{\L}.
+\end{example}
+
+به‌طور مشابه فرمان‌های
+\begin{lscommand}
+  \csi{DeclareSIPrefix}    \\
+  \csi{DeclareSIPower}     \\
+  \csi{DeclareSIQualifier}
+\end{lscommand}
+تعریف ماکروهای مربوط به یکا را در صورتی که موارد اضافی لازم باشد ممکن می‌کنند.
+\begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\DeclareSIUnit{\pt}{pt}
+\DeclareSIPower{\quartic}{\tothefourth}{4}
+\DeclareSIPrefix{\decakilo}{dk}{4}
+\DeclareSIQualifier{\polymer}{pol}
+
+It's over \qty{9000}{\quartic\decakilo\pt\polymer}!
+\end{example}
+
+\subsection{ستون‌های جدول با عدد}\label{sec:sitables}\index{decimal
+  alignment}
+
+هنگام حروف‌چینی جدول‌هایی که داده‌های عددی دارند، اغلب مفید است آن‌ها را بر پایهٔ ممیز
+اعشار هم‌تراز کنیم تا بتوان به‌آسانی مقایسه‌شان کرد. بستهٔ \pai{siunitx} برای این منظور
+مشخص‌کنندهٔ ستون ویژه‌ای، \cargv{S}، به محیط \ei{tabular} می‌افزاید. داده‌های غیرعددی در
+چنین ستون‌هایی باید با آکولاد احاطه شوند.
+\begin{listing}
+  \begin{example}[examplewidth=0.7\linewidth, vertical_mode]
+\begin{tabular}{@{}lS@{}}
+  \toprule
+  Day       & {Candy eaten (\unit{\g})} \\
+  \midrule
+  Monday    & .3011                     \\
+  Tuesday   & 54.86                     \\
+  Wednesday & 1000.9722                 \\
+  Thursday  & -1000.9722                \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثال ساده‌ای از استفادهٔ مشخصهٔ ستون \cargv{S} در \pai{siunitx}.}
+\end{listing}
+
+هنگام ارائهٔ داده‌های عددی، مانند بالا، خوب است دو قاعدهٔ زیر را به یاد داشته باشید:
+\begin{itemize}
+  \item هرگز صفر ابتدای ممیز اعشار را حذف نکنید.
+  \item اگر یکا در همهٔ خانه‌ها یکسان است، آن را در سرستون بگذارید.
+\end{itemize}
+همهٔ عددهای درون ستون‌های \cargv{S} به‌طور خودکار توسط \pai{siunitx} تجزیه می‌شوند، یعنی
+اگر از آن استفاده کنیم قاعدهٔ اول برای ما اعمال می‌شود.
+
+برای اثرگذاشتن بر گزینه‌های تجزیه\slash{}نمایش یک ستون مشخص، آن‌ها را درون کروشه به
+مشخصهٔ ستون بدهید. برای مثال \autoref{lst:siunitxS} را ببینید.
+\begin{listing}
+  \begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\DeclareSIUnit{\eur}{\euro}
+\begin{tabular} {
+    @{}l
+    S[output-decimal-marker={,},
+      per-mode=symbol]@{}
+  }
+  \toprule
+  Candy        & {Price (\unit{\eur\per\kg})} \\
+  \midrule
+  Chocolate    & 11.30                        \\
+  Lollipops    & 15.86                        \\
+  Marshmallows & 5.97                         \\
+  Golden taffy & 1125.12                      \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از استفادهٔ پارامترهای اختیاری در مشخصهٔ یک ستون \cargv{S}.}\label{lst:siunitxS}
+\end{listing}
+
+افزون بر گزینه‌های استاندارد، گزینه‌های ویژهٔ جدول هم هست که می‌توان به ستون‌ها داد.
+مهم‌ترین آن‌ها \cargv{table-format} است. به‌طور پیش‌فرض مشخص‌کنندهٔ \cargv{S} ممیز اعشار را
+وسط‌چین می‌کند و در دو سمتش فاصلهٔ برابر می‌گذارد. اگر طول بخش‌های صحیح و کسری بسیار متفاوت
+باشد این به فضای خالی فراوانی می‌انجامد، همان‌طور که در \autoref{lst:toowide} دیده می‌شود.
+\begin{listing}
+  \begin{example}[examplewidth=0.7\linewidth, vertical_mode]
+\sisetup{exponent-mode = fixed}
+\begin{tabular} {@{}SS@{}}
+  \toprule
+  {\unit{\ug}} & {\unit{\kg}} \\
+  \midrule
+  1 & 1e-9 \\
+  0.2 & 2e-10 \\
+  35 & 35e-8 \\
+  -100 & -1e-7 \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{ضدمثالی از استفادهٔ مشخصهٔ ستون \cargv{S} در \pai{siunitx} بدون تنظیم
+    \cargv{table-format}.}\label{lst:toowide}
+\end{listing}
+آن‌گاه می‌توانیم از \cargv{table-format} استفاده کنیم تا به \LaTeX{} بگوییم چه مقدار جا
+باید پیش و پس از نقطه رزرو شود. برای مثال \cargv{6.2} یعنی باید برای ۶ رقم پیش از ممیز
+اعشار و دو رقم پس از آن جا رزرو شود. قالب همچنین می‌تواند اطلاعاتی دربارهٔ علامت‌ها، نماها یا
+متن اطراف عددها داشته باشد. برای مثال \autoref{lst:tableformat} را ببینید.
+\begin{listing}
+  \begin{example}[examplewidth=0.7\linewidth, vertical_mode]
+\sisetup{exponent-mode = fixed}
+\begin{tabular} {
+    @{}
+    S[table-format = +3.1]
+    S[table-format = +1.10]
+    @{}
+  }
+  \toprule
+  \multicolumn{2}{c}{Weight} \\
+  \midrule
+  {\unit{\ug}} & {\unit{\kg}} \\
+  \midrule
+  1 & 1e-9 \\
+  0.2 & 2e-10 \\
+  35 & 35e-8 \\
+  -100 & -1e-7 \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از استفادهٔ مشخصهٔ ستون \cargv{S} در \pai{siunitx} با کلید
+    \cargv{table-format}.}\label{lst:tableformat}
+\end{listing}
+
+به‌طور پیش‌فرض عددها و متن درون ستون‌های \cargv{S} وسط‌چین‌اند. اگر می‌خواهید ترازبندی را
+تغییر دهید، از گزینه‌های \cargv{table-number-alignment} و \cargv{table-text-alignment}
+استفاده کنید. برای مثال \autoref{lst:salignment} را ببینید.
+\begin{listing}
+  \begin{example}[examplewidth=0.7\linewidth, vertical_mode]
+\begin{tabular} {
+    @{}
+    S[
+      table-format = 2.1(1.1),
+      table-number-alignment = left,
+      uncertainty-mode = separate,
+    ]
+    S[
+      table-format = 2.2e2{ big!},
+      table-text-alignment = right,
+    ]
+    @{}
+  }
+  \toprule
+  {Confidence (\unit{\percent})}
+    & {Value} \\
+  \midrule
+  57.1(2) & 10e2 \\
+  25.3(0) & 2e-1 \\
+  0(0.1)  & 99.99e99{ big!} \\
+  92(1)      & 7.2e10 \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از هم‌تراز کردن متن و عددها درون ستون \cargv{S} در \pai{siunitx}.}\label{lst:salignment}
+\end{listing}
+عددها را می‌توان درون \csi{multicol} یا \csi{multirow} هم با فرمان \csi{tablenum}، همان‌طور
+که در \autoref{lst:tablenum} دیده می‌شود، هم‌تراز کرد.
+\begin{listing}
+  \begin{example}[examplewidth=0.75\linewidth, vertical_mode]
+\sisetup{table-format = 4.4e1}
+\begin{tabular}{@{}lr@{}}
+  \toprule
+  Candy     & Friend                         \\
+  \midrule
+  Chocolate & Peter                          \\
+  Lollipop  & Jane                           \\
+  \multicolumn{2}{c}{\tablenum{12,34 e0}}    \\
+  \multicolumn{2}{c}{\tablenum{333.5567 e1}} \\
+  \multicolumn{2}{c}{\tablenum{4563.21 e2}}  \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از استفادهٔ فرمان \csi{tablenum}.}\label{lst:tablenum}
+\end{listing}
+
+اگر ترازبندی ممیز اعشار را نمی‌خواهید اما همچنان می‌خواهید عددهای ستون‌ها را
+\pai{siunitx} قالب‌بندی کند، \cargv{table-alignment-mode} را به \cargv{none} تغییر دهید.
+برای مثال \autoref{lst:snoalignment} را ببینید.
+\begin{listing}
+  \begin{example}
+\sisetup{
+  table-alignment-mode = none,
+  output-decimal-marker = {,},
+  unit-color = red,
+}
+\begin{tabular}{@{}cS@{}}
+  \toprule
+  Variable & {Value} \\
+  \midrule
+  foo & 101.892 \\
+  bar & 2e-1 \\
+  baz & \qty{2.1}{\kg}  \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از استفادهٔ مشخص‌کنندهٔ ستون \cargv{S} بدون هم‌تراز کردن عددها.}\label{lst:snoalignment}
+\end{listing}
+
+\section{ماتریس‌ها و مانند آن}\label{sec:arraymat}
+
+حروف‌چینی ماتریس‌ها\index{matrix} در \LaTeX{} با محیط \ei{matrix} از بسته‌های
+\pai*{amsmath} ممکن است. این محیط ساده سطرها و ستون‌ها را مانند محیط \env{tabular}
+هم‌تراز می‌کند و هیچ جداکننده‌ای اطراف محتوایش نمی‌گذارد. برخلاف tabular، مشخص‌کنندهٔ ستون
+نمی‌پذیرد و هر ورودی آن در حالت ریاضی حروف‌چینی می‌شود. بیشترین تعداد ستونی که یک
+\ei{matrix} می‌تواند داشته باشد \(10\) است.
+\begin{example}
+\( \left[
+  \begin{matrix}
+  1 & 2 \\
+  3 & 4 \\
+  \end{matrix}
+  \right] \)
+\end{example}
+
+چون ماتریس‌ها معمولاً جداکننده دارند، پنج نسخهٔ اضافی وجود دارد که ساده محتوای ماتریس را
+درون جداکننده‌ها می‌گیرند. این‌ها عبارت‌اند از
+\begin{description}
+  \item[\ei{pmatrix}] که پرانتز را به‌عنوان جداکننده به کار می‌برد:
+    \(\bigl(
+    \begin{smallmatrix}
+      1 & 2 \\
+      3 & 4 \\
+    \end{smallmatrix}
+    \bigr)\).
+  \item[\ei{bmatrix}] که کروشه را به‌عنوان جداکننده به کار می‌برد:
+    \(\bigl[
+      \begin{smallmatrix}
+        1 & 2 \\
+        3 & 4 \\
+      \end{smallmatrix}
+      \bigr]\).
+  \item[\ei{Bmatrix}] که آکولاد را به‌عنوان جداکننده به کار می‌برد:
+    \(\bigl\{
+    \begin{smallmatrix}
+      1 & 2 \\
+      3 & 4 \\
+    \end{smallmatrix}
+    \bigr\}\).
+  \item[\ei{vmatrix}] که خط‌های عمودی را به‌عنوان جداکننده به کار می‌برد:
+    \(\bigl\vert
+    \begin{smallmatrix}
+      1 & 2 \\
+      3 & 4 \\
+    \end{smallmatrix}
+    \bigr\vert\).
+  \item[\ei{Vmatrix}] که خط‌های عمودی دوگانه را به‌عنوان جداکننده به کار می‌برد:
+    \(\bigl\Vert
+    \begin{smallmatrix}
+      1 & 2 \\
+      3 & 4 \\
+    \end{smallmatrix}
+    \bigr\Vert\).
+\end{description}
+
+ماتریس‌هایی که با این محیط‌ها ساخته می‌شوند نسبتاً بزرگ‌اند، چون برای حروف‌چینی در ریاضی
+نمایشی در نظر گرفته شده‌اند. اگر به دلیلی می‌خواهید ماتریسی را درون متن حروف‌چینی کنید،
+ممکن است با محیط \ei{smallmatrix} نتایج بهتری بگیرید. توجه کنید که نسخهٔ جداکننده‌دار
+ندارد، پس باید خودتان جداکننده‌ها را بدهید.
+\begin{example}
+Compare \(
+  \begin{matrix}
+    1 & 2 \\
+    3 & 4 \\
+  \end{matrix}
+\) with \(
+  \begin{smallmatrix}
+    1 & 2 \\
+    3 & 4 \\
+  \end{smallmatrix}
+\)
+\end{example}
+
+محیط \ei{matrix} را می‌توان برای حروف‌چینی \wi{توابع تکه‌ای} هم با استفاده از نویسهٔ
+\cargv{.} به‌عنوان جداکنندهٔ نامرئی \csi{right} همراه با یک آکولاد چپ به کار برد. اما
+جایگزین بسیار بهتر محیط \ei{cases} است. محتوای آن چپ‌چین است و جداکننده‌ها از قبل فراهم
+شده‌اند.
+\begin{example}
+\[
+  \lvert x \rvert =
+  \begin{cases}
+    -x & \text{if } x < 0, \\
+    0  & \text{if } x = 0, \\
+    x  & \text{if } x > 0.
+  \end{cases}
+\]
+\end{example}
+
+اگر کنترل بیشتری بر ترازبندی ستون‌های جداگانه نیاز دارید، می‌توانید از محیط \ei{array} هم
+استفاده کنید. این محیط مانند \env{tabular} مشخص‌کنندهٔ ستون می‌پذیرد، اما محتوایش را در
+حالت ریاضی حروف‌چینی می‌کند. توجه کنید که در مقایسه با محیط‌های \ei{matrix} کمی فاصلهٔ
+بیشتر وارد می‌کند.
+\begin{example}
+\[
+  \begin{array}{rcl}
+    12 & 1 & 21 \\
+    1 & 22 & 101 \\
+  \end{array}
+\]
+\end{example}
+
+\section{فاصله‌گذاری در حالت ریاضی}\label{sec:math-spacing}%
+\index{math spacing}
+
+\subsection{رده‌های اشیای ریاضی}
+
+\LaTeX{} بر پایهٔ \emph{رده}ٔ نمادها در حالت ریاضی تصمیم می‌گیرد اطرافشان چقدر فاصله
+بگذارد. برای مثال \(\leq\) به رستهٔ رابطه‌های دوتایی تعلق دارد، پس با فاصله‌های اطراف
+حروف‌چینی می‌شود. رستهٔ یک نماد را می‌توان با فرمان‌های فهرست‌شده در
+\autoref{tbl:math_classes} تغییر داد.
+\begin{table}
+  \caption{فرمان‌هایی برای اثرگذاشتن بر رستهٔ اشیای ریاضی}\label{tbl:math_classes}
+  \begin{latin}
+  \begin{tabular}{@{}cp{4.5cm}p{2.5cm}@{}}
+    \toprule
+    Command         & Explanation
+                    & Examples                                                       \\
+    \midrule
+    \csi{mathord}   & Ordinary symbols, that do not require any special handling
+                    & \mintinline{latex}|x| \(x\) \newline \csi{bot} \(\bot\)        \\
+    \csi{mathop}    & Large operators, that are vertically centred within expression
+                    & \csi{sum} \(\sum\) \newline \csi{bigcap} \(\bigcap\)           \\
+    \csi{mathbin}   & Binary operators, with extra spacing around them
+                    & \mintinline{latex}|+| \(+\) \newline \csi{times} \(\times\)    \\
+    \csi{mathrel}   & Binary relations, with extra spacing around them
+                    & \mintinline{latex}|=| \(=\) \newline \csi{succeq} \(\succeq\)  \\
+    \csi{mathopen}  & Symbols that open groups, with space before
+                    & \mintinline{latex}|(| \((\) \newline \csi{lBrack} \(\lBrack\)  \\ %chktex 36
+    \csi{mathclose} & Symbols that close groups, with space after
+                    & \mintinline{latex}|)| \()\) \newline \csi{rBrack} \(\rBrack\)  \\
+    \csi{mathpunct} & Punctuation symbols, with space after
+                    & \mintinline{latex}|,| \(,\) \newline \csi{colon} \(\colon\)    \\ %chktex 40
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+برای مثال نماد \(R\) به‌طور عادی نویسهٔ الفبایی تلقی می‌شود، اما می‌توانیم با فرمان
+\csi{mathrel} آن را مجبور کنیم نماد رابطه تلقی شود.
+\begin{example}
+Let \(R\) be any relation.
+We should now write it like
+this \(a \mathrel{R} b\),
+and not like this \(a R b\).
+\end{example}
+
+هنگام حروف‌چینی ریاضیات مهم است نمادها را با رسته‌های مناسب به کار ببرید. برخی نمادها
+ممکن است به‌عنوان یک نگاره یکسان به نظر برسند اما از نظر رسته‌هایشان متفاوت‌اند. برای مثال
+\csi{bot} و \csi{perp} بسیار شبیه به نظر می‌رسند، اما اولی برای حروف‌چینی یک نماد در نظر
+گرفته شده، در حالی که دومی رابطهٔ تعامد را نمایندگی می‌کند.
+\begin{example}
+Let \(x \in \{\top, \bot\}\).
+\\ %!hide
+Given two lines \(k \perp l\).
+\end{example}
+مثال خوب دیگر تفاوت نماد خط عمودی، \ai{|}، در مقایسه با فرمان‌های \csi{lvert} و \csi{rvert}
+است. اولی یک نماد است، در حالی که دومی‌ها فرمان‌هایی مناسب برای جداکردن عبارت‌ها هستند.
+
+فرمان‌های رسته نباید در سرتاسر بدنهٔ نوشتار به کار روند. اگر می‌خواهید نماد جدیدی (برای
+مثال یک تصویر) به کار ببرید یا نماد قدیمی‌ای را برای کاربرد دیگری به کار ببرید (مانند
+رابطهٔ \(R\))، بسته‌بندی منطقی‌ای برایش تعریف کنید که رستهٔ مناسب را در درون به کار ببرد.
+\begin{example}
+\NewDocumentCommand{\modulo}{}{%
+  \mathbin{\%}%
+}
+\( 17 \modulo 3 = 2 \)
+\end{example}
+
+\subsection{فاصله‌گذاری دستی}\label{sec:math_spacing}
+
+اگر انتخاب \LaTeX{} برای فاصله‌گذاری درون فرمول‌ها رضایت‌بخش نیست، می‌توان آن را دستی
+تنظیم کرد. پایه‌ای‌ترین فرمان برای این کار
+\begin{lscommand}
+  \csi{mspace}[width: m]
+\end{lscommand}
+است. \carg{width} با یکای ویژهٔ «\lr{\unit{mu}}» مشخص می‌شود که تقریباً برابر با
+\lr{\sfrac{1}{18}} عرض حرف «\lr{M}» در قلم ریاضی جاری است.\footnote{یکاها با جزئیات
+  بیشتر در \autoref{sec:dimensions} شرح داده شده‌اند.}
+\begin{example}
+\( 1 \mspace{18mu} 2 \)
+\\ %!hide
+\textinterrobang{} vs.\
+\( ? \mspace{-7mu} ! \)
+\end{example}
+مترادف‌های از پیش تعریف‌شده‌ای هم برای مقدارهایی که بیشتر به کار می‌روند وجود دارد. این‌ها
+در \autoref{tbl:math_space} آمده‌اند و معمولاً هنگام ساختن نوشتار کافی‌اند.
+\begin{table}
+  \ExplSyntaxOn
+  \NewDocumentCommand{\ShowSpace}{m}{\(\rightarrow \mspace{-2mu} #1 \leftarrow\)}
+  \ExplSyntaxOff
+  \caption{فرمان‌های فاصله‌گذاری دستی ریاضی}\label{tbl:math_space}
+  \begin{latin}
+  \begin{tabular}{llll}
+    \toprule
+    Command             & Alias   & Equivalent to       & Effect                     \\
+    \midrule
+    \emph{none}         &         &                     & \ShowSpace{}               \\[0.5em]
+    \csi{thinspace}     & \csi{,} & \ltx|\mspace{3mu}|  & \ShowSpace{\thinspace}     \\
+    \csi{medspace}      & \csi{:} & \ltx|\mspace{4mu}|  & \ShowSpace{\medspace}      \\
+    \csi{thickspace}    & \csi{;} & \ltx|\mspace{5mu}|  & \ShowSpace{\thickspace}    \\
+    \csi{quad}          &         & \ltx|\mspace{18mu}| & \ShowSpace{\quad}          \\
+    \csi{qquad}         &         & \ltx|\mspace{36mu}| & \ShowSpace{\qquad}         \\[0.5em]
+    \csi{negthinspace}  & \csi{!} & \ltx|\mspace{-3mu}| & \ShowSpace{\negthinspace}  \\
+    \csi{negmedspace}   &         & \ltx|\mspace{-4mu}| & \ShowSpace{\negmedspace}   \\
+    \csi{negthickspace} &         & \ltx|\mspace{-5mu}| & \ShowSpace{\negthickspace} \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+برای مثال اگر بخواهید «d» را در دیفرانسیل‌ها تعریف کنید، ممکن است بخواهید پیش از آن
+فاصلهٔ کوچکی بگذارید تا از محتوای انتگرال جدایش کنید.
+\begin{example}
+\NewDocumentCommand{\ud}{}{%
+  \,\symrm{d}%
+}
+\[
+  \int_a^b f(x)\ud x
+\]
+\end{example}
+
+فاصله‌های منفی را هم می‌توان وقتی می‌خواهید با روی‌هم‌گذاشتن نمادهای موجود نمادهای ریاضی
+خودتان را بسازید به کار برد.
+\begin{example}
+\NewDocumentCommand{\myrel}{}{
+  \mathrel{
+    -\mspace{-11mu}
+    \infty{}
+    \mspace{-11mu}-
+  }
+}
+\( x \myrel y \)
+\end{example}
+
+\subsection{فانتوم‌ها}\label{sec:math_phantoms}
+
+در برخی موقعیت‌ها ممکن است مفید باشد فاصله‌ای را درج کنیم که به‌طور عادی نماد موجودی
+اشغال می‌کرد. هرچند می‌توانید با چشم تخمین بزنید و \csi{mspace} مناسب درج کنید، راه بهتری
+هست---فانتوم‌ها. سه فرمان برای درج فانتوم وجود دارد:
+\begin{lscommand}
+  \csi{phantom}[text: m] \\
+  \csi{vphantom}[text: m] \\
+  \csi{hphantom}[text: m]
+\end{lscommand}
+هر کدام جعبه‌ای نامرئی حروف‌چینی می‌کند که ابعادش برابر با متنی است که به‌عنوان آرگومان
+دریافت کرده است. \csi{vphantom} عرض صفر و \csi{hphantom} ارتفاع صفر دارد.
+
+برای مثال هنگام ساختن بالانویس‌ها و زیرنویس‌های چپ، چون در واقع به نماد قبلی (خالی) اعمال
+می‌شوند، به چپ تراز می‌شوند. یک راه‌حل ساده پرکردن فاصله با فانتوم مناسب است. در دنیای
+واقعی بهتر است از فرمان \csi{prescript} از بستهٔ \pai{mathtools} استفاده کنید.
+\begin{example}
+\( {}^{14}_{6}A \) vs.\
+\( \prescript{14}{6}A \) vs.\
+\( {}^{14}_{\phantom{1}6}A \)
+\end{example}
+بالانویس‌ها و زیرنویس‌های چپ اغلب در شیمی هنگام حروف‌چینی ایزوتوپ‌ها یافت می‌شوند. اگر
+قصد دارید \LaTeX{} را برای این کار به کار ببرید، بهتر است از بسته‌ای اختصاصی مانند
+\pai*{chemformula} یا \pai*{mhchem} استفاده کنید.
+
+فرمان \csi{vphantom} وقتی مفید است که بخواهید فرمولی را حروف‌چینی کنید که جداکننده‌هایش
+روی چند خط تقسیم شده‌اند (چون جداکننده‌ها فقط با فرمول تک‌خطی درونشان کار می‌کنند). با
+استفاده از آن فرمان می‌توانیم ارتفاع زیرفرمول را مصنوعی افزایش دهیم تا ارتفاع جداکننده‌ها
+درست محاسبه شود.
+\begin{example}
+\NewDocumentCommand{\ud}{}{\,\symrm{d}} %!hide
+\begin{multline*}
+  f(a, b) = \left(
+    \int_a^b f(x)
+    loooooong
+  \right. \\
+  \left.
+    \vphantom{
+      \int_a^b f(x)
+      loooooong
+    }
+    short \ud x
+  \right)
+\end{multline*}
+\end{example}
+
+\section{قضیه‌ها و اثبات‌ها}
+
+هنگام نوشتن نوشتارهای ریاضی احتمالاً به راهی برای حروف‌چینی «لم‌ها»، «تعریف‌ها»، «بدیهیات»
+و ساختارهای مشابه نیاز دارید. این‌ها در \LaTeX{} با نام \emph{قضیه} شناخته می‌شوند و
+می‌توان آن‌ها را با فرمان
+\begin{lscommand}
+  \csi{newtheorem}[name:m, counter:o, caption:m, section:o]
+\end{lscommand}
+ساخت. آرگومان \carg{name} نام محیط تازه‌ساخته‌شده‌ای است که برای حروف‌چینی قضیه به کار
+می‌رود. آرگومان \carg{caption} نام واقعی را تعریف می‌کند که در نوشتار نهایی چاپ می‌شود.
+
+دو آرگومان اختیاری هر دو برای مشخص‌کردن شماره‌گذاری به‌کاررفته روی «قضیه» به کار می‌روند.
+فقط یکی از آن‌ها می‌تواند حاضر باشد. از آرگومان \carg{counter} برای مشخص‌کردن
+\carg{name} یک «قضیهٔ» قبلاً اعلام‌شده استفاده کنید. این باعث می‌شود قضیهٔ جدید مانند قضیهٔ
+قدیمی شماره‌گذاری شود. آرگومان \carg{section} به شما امکان می‌دهد واحد بخشی را که قضیه
+باید شماره‌هایش را در آن بگیرد مشخص کنید. نسخهٔ ستاره‌دار فرمان قضیه‌ای بدون شمارنده
+تعریف می‌کند.
+
+پس از اجرای فرمان \csi{newtheorem} در مقدمهٔ نوشتار می‌توانید از محیط زیر در نوشتار
+استفاده کنید.
+\begin{minted}{latex}
+\begin{«\carg{name}»}[«\carg{title}»]
+  This is my interesting theorem
+\end{«\carg{name}»}
+\end{minted}
+آرگومان اختیاری \carg{title} را می‌توان برای حروف‌چینی محلی نام قضیه کنار عنوان به کار برد.
+\begin{example}[standalone, paperheight=4cm]
+\newtheorem{proposition}{Proposition}
+% ...
+\begin{document} %!hide
+\begin{proposition}
+  I propose that this should
+  be enough of dummy text.
+\end{proposition}
+\begin{proposition}[More]
+  It is not enough for more
+  than one proposition.
+\end{proposition}
+\end{document}%!hide
+\end{example}
+
+بستهٔ \pai*{amsthm} فرمان
+\begin{lscommand}
+  \csi{theoremstyle}[style: m]
+\end{lscommand}
+را فراهم می‌کند که به شما امکان می‌دهد قضیه را با انتخاب از میان سه سبک از پیش تعریف‌شده
+بیشتر سفارشی کنید: \cargv{definition} (عنوان ضخیم، بدنهٔ رومی)، \cargv{plain} (عنوان
+ضخیم، بدنهٔ ایتالیک) یا \cargv{remark} (عنوان ایتالیک، بدنهٔ رومی). نمونه‌ای از استفادهٔ
+این فرمان‌ها در \autoref{lst:theorems} آمده است
+\begin{listing}
+  \begin{lined}{\textwidth}
+    \begin{example}[standalone, paperheight=6cm]
+\usepackage{amsthm}
+
+\theoremstyle{definition}
+\newtheorem{axiom}{Axiom}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}[axiom]{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+% ...
+\begin{document} %!hide
+\section{First}
+\begin{axiom}[Uncertainty]
+  Nothing is certain.
+\end{axiom}
+\begin{theorem}
+  It is uncertain whether
+  this theorem is true.
+\end{theorem}
+\begin{remark}[Other things]
+  Other things are
+  probably also uncertain.
+\end{remark}
+\end{document}%!hide
+\end{example}
+  \end{lined}
+  \caption{مثالی از ساختن چند محیط قضیه با سبک‌های مختلف.}\label{lst:theorems}
+\end{listing}
+
+اگر می‌خواهید قضیه‌هایتان را تا آخرین نقطه سفارشی کنید، بستهٔ \pai*{ntheorem} انبوهی گزینه
+ارائه می‌کند.
+
+بستهٔ \pai{amsthm} محیط \ei{proof} را هم برای استفاده با قضیه‌ها فراهم می‌کند.
+\begin{example}
+\begin{proof}
+  Trivial.
+\end{proof}
+\end{example}
+نماد پایان اثبات (QED) (\(\qedsymbol\)) در انتهای آخرین خط درون محیط قرار می‌گیرد. اگر
+اثبات با یک پاراگراف پایان نیابد این ممکن است خط‌های غیرضروری بسازد.
+\begin{example}
+\begin{proof}
+  Trivial, use
+  \[ E=mc^2. \]
+\end{proof}
+\end{example}
+می‌توانید جایگذاری آن را با فرمان \csi{qedhere} تنظیم کنید.
+\begin{example}
+\begin{proof}
+ Trivial, use
+ \[ E=mc^2. \qedhere \]
+\end{proof}
+\end{example}
+
+اگر نماد پیش‌فرض را دوست ندارید، می‌توانید ماکروی \csi{qedsymbol} را به دلخواه خود
+بازتعریف کنید.
+\begin{example}
+\RenewDocumentCommand{%
+  \qedsymbol}{}{QED}
+\begin{proof}
+  Trivial.
+\end{proof}
+\RenewDocumentCommand{%
+  \qedsymbol}{}{\(\QED\)}
+\begin{proof}
+  Trivial.
+\end{proof}
+\end{example}
+
+\section{ور رفتن با سبک‌های ریاضی}\label{sec:fontsz}
+
+پیش‌تر دیده‌اید که \LaTeX{} بسته به اینکه ریاضیات درون‌خطی یا نمایشی باشد آن را متفاوت
+حروف‌چینی می‌کند. در واقع چهار سبک هست که دو سبک اضافی معمولاً برای بالانویس و زیرنویس
+به کار می‌روند. اگر می‌خواهید سبک انتخاب‌شده توسط \LaTeX{} را تغییر دهید، می‌توانید با
+فرمان‌های ارائه‌شده در \autoref{tbl:math_styles} این کار را بکنید.
+\begin{table}
+  \NewDocumentCommand{\mathipsum}{}{\sum_{k = 0}^{\infty} ABCabc123}
+  \ExplSyntaxOn
+  \NewDocumentCommand{\ShowStyle}{m}{
+    \csi{#1} & \(\use:c{#1} \mathipsum \)
+  }
+  \ExplSyntaxOff
+  \caption{فرمان‌های سبک ریاضی موجود در
+    \LaTeX{}}\label{tbl:math_styles}
+  \begin{latin}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Command & Example             \\
+    \midrule
+    \ShowStyle{displaystyle}      \\
+    \ShowStyle{textstyle}         \\
+    \ShowStyle{scriptstyle}       \\
+    \ShowStyle{scriptscriptstyle} \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+فرمان \csi{frac} به‌طور پیش‌فرض در صورت امکان سبک محتوایش را یک سطح کاهش می‌دهد.
+\begin{example}
+\[
+  \frac
+    {\frac
+      {\frac{1}{2}}
+      {2}}
+    {2}
+\]
+\end{example}
+اگر می‌خواهید جلوی این را بگیرید، فرمان مناسب را در آرگومان‌هایش به کار ببرید.
+\begin{example}
+\[
+\frac
+  {\displaystyle
+   \sum_{k=1}^n (x_k - x)^2}
+  {\displaystyle
+   \left(
+    \sum_{k=1}^n (x_k - x)
+   \right)^2}
+\]
+\end{example}
+
+هنگام حروف‌چینی فرمول‌ها درون متن می‌توانید عبارت‌های ریاضی بلند یا عمیق، یا
+زیرعبارت‌ها، را درون \csi{smash} بگذارید. این باعث می‌شود \LaTeX{} ارتفاع این عبارت‌ها را
+نادیده بگیرد و فاصلهٔ خط‌ها را یکنواخت نگه دارد، اما خطر هم‌پوشانی با متن اطراف دارد.
+\begin{example}
+A \(d_{e_{e_p}}\) mathematical
+expression followed by a
+\(h^{i^{g^h}}\) expression.
+As opposed to a smashed
+\smash{\(d_{e_{e_p}}\)}
+expression followed by a
+\smash{\(h^{i^{g^h}}\)}
+expression.
+\end{example}
+
+فرمان \csi{smash} یک آرگومان اختیاری می‌پذیرد---یا \cargv{t} یا \cargv{b}---که ارتفاع
+بخش بالا یا پایین نماد را صفر می‌کند. این در برخی شرایط نادر مفید است، برای مثال وقتی
+نمادهای رادیکال مجاور به دلیل ارتفاع‌های متفاوت محتوا هم‌تراز نمی‌شوند.
+\begin{example}
+\(  \sqrt{x}
+  + \sqrt{y}
+  + \sqrt{z}\)
+vs.\
+\(  \sqrt{x}
+  + \sqrt{\smash[b]{y}}
+  + \sqrt{z} \)
+\end{example}
+
+\section{نقطه‌چین‌ها}
+
+از فرمان \csi{dots} برای حذف بخش به‌آسانی قابل‌استنتاج یک عبارت ریاضی استفاده کنید، مانند
+\(0, 1, 2, \dots\) برای نشان‌دادن دنبالهٔ همهٔ عددهای طبیعی. این فرمان می‌کوشد خروجی‌اش را
+بر پایهٔ نمادهای اطراف تنظیم کند.
+\begin{example}
+\(1, 2, 3, \dots, 100\) vs.\
+\(1 + 2 + 3 + \dots + 100\)
+\end{example}
+
+اگر فاصله‌گذاری‌ای که \LaTeX{} انتخاب کرده مناسب نیست، می‌توانید آن را صریحاً با این‌ها
+مشخص کنید:
+\begin{description}
+  \item[\csi{dotsc}] برای نقطه‌چین میان ویرگول‌ها (\(1, 2, \dotsc, 100\))
+  \item[\csi{dotsb}] برای نقطه‌چین میان عملگرها یا رابطه‌های دوتایی (\(1 < 2 <
+    \dotsb < 100\))
+  \item[\csi{dotsm}] برای نقطه‌چین نشان‌دهندهٔ ضرب (\(X_1 X_2 \dotsm
+    X_{100}\))
+  \item[\csi{dotsi}] برای نقطه‌چین میان انتگرال‌ها (\(\int_{X_1}\int_{X_2}
+    \dotsi \int_{X_{100}}\))
+  \item[\csi{dotso}] برای نقطه‌چین در موقعیت‌هایی که با هیچ‌یک از موارد بالا مطابقت
+    ندارند (\(1\dotso+\))
+\end{description}
+\begin{example}
+\(1 + 2 + 3 + \dots\) vs.\
+\(1 + 2 + 3 + \dotsb\)
+\end{example}
+همچنین می‌توانید اگر نسخهٔ انتخابی \LaTeX{} را نمی‌پسندید، بسته‌بندی‌های بالا را بازتعریف
+کنید. به‌طور پیش‌فرض همهٔ این فرمان‌ها میان \csi{ldots}، برای نقطه‌چین روی خط پایه، و
+\csi{cdots}، برای نقطه‌چین وسط‌چین، انتخاب می‌کنند.
+\begin{example}
+\RenewDocumentCommand{%
+  \dotsb}{}{\ldots}
+\( 1 + 2 + 3 + \dotsb + 100 \)
+\end{example}
+
+در مورد ماتریس‌ها ممکن است به نقطه‌چین غیرافقی هم نیاز داشته باشید. این‌ها از فرمان‌های
+\csi{vdots} (نقطه‌چین عمودی \(\vdots\))، \csi{ddots} (نقطه‌چین نزولی \(\ddots\)) و
+\csi{adots} (نقطه‌چین صعودی \(\adots\)) در دسترس‌اند.
+\begin{example}
+\[ \begin{bmatrix}
+  a_{1,1} & \cdots  & a_{1,n} \\
+  \vdots  & \ddots  & \vdots  \\
+  a_{m,1} & \cdots  & a_{m,n} \\
+\end{bmatrix} \]
+\end{example}
+
+\section{بیشتر دربارهٔ کسرها}\label{sec:fractions}
+
+پیش‌تر دربارهٔ فرمان \csi{frac} برای حروف‌چینی کسرهای ساخته‌شده یاد گرفته‌اید. خروجی آن
+به این بستگی دارد که در سبک نمایشی یا متنی حروف‌چینی شود.
+\begin{example}
+\( \frac{1}{2} \) vs.\
+\[ \frac{1}{2} \]
+\end{example}
+
+اگر نمی‌خواهید هر بار برای اصلاح سبک کسرها \csi{displaystyle} یا \csi{textstyle} را تایپ
+کنید، می‌توانید \csi{tfrac} و \csi{dfrac} را به کار ببرید. این‌ها همیشه کسرها را به‌ترتیب
+در سبک متنی یا نمایشی حروف‌چینی می‌کنند.
+\begin{example}
+\( \dfrac{1}{2} \) vs.\
+\( \tfrac{1}{2} \)
+\[ \dfrac{1}{2}\text{ vs.\ }
+  \tfrac{1}{2} \]
+\end{example}
+
+هنگام نوشتن کسرها درون‌خط، اغلب شکل اسلشدار \(1/2\) برای کسرهای کوچک ترجیح دارد. شاید
+بخواهید از بستهٔ \pai*{xfrac} و فرمان \csi{sfrac} که فراهم می‌کند برای حروف‌چینی آن‌ها به
+شکل اسلشدار با عددهای کوچک‌تر استفاده کنید.
+\begin{example}
+\( \frac{1}{2} \) vs.\
+\sfrac{1}{2} vs.\
+\( 1/2 \) vs.\ \textonehalf{}
+\end{example}
+توجه کنید که \csi{sfrac} اساساً کسر را با گذاشتن دستی نمادهای مربوط در موقعیت‌های مشخص
+«جعل» می‌کند. اگر نسخهٔ جعلی را نمی‌پسندید، بسته گزینه‌های سفارشی‌سازی بیشتری فراهم
+می‌کند. این‌ها در مستندات بسته شرح داده شده‌اند. برخی قلم‌ها از کسرهای دلخواه به‌عنوان
+نماد پشتیبانی می‌کنند که ممکن است نتایج بهتری بدهد؛ اطلاعات بیشتر دربارهٔ آن را در
+\autoref{sec:fontspec} می‌توانید بیابید.
+
+اگر کوشیده باشید کسرهای متوالی (continued fractions) بنویسید، ممکن است متوجه شده باشید
+فاصله‌گذاری ایده‌آل نیست. بستهٔ \pai{amsmath} فرمان ویژهٔ \csi{cfrac} را برای رفع این
+مشکل تعریف می‌کند.
+\begin{example}
+\[
+  \dfrac{1}{
+    1 + \dfrac{1}{
+      1 + \dfrac{1}{
+        1 + \dotsb}}}
+\]
+vs.\
+\[
+  \cfrac{1}{
+    1 + \cfrac{1}{
+      1 + \cfrac{1}{
+        1 + \dotsb}}}
+\]
+\end{example}
+
+ضرایب دوجمله‌ای را می‌توان با فرمان‌های \csi{binom}، \csi{tbinom} و \csi{dbinom}
+حروف‌چینی کرد. این‌ها مانند فرمان‌های \csi{frac}، \csi{tfrac} و \csi{dfrac} کار می‌کنند.
+\begin{example}
+\[
+  \sum_{k=0}^{n} \binom{n}{k}
+    = 2^{n}
+\]
+\end{example}
+
+کسرهای ساخته‌شده و ضرایب دوجمله‌ای مثال‌های تخصصی فرمانی عمومی‌تر به نام \csi{genfrac}
+هستند. این فرمان به شما امکان می‌دهد یک عبارت را روی دیگری حروف‌چینی کنید، با خطی اختیاری
+میانشان و جداکننده‌های اختیاری. نحو کامل آن چنین است
+\begin{lscommand}
+  \csi{genfrac}[left:m, right:m, thickness:m, style: m, num:m, den: m]
+\end{lscommand}
+آرگومان‌های \carg{left} و \carg{right} جداکننده‌های چپ و راست‌اند، مانند پرانتزها در مورد
+\csi{binom}. آرگومان \carg{thickness} ضخامت خط میان عبارت‌ها را تعیین می‌کند. اگر آن را
+خالی بگذارید، پیش‌فرض همان است که \csi{frac} به کار می‌برد. آرگومان \carg{style} عددی از
+\(0\) تا \(3\) است و سبک ریاضی پیش‌فرض را که برای حروف‌چینی نماد به کار می‌رود لغو
+می‌کند. برای مثال \csi{tfrac} آن را روی \(1\) می‌گذارد تا نماد همیشه در سبک متنی
+حروف‌چینی شود.
+
+به‌عنوان مثال برای ساختن بسته‌بندی برای اعداد استرلینگ بدون علامت نوع اول می‌توانید
+بنویسید
+\begin{chktexignore}
+\begin{example}
+\NewDocumentCommand{\stirfst}{}{
+  \genfrac{[}{]}{0cm}{}
+}
+\[
+  \sum_{k=0}^{n} \stirfst{n}{k}
+    = n!
+\]
+\end{example}
+\end{chktexignore}
+باید از استفادهٔ \csi{genfrac} درون بدنهٔ نوشتار بپرهیزید و اگر قصد استفادهٔ آن را در چند
+جا دارید همیشه بسته‌بندی‌های منطقی تعریف کنید.

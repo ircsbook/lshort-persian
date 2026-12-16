@@ -1,0 +1,5 @@
+% makeindex is not UTF-8 aware: group headings would be built from the first
+% *byte* of a Persian entry and produce broken characters, so no headings.
+heading_prefix   "{\\bfseries\\large{}"
+heading_suffix   "\\hfil}\\nopagebreak\n"
+headings_flag       0

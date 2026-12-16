@@ -1,4 +1,6 @@
 pdfbuild
+pdfbuild-fa
+.serena/
 
 lshort.pdf
 lshort-a5.pdf
@@ -15,3 +17,4 @@ lshort-title.pdf
 *.ist
 *.bak*
 *~
+!persian/lshort.ist

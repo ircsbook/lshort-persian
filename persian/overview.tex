@@ -1,0 +1,103 @@
+% The Not So Short Introduction to LaTeX
+%
+% Copyright (C) 1995--2022 Tobias Oetiker, Marcin Serwin, Hubert Partl,
+% Irene Hyna, Elisabeth Schlegl and Contributors.
+%
+% This document is free software: you can redistribute it and/or modify it
+% under the terms of the GNU General Public License as published by the Free
+% Software Foundation, either version 3 of the License, or (at your option) any
+% later version.
+%
+% This document is distributed in the hope that it will be useful, but WITHOUT
+% ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+% FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+% details.
+%
+% You should have received a copy of the GNU General Public License along with
+% this document.  If not, see <https://www.gnu.org/licenses/>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contents: Who contributed to this Document
+% $Id$
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Because this introduction is the reader's first impression, I have
+% edited very heavily to try to clarify and economize the language.
+% I hope you do not mind! I always try to ask "is this word needed?"
+% in my own writing but I don't want to impose my style on you...
+% but here I think it may be more important than the rest of the book.
+% --baron
+
+\chapter{پیشگفتار}
+
+\lr{\LaTeX{}}~\cite{manual} یک سیستم حروف‌چینی است که برای تولید نوشتارهای علمی و
+ریاضی با کیفیت بالای حروف‌چینی بسیار مناسب است. همچنین برای تولید انواع دیگر نوشتار،
+از نامه‌های ساده تا کتاب‌های کامل، مناسب است. لاتک از
+\lr{\TeX{}}~\cite{texbook} به عنوان موتور قالب‌بندی خود استفاده می‌کند.
+
+این مقدمهٔ کوتاه هر آنچه را برای شروع کار با لاتک لازم دارید به شما می‌آموزد.
+برای شرح کامل سیستم لاتک به \cite{manual,companion} مراجعه کنید.
+
+\bigskip
+\noindent این مقدمه به ۷ فصل تقسیم شده است:
+\begin{description}
+  \item[\autoref{chap:basics}] شما را با ساختار پایهٔ نوشتارهای لاتک آشنا می‌کند.
+    همچنین کمی دربارهٔ تاریخچهٔ لاتک خواهید آموخت. پس از مطالعهٔ این فصل باید درکی
+    کلی از روش کار لاتک داشته باشید.
+  \item[\autoref{chap:realworld}] به جزئیات حروف‌چینی نوشتار می‌پردازد. بیشتر
+    فرمان‌ها و محیط‌های اساسی لاتک را شرح می‌دهد. پس از مطالعهٔ این فصل می‌توانید
+    اولین نوشتارهای خود را، با فهرست‌ها، جدول‌ها، تصویرها و اشیای شناور، بنویسید.
+  \item[\autoref{chap:math}] روش حروف‌چینی فرمول‌ها با لاتک را شرح می‌دهد. مثال‌های
+    فراوان یکی از نقاط قوت اصلی لاتک را نشان می‌دهند.
+  \item[\autoref{chap:bibliography}] روش تولید کتاب‌نامه برای نوشته‌های پژوهشی را
+    نشان می‌دهد.
+  \item[\autoref{specialities}] رازهای تولید نمایه و برخی نکته‌های دقیق‌تر دربارهٔ
+    تولید فایل‌های پی‌دی‌اف را شرح می‌دهد.
+  \item[\autoref{chap:graphics}] نشان می‌دهد چگونه با لاتک گرافیک تولید کنید. به جای
+    کشیدن شکل با یک برنامهٔ گرافیکی، ذخیره‌کردن آن در پرونده و سپس الصاق آن در لاتک،
+    شکل مورد نظر را توصیف می‌کنید و لاتک آن را برایتان می‌کشد.
+  \item[\autoref{chap:custom}] اطلاعاتی بالقوه خطرناک دربارهٔ تغییر طرح استاندارد
+    نوشتار در لاتک دارد. یاد می‌گیرید چگونه چیزها را طوری تغییر دهید که خروجی زیبای
+    لاتک، بسته به مهارت شما، زشت یا خیره‌کننده شود.
+\end{description}
+\bigskip
+\noindent خواندن فصل‌ها به ترتیب مهم است؛ کتاب آن‌قدر حجیم نیست. مثال‌ها را با دقت
+بخوانید، زیرا بخش بزرگی از اطلاعات در مثال‌هایی است که در سرتاسر کتاب آمده است.
+
+\bigskip
+\noindent لاتک برای بیشتر رایانه‌ها، از رایانه‌های شخصی و مک گرفته تا سیستم‌های
+بزرگ یونیکس و وی‌ام‌اس، در دسترس است. در بسیاری از خوشه‌های رایانه‌ای دانشگاهی لاتک
+نصب و آمادهٔ استفاده است. اطلاعات دسترسی به نصب محلی لاتک باید در \guide{} آمده باشد.
+اگر در شروع کار مشکل دارید، از کسی که این کتابچه را به شما داده است بپرسید.
+هدف این نوشتار این \emph{نیست} که نصب و راه‌اندازی سیستم لاتک را آموزش دهد، بلکه
+می‌خواهد نوشتن نوشتارهایی را بیاموزد که لاتک بتواند پردازش‌شان کند.
+
+\bigskip
+\noindent اگر به مطالب مرتبط با لاتک نیاز دارید، به یکی از وبگاه‌های شبکهٔ جامع
+آرشیو تک (\lr{CTAN}) نگاهی بیندازید. صفحهٔ خانگی آن
+\lr{\url{http://www.ctan.org}} است.
+
+در سرتاسر کتاب ارجاع‌های دیگری به \lr{CTAN} خواهید یافت، به‌ویژه اشاره به نرم‌افزارها
+و نوشتارهایی که شاید بخواهید دریافت کنید. به جای نوشتن نشانی کامل، فقط
+\lr{\texttt{CTAN:}} و پس از آن مسیر مورد نظر در درخت \lr{CTAN} را نوشته‌ام.
+
+اگر می‌خواهید لاتک را روی رایانهٔ خودتان اجرا کنید، به مطالب موجود در
+\par\noindent\lr{\CTAN|systems|}\par نگاه کنید.
+
+\vspace{\stretch{1}}
+\noindent اگر برای افزودن، حذف یا تغییر چیزی در این نوشتار ایده‌ای دارید، لطفاً به
+من اطلاع دهید. به‌ویژه از دیدگاه تازه‌کارهای لاتک دربارهٔ اینکه کدام بخش‌های این
+مقدمه آسان است و کدام بخش‌ها را می‌توان بهتر توضیح داد بسیار سپاسگزار می‌شوم.
+
+\bigskip
+\begin{latin}
+\begin{verse}
+  \contrib{Tobias Oetiker}{tobi@oetiker.ch}%
+  \noindent{OETIKER+PARTNER AG\\Aarweg 15\\4600 Olten\\Switzerland}
+\end{verse}
+\end{latin}
+\vspace{\stretch{1}}
+\noindent نسخهٔ جاری این نوشتار (نسخهٔ انگلیسی) در نشانی زیر در دسترس است:\\
+\lr{\CTAN|info/lshort|}
+
+\endinput

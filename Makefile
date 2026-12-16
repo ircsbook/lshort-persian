@@ -23,7 +23,7 @@ export TEXINPUTS::=src:src/examples:$(OUTPUT_DIR):$(TEXINPUTS)
 export VERSION
 export GITHUB_SHA
 
-.PHONY: quick all lulu indent clean
+.PHONY: quick all lulu indent clean persian
 
 # The default targets
 all: lshort.pdf lshort-letter.pdf lshort-a5.pdf
@@ -65,5 +65,20 @@ dist: rsync
 	-rm lshort-english
 	echo upload lshort-$(VERSION).zip to https://ctan.org/pkg/lshort-english
 
+# Persian edition (XeLaTeX + xepersian): sources in persian/, shared assets from src/
+FA_DIR=pdfbuild-fa
+MAKEINDEX_FA=makeindex -s persian/lshort.ist
+FA_TEX=TEXINPUTS=persian:src:src/examples:$(FA_DIR): xelatex --shell-escape --interaction=nonstopmode --output-directory=$(FA_DIR) --halt-on-error
+persian:
+	mkdir -p $(FA_DIR)
+	cp src/lshort.bib $(FA_DIR)/
+	$(FA_TEX) persian/lshort.tex
+	$(FA_TEX) persian/lshort.tex
+	$(MAKEINDEX_FA) $(FA_DIR)/lshort
+	biber --input-directory=$(FA_DIR) --output-directory=$(FA_DIR) lshort
+	$(FA_TEX) persian/lshort.tex
+	$(FA_TEX) persian/lshort.tex
+	mv $(FA_DIR)/lshort.pdf lshort-persian.pdf
+
 clean:
-	rm -rf $(OUTPUT_DIR)
+	rm -rf $(OUTPUT_DIR) $(FA_DIR)

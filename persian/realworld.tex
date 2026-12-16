@@ -1,0 +1,2538 @@
+% Persian translation of ../src/realworld.tex
+% The Not So Short Introduction to LaTeX -- see ../src/realworld.tex for the license.
+
+% !TEX root = ./lshort.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contents: Typesetting Part of LaTeX Introduction
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{\LaTeX{} در دنیای واقعی}\label{chap:realworld}
+
+\begin{intro}
+  پس از خواندن فصل قبل باید تصویر کلی‌ای از \LaTeX{} داشته باشید. این فصل ساختارهای
+  باقی‌ماندهٔ لازم برای تولید نوشتارهای دنیای واقعی را تکمیل می‌کند.
+\end{intro}
+
+\section{شکستن خط و صفحه}
+
+\subsection{پاراگراف‌های تراز‌شده}
+
+کتاب‌ها اغلب با خط‌هایی هم‌اندازه حروف‌چینی می‌شوند. \LaTeX{} با بهینه‌سازی محتوای کل
+یک پاراگراف، \wi{شکست خط}‌ها و فاصله‌های میان واژه‌ها را درج می‌کند. در صورت لزوم واژه‌هایی
+را که به‌راحتی در یک خط جا نمی‌شوند نیز با خط‌تیره می‌شکند (جداسازی هجایی). شیوهٔ
+حروف‌چینی پاراگراف‌ها به کلاس نوشتار بستگی دارد. معمولاً خط اول پاراگراف تورفتگی دارد و
+میان دو پاراگراف فاصلهٔ اضافی نیست. برای اطلاعات بیشتر به \autoref{parsp} مراجعه کنید.
+
+در موارد خاص ممکن است لازم باشد به \LaTeX{} دستور شکستن خط بدهید.
+\begin{lscommand}
+  \csi{\bs}[length:o] or \csi{newline}
+\end{lscommand}
+خط جدیدی را بدون شروع پاراگراف جدید آغاز می‌کند. آرگومان اختیاری \carg{length}
+فاصلهٔ اضافی‌ای پس از آن خط می‌افزاید.
+
+\begin{lscommand}
+  \csi{\bs*}[length:o]
+\end{lscommand}
+افزون بر آن از شکستن صفحه بعد از شکست اجباری خط جلوگیری می‌کند.
+
+\begin{lscommand}
+  \csi{newpage}
+\end{lscommand}
+صفحهٔ جدیدی را آغاز می‌کند.
+
+\begin{lscommand}
+  \csi{linebreak}[n:o] \\
+  \csi{nolinebreak}[n:o] \\
+  \csi{pagebreak}[n:o] \\
+  \csi{nopagebreak}[n:o]
+\end{lscommand}
+جاهایی را پیشنهاد می‌کنند که شکست (می‌تواند) رخ دهد (یا ندهد).
+آن‌ها به نویسنده امکان می‌دهند با آرگومان اختیاری \emph{n}، که می‌تواند عددی بین
+صفر و چهار باشد، بر عملکردشان اثر بگذارد. اگر \emph{n} را کمتر از ۴ تعیین کنید، به
+\LaTeX{} اختیار می‌دهید فرمان شما را در صورتی که نتیجه بسیار بد به نظر برسد نادیده بگیرد.
+این فرمان‌های «شکست» را با فرمان‌های «جدید» اشتباه نگیرید. حتی وقتی فرمان «شکست»
+می‌دهید، \LaTeX{} باز هم می‌کوشد لبهٔ راست خط و طول کل صفحه را هم‌تراز کند. همان‌طور که در
+بند بعد می‌آید، این ممکن است به فاصله‌های ناخوشایند در متن بینجامد. اگر واقعاً
+می‌خواهید «خط جدید» یا «صفحهٔ جدید» شروع کنید، از فرمان متناظر استفاده کنید. نام آن‌ها
+را حدس بزنید!
+\begin{example}[examplewidth=0.4\linewidth]
+  Start a new line here,\\
+  and also here but make
+  it bigger.\\[1cm]
+  Do a linebreak here\linebreak
+  and maybe here, \linebreak[1]
+  but no pressure.
+  Linebreak here\linebreak[3]
+  would be \emph{really} cool.
+\end{example}
+
+\LaTeX{} همیشه می‌کوشد بهترین شکست‌های ممکن خط را تولید کند. اگر راهی برای شکستن خط‌ها
+پیدا نکند که معیارهای سخت‌گیرانهٔ آن را برآورده کند، اجازه می‌دهد یک خط از لبهٔ پاراگراف
+بیرون بزند. سپس \LaTeX{} هنگام پردازش پروندهٔ ورودی شکایت می‌کند
+(«\wil{overfull hbox}»). این بیشتر وقتی رخ می‌دهد که \LaTeX{} برای جداکردن یک واژه جای
+مناسبی پیدا نکند.\footnote{هرچند \LaTeX{} در این حالت هشدار می‌دهد
+  (\lr{\texttt{Overfull \bs{}hbox}}) و خط مشکل‌دار را نشان می‌دهد، یافتن چنین خط‌هایی
+  همیشه آسان نیست. اگر در فرمان \csi{documentclass} از گزینهٔ \lr{\texttt{draft}}
+  استفاده کنید، این خط‌ها با یک خط سیاه ضخیم در حاشیهٔ کناری علامت‌گذاری می‌شوند.}
+با فرمان \csi{sloppy} به \LaTeX{} بگویید کمی از معیارهایش پایین بیاید. این فرمان با
+افزایش فاصلهٔ میان واژه‌ها از چنین خط‌های بیش‌ازحد بلندی جلوگیری می‌کند---حتی اگر
+خروجی نهایی بهینه نباشد. در این حالت هشداری («\wil{underfull hbox}») به کاربر داده می‌شود.
+در بیشتر این موارد نتیجه چندان خوب به نظر نمی‌رسد. فرمان \csi{fussy} \LaTeX{} را به
+رفتار پیش‌فرضش برمی‌گرداند.
+
+\subsection{جداسازی هجایی}\label{hyph}
+
+\LaTeX{} هر جا لازم باشد واژه‌ها را هجا‌به‌هجا می‌شکند. اگر الگوریتم جداسازی نقطه‌های
+درست را نیابد، با فرمان‌های زیر به \TeX{} بگویید استثنا کجاست.
+
+فرمان
+\begin{lscommand}
+  \csi{hyphenation}[word list: m]
+\end{lscommand}
+باعث می‌شود واژه‌های فهرست‌شده در آرگومان فقط در نقطه‌های علامت‌گذاری‌شده با
+«\lr{\texttt{-}}» شکسته شوند. آرگومان این فرمان باید فقط شامل واژه‌هایی باشد که از
+حروف عادی ساخته شده‌اند، یا بهتر بگوییم از نگاره‌هایی (glyph) که \LaTeX{} آن‌ها را حرف
+عادی می‌داند. راهنماهای جداسازی برای زبانی ذخیره می‌شوند که هنگام اجرای فرمان جداسازی
+فعال است. یعنی اگر فرمان جداسازی را در مقدمهٔ نوشتار قرار دهید، بر جداسازی زبان
+انگلیسی اثر می‌گذارد. اگر آن را بعد از
+\begin{chktexignore}
+  \mintinline{latex}|\begin{document}|
+\end{chktexignore}
+قرار دهید و از بسته‌ای برای پشتیبانی از زبان ملی مانند \pai{polyglossia} استفاده کنید،
+راهنماهای جداسازی در زبانی فعال خواهند بود که از طریق \pai{polyglossia} فعال شده است.
+
+مثال زیر اجازه می‌دهد واژهٔ «locomotion» و نیز «Locomotion» جداسازی شوند، و از جداسازی
+«FORTRAN»، «Fortran» و «fortran» به‌کلی جلوگیری می‌کند. هیچ نویسه یا نماد ویژه‌ای در
+آرگومان مجاز نیست.
+\begin{code}
+\csi{hyphenation}[FORTRAN Lo-co-mo-tion:vm]
+\end{code}
+
+فرمان \csi{-} یک خط‌تیرهٔ اختیاری (جداکنندهٔ شرطی) درون واژه می‌گذارد. این نقطه همچنین
+تنها نقطه‌ای می‌شود که جداسازی در این واژه مجاز است. این فرمان به‌ویژه برای واژه‌هایی که
+نویسه‌های ویژه دارند مفید است، چون \LaTeX{} آن‌ها را خودکار جدا نمی‌کند.
+\begin{example}
+I think this is: su\-per\-%
+cal\-i\-frag\-i\-lis\-tic\-%
+ex\-pi\-al\-i\-do\-cious
+\end{example}
+
+چند واژه را می‌توان با فرمان
+\begin{lscommand}
+  \csi{mbox}[text: m]
+\end{lscommand}
+\noindent در یک خط کنار هم نگه داشت. این فرمان آرگومانش را در هر شرایطی یک‌جا نگه می‌دارد.
+
+\begin{example}
+My phone number will
+change soon. It will
+be \mbox{0116 291 2319}.
+
+The parameter
+\mbox{[filename]} should
+contain the name of the file.
+\end{example}
+
+\section{رشته‌های آماده}
+
+در برخی مثال‌های صفحه‌های قبل چند فرمان بسیار ساده \LaTeX{} را برای حروف‌چینی رشته‌های
+متنی ویژه دیدید:
+\begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    فرمان        & مثال      & توضیح                                    \\
+    \midrule
+    \csi{today}  & \today    & تاریخ جاری (در این نسخه به تقویم جلالی)  \\
+    \csi{TeX}    & \TeX{}    & حروف‌چین مورد علاقهٔ شما                 \\
+    \csi{LaTeX}  & \LaTeX{}  & نام بازی                                 \\
+    \csi{LaTeXe} & \LaTeXe{} & تجسم کنونی                               \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section{خط‌تیره‌ها و نیم‌فاصله‌ها}
+
+\LaTeX{} چهار نوع \wi{خط‌تیره} می‌شناسد. به سه‌تای آن‌ها با تعداد متفاوتی خط‌تیرهٔ متوالی
+دسترسی دارید. نشانهٔ چهارم در واقع اصلاً خط‌تیره نیست---علامت منفی ریاضی است. این علامت
+درون حالت ریاضی خودکار تایپ می‌شود، همان‌طور که بعداً در \autoref{chap:math} شرح داده
+می‌شود.
+\begin{example}
+daughter-in-law, X-rated\\
+pages 13--67\\
+yes---or no?
+\end{example}
+
+نام این خط‌تیره‌ها از این قرار است: «-» \wil{hyphen}\index{-}، «--»
+\wil{en-dash}\index{--} و «---» \wil{em-dash}\index{---}. هایفن هنگام نوشتن واژه‌های مرکب
+(و هنگام شکستن یک واژه به‌طور خودکار توسط \LaTeX{}) به کار می‌رود، \lr{en-dash} برای نوشتن
+بازهٔ اعداد، و \lr{em-dash} برای نشان‌دادن قطع شدن گفتار یا تغییر ناگهانی اندیشه. (در
+نوشتار فارسی علامت‌های مشابهی مانند «ـ» کشیده و نیم‌فاصله به کار می‌روند؛ برای نیم‌فاصله
+در \lr{xepersian} از \lr{\texttt{"{}}} یا نویسهٔ \lr{ZWNJ} استفاده می‌شود.)
+
+\section{اسلش (/)}\index{Slash}
+
+برای حروف‌چینی اسلش میان دو واژه می‌توان ساده تایپ کرد، برای مثال
+\lr{\texttt{read/write}}، اما این باعث می‌شود \LaTeX{} دو واژه را یکی بداند. جداسازی با
+نویسهٔ اسلش غیرفعال می‌شود (\autoref{hyph} را ببینید)، پس ممکن است خطاهای «\lr{overfull}»
+رخ دهد. برای رفع این مشکل از \csi{slash} استفاده کنید. برای مثال این را تایپ کنید:
+\begin{code}
+  \mintinline{latex}|read\slash write|
+\end{code}
+که اجازهٔ جداسازی می‌دهد. نویسه‌های معمولی «\lr{\texttt{/}}» هنوز برای کسرهای درون‌خطی
+قابل استفاده‌اند. حروف‌چینی یکاها، مانند \unit[per-mode = symbol]{\mebi\byte\per\s}،
+در \autoref{sec:units} شرح داده خواهد شد.
+
+\section{نقطه‌چین (\ldots)}
+
+در ماشین تحریر، یک \wi{ویرگول} یا \wi{نقطه} همان‌قدر جا می‌گیرد که هر حرف دیگر. در
+چاپ کتاب این نویسه‌ها فقط کمی جا اشغال می‌کنند و بسیار نزدیک به حرف قبل می‌نشینند.
+بنابراین وارد کردن «\wi{نقطه‌چین}» با تایپ سه نقطه نتیجهٔ نادرستی می‌دهد. به جای آن فرمان
+ویژه‌ای برای این نقطه‌ها هست. نام آن
+\begin{lscommand}
+  \csi{ldots} (low dots)\index{...@\ldots}
+\end{lscommand}
+
+\begin{chktexignore}
+  \begin{example}
+Not like this ...
+but like this:\\
+New York, Tokyo,
+Budapest, \ldots
+\end{example}
+\end{chktexignore}
+
+\section{لیگاتورها}
+
+برخی ترکیب‌های حروف نه فقط با چیدن حرف‌های مختلف پشت سر هم، بلکه با استفادهٔ واقعی از
+نمادهای ویژه حروف‌چینی می‌شوند.
+\begin{code}
+{\large ff fi fl ffi \ldots}\quad
+instead of\quad {\large f\mbox{}f f\mbox{}i f\mbox{}l f\mbox{}f\mbox{}i \ldots}
+\end{code}
+این به‌اصطلاح \wi{لیگاتور}ها را می‌توان با گذاشتن یک \mintinline{latex}|\mbox{}| میان
+دو حرف مورد نظر ممنوع کرد. این کار ممکن است برای واژه‌هایی که از دو واژه ساخته شده‌اند
+لازم باشد. (در حروف‌چینی فارسی لیگاتورهای حروف عربی/فارسی همیشه درون قلم و به‌طور
+خودکار انجام می‌شوند.)
+
+\begin{example}
+\Large %!hide
+Not shelfful\\
+but shelf\mbox{}ful
+\end{example}
+
+\section{چکیده}
+
+در نشریه‌های علمی مرسوم است که نوشتار با چکیده‌ای آغاز شود که به خواننده نمایی سریع
+از آنچه انتظارش را دارد می‌دهد. \LaTeX{} برای این منظور محیط \ei{abstract} را فراهم
+می‌کند. معمولاً \ei{abstract} در نوشتارهایی که با کلاس مقاله حروف‌چینی شده‌اند به کار
+می‌رود.
+
+\begin{example}[standalone, paperheight=3.5cm]
+\begin{document}%!hide
+\begin{abstract}
+  This paper will talk about
+  abstracts.
+\end{abstract}
+
+Abstracts are very important \ldots
+\end{document}%!hide
+\end{example}
+
+\section{پشتیبانی از زبان‌های بین‌المللی}\label{sec:polyglossia}%
+\index{international}
+\secby{Axel Kielhorn}{A.Kielhorn@web.de}
+
+وقتی نوشتارهایی را به زبان‌هایی غیر از انگلیسی می‌نویسید، سه جنبه وجود دارد که \LaTeX{}
+باید برای آن‌ها به‌درستی پیکربندی شود:
+
+\begin{enumerate}
+  \item همهٔ رشته‌های متنی تولیدشده به‌طور خودکار («فهرست مطالب»،
+        «فهرست شکل‌ها»، \ldots) باید با زبان جدید سازگار شوند.
+  \item \LaTeX{} باید قواعد جداسازی هجایی زبان جاری را بداند.
+  \item قواعد حروف‌نگارانهٔ مخصوص هر زبان. برای مثال در فرانسوی پیش از هر نویسهٔ دونقطه
+        (:) یک فاصلهٔ اجباری وجود دارد.
+\end{enumerate}
+
+بستهٔ \pai*{polyglossia} جایگزین بستهٔ قدیمی \pai{babel} است. الگوهای جداسازی و رشته‌های
+تولیدشدهٔ خودکار نوشتارهای شما را مدیریت می‌کند. \lr{Polyglossia} فقط با موتورهای
+\hologo{XeTeX} و \hologo{LuaTeX} کار می‌کند، پس اگر از \hologo{pdfTeX} استفاده می‌کنید
+باید به \pai{babel} پایبند بمانید.
+
+\begin{description}
+  \item[\textbf{نکتهٔ نسخهٔ فارسی:}] این نسخهٔ فارسی کتاب با \hologo{XeTeX} و بستهٔ
+    \pai{xepersian} ساخته شده است که خودش زبان فارسی را مدیریت می‌کند و با
+    \pai{polyglossia} هم‌زمان کار نمی‌کند. مثال‌های چندزبانهٔ این بخش از همین‌رو به‌صورت
+    پروندهٔ مستقل و با \hologo{LuaLaTeX} کامپایل شده‌اند. برای نوشتن نوشتار فارسی
+    به \autoref{sec:persian_rtl} مراجعه کنید.
+\end{description}
+
+\subsection{وارد کردن نویسه‌ها}
+
+نسخه‌های اولیهٔ \TeX{} فقط برای پشتیبانی از زبان انگلیسی طراحی شده بودند و بنابراین
+فرض می‌کردند پرونده‌های منبع با کدگذاری اسکی هستند؛ یعنی قالبی که فقط الفبای لاتین و
+چند نماد رایج در رایانه را پشتیبانی می‌کند. با رواج \LaTeX{} خارج از دنیای انگلیسی‌زبان
+وضعیت به‌تدریج بهتر شد. امروزه موتورهای \TeX{} به‌طور بومی \lr{UTF-8} را می‌فهمند، که
+استفاده از \LaTeX{} را برای حروف‌چینی نوشتارهای غیرانگلیسی بسیار آسان کرده است. بنابراین
+وارد کردن نویسه‌های غیرانگلیسی به این سادگی است:
+\begin{chktexignore}
+\begin{example}[examplewidth=0.4\textwidth]
+Hôtel, naïve, élève, \\
+smørrebrød, ¡Señorita!, \\
+Schönbrunner Schloß, Żółć
+\end{example}
+\end{chktexignore}
+
+اگر صفحه‌کلید شما همهٔ نویسه‌های ویژه را ندارد، می‌توانید \wi{تکیه‌گذاری}ها
+(آکسان‌ها) و \wi{نویسه‌های ویژه} را با فرمان‌های اختصاصی هم وارد کنید. فرمان‌های افزودن
+آکسان به نویسه‌ها در \autoref{accents} فهرست شده‌اند. به یاد داشته باشید که موتورهای
+قدیمی‌تر \TeX{} با ترکیب دستی آکسان‌ها با حروف موجود کار می‌کردند، اما امروزه فقط
+نگارهٔ درست را در قلم جست‌وجو می‌کنند. این یعنی آکسان‌ها و نویسه‌ها دیگر آزادانه
+قابل ترکیب نیستند و خروجی فقط اگر قلم آن ترکیب را پشتیبانی کند تولید می‌شود. اگر مثال
+بالا با صفحه‌کلید انگلیسی وارد می‌شد، چنین بود:
+\begin{chktexignore}
+\begin{example}[examplewidth=0.4\textwidth]
+H\^otel, na\"{\i}ve, \'el\`eve, \\
+sm{\o}rrebr{\o}d, !`Se\~norita!, \\
+Sch\"onbrunner Schlo\ss, \.Z\'o\l\'c
+\end{example}
+\end{chktexignore}
+
+\begin{table}
+  \caption{آکسان‌ها و نویسه‌های ویژه.}\label{accents}
+  \begin{latin}
+  \begin{tabular}{@{}*3{ll@{\qquad}}ll@{}}
+    \toprule
+    Code         & Result       & Code          & Result       & Code      & Result & Code & Result \\
+    \midrule
+    \mstA{\`o}   & \mstA{\'o}   & \mstA{\^o}    & \mstA{\~o}                                        \\
+    \mstA{\=o}   & \mstA{\.o}   & \mstA{\"o}    & \mstB{\c}{c}                                      \\[6pt]
+    \mstB{\u}{o} & \mstB{\v}{o} & \mstB{\H}{o}  & \mstB{\k}{a}                                      \\
+    \mstB{\d}{o} & \mstB{\b}{o} & \mstB{\t}{oo} & \mstB{\r}{o}                                      \\[6pt]
+    \mstA{\oe}   & \mstA{\OE}   & \mstA{\ae}    & \mstA{\AE}                                        \\
+    \mstA{\aa}   & \mstA{\AA}   &               &              &           &                        \\[6pt]
+    \mstA{\o}    & \mstA{\O}    & \mstA{\l}     & \mstA{\L}                                         \\
+    \mstA{\i}    & \mstA{\j}    & \verb|!`|     & !`           & \verb|?`| & ?`                     \\ %chktex 26
+    \bottomrule
+  \end{tabular}%
+  \end{latin}%
+  \index{dotless \i{} and \j}\index{Scandinavian letters}%
+  \index{ae@\ae}\index{umlaut}\index{grave}\index{acute}%
+  \index{oe@\oe}\index{aa@\aa}
+\end{table}
+
+استاندارد یونیکد بیش از \lr{\num{100 000}} نگاره (glyph) برای استفاده در زبان‌های
+گوناگون و رشته‌های تخصصی تعریف می‌کند. در حال حاضر هیچ قلمی کل این مجموعه را پیاده
+نکرده است، پس اگر با نویسه‌های غیرلاتین فراوانی کار می‌کنید، دیر یا زود به نویسه‌ای
+برمی‌خورید که قلم انتخابی فعلی از آن پشتیبانی نمی‌کند. در چنین مواردی \LaTeX{} نویسهٔ
+درخواستی را حروف‌چینی نمی‌کند و در گزارش خود هشدار «\lr{Missing character}» چاپ
+می‌کند. از آنجا که نادیده‌گرفتن چنین هشدارهایی آسان است، توصیه می‌کنیم
+\begin{minted}{latex}
+\tracinglostchars=3
+\end{minted}
+را جایی در مقدمهٔ نوشتار بگذارید. این فرمان هشدارها را به خطا تبدیل می‌کند، پس
+از قلم‌افتادنشان بسیار دشوارتر می‌شود.
+
+\subsection{استفاده از \lr{Polyglossia}}
+
+نوشتن به زبان‌های مختلف آسان است. فقط بستهٔ \pai{polyglossia} را بارگذاری کنید و
+زبان‌ها را در مقدمه با
+\begin{lscommand}
+  \csi{setdefaultlanguage}[options: o, language: m] \\
+  \csi{setotherlanguage}[options: o, language: m]
+\end{lscommand}
+مشخص کنید، که در آن \carg{language} یا نام زبان مورد استفاده است، مانند
+\cargv{gaelic} یا \cargv{japanese}، یا برچسب \lr{BCP-47} آن مانند \cargv{de-CH} یا
+\cargv{ru-luna1918}. هنگام مشخص‌کردن زبان با نام می‌توانید \carg{options} اضافی بدهید
+تا میان گونه‌های آن انتخاب کنید، برای مثال \cargv{variant=british} یا
+\cargv{script=Arabic}. توجه کنید که هنگام بارگذاری یک زبان، چه با برچسب چه با گزینه‌ها،
+همهٔ گونه‌ها بارگذاری می‌شوند و برچسب\slash{}گزینه‌های مشخص‌شده فقط پیش‌فرض‌اند. برای
+فهرست کامل زبان‌ها و گونه‌های پشتیبانی‌شده، مستندات بستهٔ \pai{polyglossia} را ببینید.
+
+برای نوشتن یک پاراگراف به آلمانی می‌توانید از محیط \ei{german} استفاده کنید:
+
+\begin{example}[standalone, paperwidth=5cm, paperheight=3.3cm]
+\usepackage{polyglossia}%!hide
+% In the preamble
+\setdefaultlanguage{english}
+\setotherlanguage{german}
+% ...
+\begin{document}%!hide
+\year=3022 \month=1 \day=19 %!hide
+Today is not \today.
+
+\begin{german}
+  Heute ist nicht \today.
+\end{german}
+\end{document}%!hide
+\end{example}
+
+همچنین می‌توانید از محیط \ei{lang} استفاده کنید که \carg{language} را به‌عنوان
+آرگومان اول می‌پذیرد. این به‌ویژه وقتی مفید است که ترجیح می‌دهید زبان را با برچسب
+\lr{BCP-47} مشخص کنید، چون نام محیط‌ها نمی‌تواند نماد «\lr{\texttt{-}}» داشته باشد.
+\begin{example}[standalone, paperwidth=5cm, paperheight=2.2cm]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{german}%!hide
+\begin{document}%!hide
+\year=3022 \month=1 \day=19 %!hide
+\begin{lang}{de-DE}
+  Heute ist nicht \today.
+\end{lang}
+\end{document}%!hide
+\end{example}
+
+می‌توانید \carg{options} را هم به محیط بدهید.
+\begin{example}[standalone, paperwidth=5cm, paperheight=2.8cm]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{german}%!hide
+\begin{document}%!hide
+\year=3023 \month=8 \day=17 %!hide
+\begin{german}[
+  script=blackletter
+]
+  Heute ist nicht \today.
+\end{german}
+\end{document}%!hide
+\end{example}
+
+اگر فقط به یک واژه یا عبارت کوتاه به زبان خارجی نیاز دارید، می‌توانید از فرمان
+\begin{lscommand}
+  \csi{text«\bs carg*{language}»}[options:o, text:m]
+\end{lscommand}
+یا
+\begin{lscommand}
+  \csi{textlang}[options:o, language:m, text:m]
+\end{lscommand}
+استفاده کنید:
+\begin{example}[standalone, paperwidth=0.8\linewidth, paperheight=2.6cm, vertical_pages]
+\usepackage{polyglossia}\setdefaultlanguage{english}%!hide
+\setotherlanguage{german}%!hide
+\begin{document}%!hide
+In Austria they write
+\textlang[variant=austrian]{de}{Jänner}
+instead of \textgerman{Januar}. And in the olden
+days \textlang{de}{August} was written
+\textgerman[script=blackletter]{Auguſt}.
+\end{document}%!hide
+\end{example}
+
+برای زبان‌هایی که تفاوت زیادی با انگلیسی ندارند، نتیجه چندان چشمگیر نیست. جداسازی
+درست می‌گیریم و برخی فرمان‌های وابسته به بافت، مانند \csi{today}، خروجی خود را
+تنظیم می‌کنند. اما هرچه از انگلیسی دورتر شویم این فرمان‌ها مفیدتر می‌شوند.
+
+گاهی قلمی که در نوشتار اصلی به کار رفته نگاره‌های لازم زبان دوم را ندارد. برای مثال
+قلم پیش‌فرض لاتین مدرن (\lr{Latin Modern}) حروف سیریلیک ندارد. راه‌حل تعریف یک قلم
+سفارشی است که برای آن زبان به کار می‌رود.
+
+برای تنظیم قلم‌ها از فرمان مقدمهٔ
+\begin{lscommand}
+  \csi{newfontfamily}[familyname:M, options:o, font:m]
+\end{lscommand}
+از بستهٔ \pai{fontspec} استفاده کنید،\footnote{\pai{fontspec} به‌طور خودکار توسط
+  \pai{polyglossia} بارگذاری می‌شود، پس لازم نیست آن را به مقدمهٔ نوشتار خود بیفزایید.}
+که با جزئیات بسیار بیشتری در \autoref{sec:fontspec} شرح داده شده است.
+هنگام تغییر زبان متن، \pai{polyglossia} بررسی می‌کند آیا خانوادهٔ قلمی به نام
+\cargv{\textit{language}font} وجود دارد و در صورت وجود به آن تغییر می‌دهد.
+
+اگر از قلم پیش‌فرض لاتین مدرن راضی هستید، شاید بخواهید قلم «\lr{CMU}» را امتحان کنید که
+چند نگارهٔ سیریلیک یا یونانی اضافی دارد و تقریباً مشابه لاتین مدرن است.\footnote{هر دو
+  قلم در واقع بر پایهٔ قلم \lr{Computer Modern} هستند که دونالد کنوث برای نسخه‌های اول
+  \TeX{} طراحی کرد.}
+اگر قلم \lr{CMU} روی سیستم شما نصب است (بعید)، یا اگر از \hologo{LuaLaTeX} استفاده
+می‌کنید، به‌سادگی می‌توانید بنویسید
+\begin{minted}{latex}
+  \newfontfamily\greekfont{CMU Serif}
+\end{minted}
+اگر از \hologo{XeLaTeX} استفاده می‌کنید و قلم نصب نیست، باید قلم را با نام
+پروندهٔ آن مشخص کنید.
+\begin{minted}{latex}
+  \newfontfamily\greekfont[
+    Extension=.otf, UprightFont=*rm, ItalicFont=*ti,
+    BoldFont=*bx, BoldItalicFont=*bi,
+  ]{Cm}
+\end{minted}
+
+با بارگذاری قلم‌های مناسب اکنون می‌توانید بنویسید:
+\begin{example}[standalone, paperwidth=0.8\linewidth, paperheight=2.4cm]
+\usepackage{polyglossia}%!hide
+% In the preamble (LuaLaTeX)
+\setdefaultlanguage{english}
+\setotherlanguage{greek}
+\newfontfamily\greekfont{CMU Serif}
+\setotherlanguage{russian}
+\newfontfamily\russianfont{CMU Serif}
+% ...
+\begin{document}%!hide
+\textrussian{Правда} is a Russian newspaper.
+\textlang{greek}{ἀλήθεια} is truth or disclosure in
+philosophy.
+\end{document}%!hide
+\end{example}
+
+\LaTeX{} در واقع برای حروف‌چینی نوشتارها از سه قلم مختلف استفاده می‌کند. فرمان‌های
+بالا فقط قلم سریف پیش‌فرض متن اصلی را تنظیم می‌کنند. قلم‌های دیگر {\sffamily\persiansffamily بدون سریف}
+(در اسلایدهای ارائه) و \lr{\texttt{monospace}} (برای نمایش کد) هستند. برای تنظیم قلم‌های
+مورد استفاده برای یک زبان، خانوادهٔ \cargv{\textit{language}fontsf} را برای بدون سریف و
+\cargv{\textit{language}fonttt} را برای هم‌پهنا تعریف کنید. برای مثال، برای تعریف
+\lr{CMU} به‌عنوان قلم یونانی در هر سه قلم هنگام استفاده از \hologo{LuaLaTeX}
+می‌نویسید
+\begin{minted}{latex}
+  \newfontfamily\greekfont{CMU Serif}
+  \newfontfamily\greekfontsf{CMU Sans Serif}
+  \newfontfamily\greekfonttt{CMU Typewriter Text}
+\end{minted}
+\pagebreak[3]
+یا در \hologo{XeLaTeX}
+\begin{minted}{latex}
+  \newfontfamily\greekfont[
+    Extension=.otf, UprightFont=*rm, ItalicFont=*ti,
+    BoldFont=*bx, BoldItalicFont=*bi,
+  ]{cmun}
+  \newfontfamily\greekfontsf[
+    Extension=.otf, UprightFont=*ss, ItalicFont=*si,
+    BoldFont=*sx, BoldItalicFont=*so,
+  ]{cmun}
+  \newfontfamily\greekfonttt[
+    Extension=.otf, UprightFont=*btl, ItalicFont=*bto,
+    BoldFont=*tb, BoldItalicFont=*tx,
+  ]{cmun}
+\end{minted}
+
+فرمان‌های بالا قلم زبان‌هایی را که در \lr{polyglossia} به‌عنوان «other» به کار می‌روند
+بازتعریف می‌کنند. اگر می‌خواهید بر قلم زبان اصلی نوشتار اثر بگذارید، از
+\csi{setmainfont}، \csi{setsansfont} و \csi{setmonofont} استفاده کنید. این‌ها به همین
+شکل کار می‌کنند اما بدون آرگومان \carg{familyname}.
+\begin{minted}{latex}
+  \setmainfont{CMU Serif}
+  \setsansfont{CMU Sans Serif}
+  \setmonofont{CMU Typewriter Text}
+\end{minted}
+
+اگر می‌خواهید بیشتر دربارهٔ قلم‌ها بدانید، \autoref{sec:fontspec} را ببینید.
+
+\subsection{زبان‌های راست‌به‌چپ (\lr{RTL})}\label{sec:persian_rtl}
+
+برخی زبان‌ها از چپ به راست و برخی دیگر از راست به چپ (\lr{RTL}) نوشته می‌شوند. برای
+پشتیبانی از زبان‌های \lr{RTL}، \pai{polyglossia} به بستهٔ \pai*{bidi} نیاز دارد.%
+\footnote{\pai{bidi} فقط موتور \hologo{XeTeX} را پشتیبانی می‌کند. اگر از
+  \hologo{LuaTeX} استفاده کنید، \pai{polyglossia} از بستهٔ \pai*{luabidi} استفاده
+  می‌کند، اما به یاد داشته باشید که بسیار محدودتر از \pai{bidi} است.}
+بستهٔ \pai{bidi} باید آخرین بسته‌ای باشد که بارگذاری می‌کنید؛ حتی بعد از
+\pai{hyperref} که در غیر این صورت معمولاً آخرین بسته است. (چون \pai{polyglossia}
+بستهٔ \pai{bidi} را بارگذاری می‌کند، این یعنی \pai{polyglossia} باید آخرین بستهٔ
+بارگذاری‌شده باشد.)
+
+برای حروف‌چینی عربی می‌توانید از قلم ایران نستعلیق~\cite{font:IranNastaliq} که
+\lr{SCICT} ساخته و محمدصالح سوزنچی به‌روز کرده است استفاده کنید.
+\begin{example}[standalone, template=empty, paperwidth=0.35\linewidth, paperheight=4cm]
+\documentclass{article}
+
+\usepackage{polyglossia}
+\setdefaultlanguage{arabic}
+%!hidebegin
+\usepackage[paperheight=\height,paperwidth=\width,margin=1cm,includefoot]{geometry}
+\defaultfontfeatures[Iran Nastaliq] {
+  Path=src/font-IranNastaliq/WebFonts/,
+  Extension=.ttf,
+  UprightFont=IranNastaliq-Web,
+  Script=Arabic,
+}
+%!hideend
+\newfontfamily\arabicfont{Iran Nastaliq}
+
+\begin{document}
+%!showbegin !hide
+«\rl{هذا نص عربي}»
+%!showend !hide
+هذا نص عربي % !hide
+\end{document}
+\end{example}
+
+بستهٔ \pai*{xepersian}\footnote{فقط با \hologo{XeLaTeX} کار می‌کند.}\index{Persian}
+از زبان فارسی پشتیبانی می‌کند. فرمان‌های فارسی \LaTeX{} در اختیار می‌گذارد که به شما
+اجازه می‌دهد فرمان‌هایی مانند \csi{section} را به فارسی وارد کنید، و همین آن را برای
+فارسی‌زبان‌ها بسیار جذاب می‌کند. \pai{xepersian} تنها بسته‌ای است که از کشیده
+(\lr{kashida})\index{kashida} با \hologo{XeLaTeX} پشتیبانی می‌کند. بسته‌ای برای سریانی که
+الگوریتم مشابهی دارد در دست توسعه است.
+
+این کتاب خودش با \pai{xepersian} حروف‌چینی شده است. یک نوشتار فارسی کمینه چنین است:
+\begin{minted}{latex}
+\documentclass{article}
+\usepackage{xepersian}
+\settextfont{XB Niloofar}             % Persian font
+\setlatintextfont{Latin Modern Roman} % Latin font
+\begin{document}
+«\rl{سلام دنیا!}» \lr{Hello World!}
+\end{document}
+\end{minted}
+فرمان \csi{settextfont} قلم متن فارسی را تعیین می‌کند و \csi{setlatintextfont} قلم
+نوشتهٔ لاتین را. نوشتهٔ لاتین (واژه‌ها، فرمان‌ها، آدرس‌ها) را درون یک پاراگراف فارسی
+با \csi{lr}\texttt{\{...\}} بنویسید، و کد یا متن انگلیسی بلندتر را درون محیط
+\ei{latin} قرار دهید تا چپ‌به‌راست حروف‌چینی شود. شمارندهٔ فصل‌ها، شمارهٔ صفحه‌ها و
+\csi{today} خودکار فارسی (و تاریخ جلالی) می‌شوند. \pai{xepersian} باید \emph{آخرین}
+بسته‌ای باشد که بارگذاری می‌کنید. هر قلمی که از نویسه‌های عربی\slash{}فارسی پشتیبانی کند
+(مانند \lr{XB Niloofar}، \lr{Vazirmatn}، \lr{Amiri} یا \lr{Scheherazade}) قابل استفاده است.
+
+بستهٔ \pai*{arabxetex} چند زبان با خط عربی را پشتیبانی می‌کند:
+\begin{itemize}
+  \item arab (Arabic)\index{Arabic}
+  \item persian\index{Persian}
+  \item urdu\index{Urdu}
+  \item sindhi\index{Sindhi}
+  \item pashto\index{Pashto}
+  \item ottoman (turk)\index{Ottoman}\index{Turkish}
+  \item kurdish\index{Kurdish}
+  \item kashmiri\index{Kashmiri}
+  \item malay (jawi)\index{Malay}\index{Jawi}
+  \item uighur\index{Uighur}
+\end{itemize}
+این بسته نگاشت قلمی فراهم می‌کند که \hologo{XeLaTeX} را قادر می‌سازد ورودی را با
+رونویسی اسکی \lr{Arab\TeX} پردازش کند.
+
+برای عبری\index{Hebrew} بسته‌ای وجود ندارد، چون لازم نیست. پشتیبانی عبری در
+\pai{polyglossia} باید کافی باشد، اما به قلمی مناسب با عبری یونیکد واقعی نیاز دارید.
+گسترشی برای قلم پیش‌فرض لاتین مدرن به نام
+\citetitle{font:NewComputerModern}~\cite{font:NewComputerModern}، در میان چیزهای
+دیگر، مجموعهٔ کامل نویسه‌های عبری را اضافه می‌کند. با \TeXLive{} توزیع می‌شود، پس
+احتمال زیادی هست که از قبل داشته باشید. قلم عبری دیگری که با مجوز \lr{SIL Open Font
+License} در دسترس است، \lr{Ezra SIL}~\cite{font:ezrasil} است.
+
+\subsection{چینی، ژاپنی و کره‌ای (\lr{CJK})}%
+\index{Chinese}\index{Japanese}\index{Korean}
+
+بستهٔ \pai*{xeCJK}\footnote{فقط با \hologo{XeLaTeX} کار می‌کند.} انتخاب قلم و
+نشانه‌گذاری برای این زبان‌ها را بر عهده می‌گیرد.
+
+\section{فرمان‌های ساده}\label{sec:simple_commands}
+
+ممکن است خود را در حال تایپ دوبارهٔ یک نام\slash{}آرم\slash{}متن پیچیده در جاهای مختلف
+نوشتار بیابید. این کار خسته‌کننده است و خطر اشتباه تایپی دارد. آرم‌های تجاری هم اغلب
+قواعد خاصی برای بزرگی و کوچکی حروف دارند، مانند تمام‌بزرگ‌بودن یا شروع با حرف کوچک
+حتی در ابتدای جمله.
+
+ما قبلاً راه‌حلی برای این مشکل دیده‌ایم---فرمان‌ها. برای مثال برای اشاره به \LaTeX{} که
+آرم نسبتاً پیچیده‌ای در متن دارد، لازم نیست تصویر وارد کنید یا حروف را دستی فاصله‌بندی
+کنید---فقط از فرمان \csi{LaTeX} استفاده کنید. در \LaTeX{} می‌توانید فرمان‌های خودتان را
+تعریف کنید تا دنباله‌های پیچیده‌ای را که متن مشخصی تولید می‌کنند جایگزین کنند.
+
+برای مثال فرض کنید دربارهٔ نمادگذاری لهستانی مقاله می‌نویسید. در این کار ممکن است لازم
+باشد به مبتکر این نمادگذاری، یان واکاسیه‌ویچ (\lr{Jan Łukasiewicz})، اشاره کنید. نام
+خانوادگی او برای کسی که لهستانی نمی‌داند ممکن است به‌راحتی به یاد سپرده یا تایپ نشود.
+همچنین با حرف «\lr{Ł}» شروع می‌شود که ممکن است روی صفحه‌کلید شما به‌آسانی در دسترس
+نباشد، پس باید از \csi{L} استفاده کنید که کد را کم‌خوانا می‌کند.
+
+\LaTeX{} به شما امکان می‌دهد فرمان‌های خودتان را با فرمان
+\begin{lscommand}
+  \csi{NewDocumentCommand}[name:M, {{}}:c, definition:m]
+\end{lscommand}
+تعریف کنید. \carg{name} نام فرمانی است که در کد به کار می‌برید و \carg{definition}
+خروجی‌ای است که تولید می‌کند. آرگومان دوم فعلاً خالی گذاشته شده است اما در
+\autoref{sec:new_commands} بررسی خواهد شد.
+\begin{example}
+\NewDocumentCommand{\lukas}{}{%
+  Łukasiewicz%
+}
+
+Polish notation (also known as
+\lukas{} notation, due to its
+inventor, Jan \lukas) is a
+mathematical notation \ldots{}
+\end{example}
+در مثال بالا از توضیحات \ai{\%} برای پرهیز از درج فاصله استفاده کردیم. اگر به یادآوری
+این روش نیاز دارید، \autoref{sec:comments} را ببینید.
+
+هرچند نویسهٔ «\lr{Ł}» از طریق فرمان \csi{L} در \LaTeX{} در دسترس است، این برای همهٔ
+نویسه‌های یونیکد صادق نیست. برای مثال قلم پیش‌فرض نگارهٔ علامت منفی تجاری (\lr{⁒}) را که در
+برخی کشورهای آلمانی‌زبان به کار می‌رود دارد، اما \LaTeX{} فرمانی برای وارد کردن آن تعریف
+نمی‌کند. اگر نمی‌خواهید پیوسته آن را در کدتان کپی‌ـ‌چسب کنید، می‌توانید فرمانی برای
+حروف‌چینی آن بسازید.
+\begin{example}
+\NewDocumentCommand{%
+  \comminus}{}{⁒}
+
+Now I can type ⁒ or \comminus.
+\end{example}
+
+کاربرد دیگر تعریف فرمان برای رشته‌ای ساده است که ممکن است بعداً بخواهید تغییر دهید.
+برای مثال فرض کنید رمانی می‌نویسید ولی دربارهٔ نام قهرمان داستان مطمئن نیستید. می‌توانید
+برایش فرمانی تعریف کنید و اگر نظرتان عوض شد، فقط باید آن را در یک جا تغییر دهید و
+لازم نیست همهٔ نمونه‌های آن را در سرتاسر کتاب پیدا کنید.
+\begin{example}
+\NewDocumentCommand{%
+  \hero}{}{Launcelot}
+
+\hero{} unsheathed his sword.
+He  had a bad feeling about
+this place from the start.
+\end{example}
+
+فرمان \csi{NewDocumentCommand} بررسی می‌کند آیا فرمانی با نام مفروض از قبل تعریف شده است
+یا نه، و اگر شده باشد خطا می‌دهد. این یعنی می‌توانید آزادانه از آن برای تعریف فرمان‌های
+خودتان استفاده کنید بی‌آنکه نگران خراب‌کردن فرمان‌های داخلی \LaTeX{} یا بسته‌های آن
+باشید. اما گاهی بازتعریف فرمان‌های موجود دقیقاً همان چیزی است که می‌خواهید. برای مثال
+بسیاری از بسته‌ها به این شیوه امکان سفارشی‌سازی می‌دهند. در این حالت باید از
+\csi{RenewDocumentCommand} استفاده کنید. این فرمان مانند قبلی کار می‌کند اما اگر فرمانی
+با نام مفروض از قبل تعریف \emph{نشده} باشد خطا می‌دهد.
+\begin{example}
+\RenewDocumentCommand{%
+  \ldots}{}{...}
+
+I like my ellipsis looking
+uglier \ldots
+\end{example}
+
+این فرمان‌ها را می‌توان تقریباً با همهٔ قابلیت‌های \LaTeX{} به کار برد. هرچند اینجا فقط با
+متن سروکار داشتیم، همین فرمان‌ها را می‌توان برای درج تصویر یا عبارت ریاضی هم به کار برد.
+به‌ویژه در حالت اخیر مفیدند، چون نمادهای ریاضی اغلب برای معانی مختلف دوباره به کار
+می‌روند و یکنواختی استفاده از آن‌ها بسیار مهم است.
+
+توجه کنید که این فرمان‌ها در واقع بسیار قدرتمندتر از آنچه اینجا شرح داده شد هستند.
+قابلیت‌های کامل آن‌ها در \autoref{sec:new_commands} بحث شده است.
+
+\section{فاصلهٔ میان واژه‌ها}
+
+برای تولید حاشیهٔ راست صاف در خروجی، \LaTeX{} مقدارهای متغیری فاصله میان واژه‌ها
+می‌گذارد. در پایان جمله کمی فاصلهٔ بیشتری می‌گذارد، چون این خواندن متن را آسان‌تر
+می‌کند. \LaTeX{} فرض می‌کند جمله‌ها با نقطه، علامت سؤال یا علامت تعجب پایان می‌یابند.
+اگر نقطه‌ای پس از یک حرف بزرگ بیاید، پایان جمله شمرده نمی‌شود، چون نقطه‌های پس از
+حروف بزرگ معمولاً در اختصارها رخ می‌دهند.
+
+هر استثنایی از این فرض‌ها را نویسنده باید مشخص کند. یک بک‌اسلش پیش از فاصله، فاصله‌ای
+می‌سازد که بزرگ نمی‌شود. نویسهٔ تیلدا «\ai{\~}» فاصله‌ای نشکن (ممنوعیت شکست خط) می‌سازد.
+فرمان \csi{@} پیش از یک نقطه مشخص می‌کند که این نقطه جمله را پایان می‌دهد، حتی اگر
+پس از حرف بزرگ باشد.
+\csih{@}\index{tilde@tilde (\verb.~.)}% chktex 18
+\index{., space after}
+
+\begin{example}
+Mr.~Smith was happy to see her\\
+cf.~Fig.~5\\
+I like BASIC\@. What about you?
+\end{example}
+
+فاصلهٔ اضافی پس از نقطه‌ها را با فرمان
+\begin{lscommand}
+  \csi{frenchspacing}
+\end{lscommand}
+می‌توان غیرفعال کرد، که به \LaTeX{} می‌گوید پس از نقطه بیش از یک نویسهٔ عادی فاصله
+\emph{نگذارد}. این در زبان‌های غیرانگلیسی بسیار رایج است (\pai{polyglossia} آن را
+خودکار و بر پایهٔ زبان اصلی تنظیم می‌کند). در نوشتار فارسی این رفتار به‌طور پیش‌فرض
+فعال است.
+
+\section{عنوان‌ها، فصل‌ها و بخش‌ها}
+
+برای کمک به خواننده تا راهش را در اثر شما پیدا کند، باید آن را به فصل‌ها، بخش‌ها و
+زیربخش‌ها تقسیم کنید. \LaTeX{} این کار را با فرمان‌های ویژه‌ای که عنوان بخش را به‌عنوان
+آرگومان می‌گیرند پشتیبانی می‌کند. استفاده از آن‌ها به ترتیب درست بر عهدهٔ شماست.
+
+فرمان‌های بخش‌بندی زیر برای کلاس \lr{\texttt{article}} در دسترس‌اند: \nopagebreak
+
+\begin{lscommand}
+  \csi{section}[title: m]\\
+  \csi{subsection}[title: m]\\
+  \csi{subsubsection}[title: m]\\
+  \csi{paragraph}[title: m]\\
+  \csi{subparagraph}[title: m]
+\end{lscommand}
+
+اگر می‌خواهید نوشتارتان را به قسمت‌هایی تقسیم کنید بی‌آنکه بر شماره‌گذاری بخش یا فصل
+اثر بگذارد، از
+\begin{lscommand}
+  \csi{part}[title: m]
+\end{lscommand}
+استفاده کنید.
+
+وقتی با کلاس \lr{\texttt{report}} یا \lr{\texttt{book}} کار می‌کنید، فرمان بخش‌بندی
+سطح‌بالای اضافی‌ای در دسترس قرار می‌گیرد:
+\begin{lscommand}
+  \csi{chapter}[title: m]
+\end{lscommand}
+
+چون کلاس \lr{\texttt{article}} فصل نمی‌شناسد، افزودن مقاله‌ها به‌عنوان فصل به یک کتاب
+کاملاً آسان است. فاصلهٔ میان بخش‌ها، شماره‌گذاری و اندازهٔ قلم عنوان‌ها به‌طور خودکار
+توسط \LaTeX{} تنظیم می‌شود.
+
+\LaTeX{} فهرست مطالب را با گرفتن عنوان‌ها و شمارهٔ صفحه‌ها از آخرین چرخهٔ کامپایل
+نوشتار می‌سازد. فرمان
+\begin{lscommand}
+  \csi{tableofcontents}
+\end{lscommand}
+\noindent در جایی که صادر می‌شود به فهرست مطالب بسط می‌یابد. یک نوشتار جدید باید دو بار
+کامپایل شود تا \wi{فهرست مطالب} درست به دست آید. گاهی ممکن است لازم باشد نوشتار
+بار سوم هم کامپایل شود. \LaTeX{} به شما می‌گوید کی لازم است.
+
+همهٔ فرمان‌های بخش‌بندی بالا نسخهٔ ستاره‌دار هم دارند. این نسخه‌ها عنوان‌هایی تولید
+می‌کنند که در فهرست مطالب نمی‌آیند و شماره ندارند. برای مثال فرمان
+\mintinline{latex}|\section{Help}| به \mintinline{latex}|\section*{Help}| تبدیل می‌شود.
+
+معمولاً عنوان‌ها دقیقاً همان‌طور که در متن وارد شده‌اند در فهرست مطالب نشان داده
+می‌شوند. گاهی این ممکن نیست، چون عنوان برای جا گرفتن در جدول بیش از حد بلند است. در
+این صورت مدخل فهرست مطالب را می‌توان به‌صورت آرگومان اختیاری پیش از عنوان اصلی مشخص
+کرد.
+
+\begin{example}[standalone, paperwidth=6cm,paperheight=5cm]
+\begin{document}%!hide
+\tableofcontents
+
+\section[Title for the
+  table of contents]{A long
+  and especially boring title,
+  shown in the text}
+\end{document}%!hide
+\end{example}
+
+\wi{عنوان} کل نوشتار با صدور فرمان
+\begin{lscommand}
+  \csi{maketitle}
+\end{lscommand}
+تولید می‌شود. محتوای عنوان باید با فرمان‌های
+\begin{lscommand}
+  \csi{title}[title: m], \csi{author}[author: m]
+  and optionally \csi{date}[date: m]
+\end{lscommand}
+پیش از فراخوانی \mintinline{latex}|\maketitle| تعریف شود. در آرگومان \csi{author} می‌توانید
+چند نام را با فرمان‌های \csi{and} از هم جدا کنید.
+
+نمونه‌ای از برخی فرمان‌های ذکرشده در بالا را در \autoref{document} در
+\autopageref{document} می‌توانید ببینید.
+
+افزون بر فرمان‌های بخش‌بندی که در بالا شرح داده شد، \LaTeX{} چهار فرمان اضافی برای
+استفاده با کلاس \lr{\texttt{book}} تعریف می‌کند. این‌ها برای تقسیم‌کردن اثر شما مفیدند.
+فرمان‌ها سرفصل فصل‌ها و شماره‌گذاری صفحه‌ها را طوری تغییر می‌دهند که همان‌طور که در کتاب
+انتظار دارید کار کنند:
+\begin{description}
+  \item[\csi{frontmatter}] باید دقیقاً اولین فرمان پس از شروع بدنهٔ نوشتار باشد
+    \begin{chktexignore}
+  (\mintinline{latex}|\begin{document}|).
+\end{chktexignore}
+    شماره‌گذاری صفحه‌ها را به اعداد رومی تغییر می‌دهد و بخش‌ها بدون شماره می‌شوند، گویی
+    از فرمان‌های بخش‌بندی ستاره‌دار (برای مثال
+    \mintinline{latex}|\chapter*{Preface}|) استفاده کرده‌اید، ولی بخش‌ها همچنان در
+    فهرست مطالب ظاهر می‌شوند.
+  \item[\csi{mainmatter}] درست پیش از اولین فصل کتاب می‌آید. شماره‌گذاری عربی صفحه‌ها
+    را روشن و شمارندهٔ صفحه را از نو شروع می‌کند.
+  \item[\csi{appendix}] آغاز مطالب اضافی کتاب را مشخص می‌کند. پس از این فرمان فصل‌ها
+    با حروف شماره‌گذاری می‌شوند. برخلاف دیگران، این روش را می‌توان درون مقاله‌ها هم به
+    کار برد. در این حالت شماره‌گذاری بخش‌ها را تغییر می‌دهد.
+  \item[\csi{backmatter}] باید پیش از آخرین بخش‌های کتاب، مانند کتاب‌نامه و نمایه،
+    درج شود. در کلاس‌های استاندارد نوشتار این هیچ اثر دیداری ندارد.
+\end{description}
+
+\section{ارجاع‌های متقابل}\label{sec:crossref}
+
+در کتاب‌ها، گزارش‌ها و مقاله‌ها اغلب \wi{ارجاع‌های متقابل} به شکل‌ها، جدول‌ها و
+بخش‌های ویژهٔ متن وجود دارد. \LaTeX{} فرمان‌های زیر را برای ارجاع متقابل فراهم می‌کند
+\begin{lscommand}
+  \csi{label}[marker: m], \csi{ref}[marker: m]
+  and \csi{pageref}[marker: m]
+\end{lscommand}
+که در آن \carg{marker} شناسه‌ای است که کاربر انتخاب می‌کند. \LaTeX{} فرمان \csi{ref}
+را با شمارهٔ بخش، زیربخش، شکل، جدول یا قضیه‌ای که فرمان \csi{label} متناظر پس از آن
+صادر شده است جایگزین می‌کند. \csi{pageref} شمارهٔ صفحه‌ای را که فرمان \csi{label} در آن
+رخ داده است چاپ می‌کند.\footnote{توجه کنید که این فرمان‌ها نمی‌دانند به چه ارجاع
+  می‌دهند. \csi{label} فقط آخرین شمارهٔ تولیدشدهٔ خودکار را ذخیره می‌کند.} مانند
+عنوان‌های بخش و شمارهٔ صفحه‌ها در فهرست مطالب، شماره‌های چرخهٔ کامپایل قبلی به کار
+می‌روند.
+
+\begin{example}[examplewidth=0.4\textwidth]
+A reference to this subsection%
+\label{my-marker} looks like:
+see Section~\ref{my-marker}
+on page~\pageref{my-marker}.
+\end{example}
+
+\section{پانوشت‌ها}
+با فرمان
+\begin{lscommand}
+  \csi{footnote}[footnote text: m]
+\end{lscommand}
+یک پانوشت در پایین صفحهٔ جاری چاپ می‌شود. پانوشت‌ها باید همیشه بعد از واژه یا جمله‌ای که
+به آن مربوط‌اند قرار گیرند. بنابراین پانوشت‌هایی که به یک جمله یا بخشی از آن مربوط‌اند
+باید بعد از ویرگول یا نقطه بیایند.
+
+\begin{example}
+Footnotes\footnote{This is
+  a footnote.} are often used
+by people using \LaTeX.
+\end{example}
+
+\section{فهرست‌ها}
+
+محیط \ei{itemize} برای فهرست‌های ساده، محیط \ei{enumerate} برای فهرست‌های شماره‌دار و
+محیط \ei{description} برای توصیف‌ها مناسب است.
+\csih{item}
+
+\begin{example}
+\begin{enumerate}
+\item You can nest the list
+environments to your taste:
+\begin{itemize}
+\item But it might start to
+look silly.
+\item[-] With a dash.
+\end{itemize}
+\item Therefore remember:
+\begin{description}
+\item[Stupid] things will not
+become smart because they are
+in a list.
+\item[Smart] things, though,
+can be presented beautifully
+in a list.
+\end{description}
+\end{enumerate}
+\end{example}
+
+\section{متن غیرتراز}\label{sec:ragged}
+
+\LaTeX{} به‌طور پیش‌فرض متن را در نوشتار تراز (justify) می‌کند. این برای متن اصلی مطلوب
+است اما ممکن است مواقعی بخواهید متن چپ‌چین یا \wi{راست‌چین}\index{left-aligned} باشد. اینجا
+بستهٔ \pai*{ragged2e} مفید است. این بسته محیط‌هایی
+\begin{lscommand}
+  \ei{FlushLeft} \\
+  \ei{FlushRight} \\
+  \ei{Center}
+\end{lscommand}
+تعریف می‌کند که به شما اجازه می‌دهند متن چپ‌چین، راست‌چین و وسط‌چین بسازید.
+
+\begin{example}
+\begin{FlushLeft}
+  This text is\\ left-aligned.
+  \LaTeX{} is not trying to make
+  each line the same length.
+\end{FlushLeft}
+\end{example}
+
+\begin{example}
+\begin{FlushRight}
+  This text is right-\\aligned.
+  \LaTeX{} is not trying to make
+  each line the same length.
+\end{FlushRight}
+\end{example}
+
+\begin{example}
+\begin{Center}
+  At the centre\\of the earth
+\end{Center}
+\end{example}
+
+\section{نقل‌قول‌ها}\label{sec:csquotes}
+
+نباید نویسهٔ «\lr{\texttt{"}}» را برای \wi{علامت‌های نقل‌قول}\index{""@\texttt{""}} به
+کار ببرید، همان‌طور که در برنامه‌های \lr{WYSIWYG} می‌کنید. در نشر علامت‌های نقل‌قول
+آغازین و پایانی ویژه‌ای وجود دارد. در \LaTeX{} بستهٔ \pai*{csquotes} فرمان
+\begin{lscommand}
+  \csi{enquote}[text: m]
+\end{lscommand}
+را فراهم می‌کند که \carg{text} را خودکار درون علامت‌های درست قرار می‌دهد.
+\begin{example}
+\enquote{Please press
+  the \enquote{x} key.}
+\end{example}
+
+اگر می‌خواهید مستقیم به شکل داخلی نقل‌قول بروید، از نسخهٔ ستاره‌دار فرمان استفاده کنید:
+\begin{example}
+The \enquote*{x} key is here.
+\end{example}
+
+\subsection{نقل‌قول‌های رسمی}
+
+فرمان‌های بالا وقتی مفیدند که برای مثال می‌خواهید از علامت‌های نقل‌قولِ تعجب‌آور
+(\lr{scare quotes}) استفاده کنید. اگر واقعاً از کس دیگری نقل می‌کنید، بهتر است از
+فرمان \csi{textquote} استفاده کنید. این فرمان یک آرگومان اختیاری برای منبع نقل‌قول
+می‌پذیرد.
+\begin{example}
+\textquote[A.~Einstein]{Why
+  is it nobody understands
+  me and everybody likes me?}
+\end{example}
+
+برای نقل‌قول‌های بلندتر شاید بخواهید از محیط \ei{displayquote} استفاده کنید.
+\begin{example}[examplewidth=0.5\linewidth]
+As Einstein once said
+\begin{displayquote}[%
+  Albert Einstein]
+  Whoever undertakes to
+  set himself up as a judge
+  of Truth and Knowledge is
+  shipwrecked by the laughter
+  of the gods.
+\end{displayquote}
+\end{example}
+
+در نگارش دانشگاهی ممکن است قواعد سختی وجود داشته باشد که چه وقت نقل‌قول‌ها باید درون‌خطی
+و چه وقت به شیوهٔ نمایشی (display) بسته به طولشان حروف‌چینی شوند. این را می‌توان با
+فرمان \csi{blockquote} خودکار انجام داد. این فرمان متن درون را بررسی می‌کند و نقل‌قول
+را بر همان اساس حروف‌چینی می‌کند.
+\begin{example}[examplewidth=0.5\textwidth]
+\csdisplaytrue%!hide
+\blockquote[Me]{A short quote}
+
+\blockquote[Also Me]{A very long
+  quote that spans over multiple
+  lines and should be typeset in
+  display quote style
+  according to my publisher.}
+\end{example}
+\csi{blockquote} به‌طور پیش‌فرض اگر نقل‌قول بیش از سه خط را بپوشاند یا بیش از یک
+پاراگراف داشته باشد، به سبک نقل‌قول نمایشی تغییر می‌کند. تعداد خط‌ها را می‌توان با گزینه‌های
+بسته به نام \cargv{threshold} تغییر داد. اگر ترجیح می‌دهید به جای خط‌ها واژه‌ها را
+بشمارید، می‌توانید \cargv{thresholdtype} را از lines به words تغییر دهید و
+\cargv{threshold} را متناسب تنظیم کنید. اگر می‌خواهید پاراگراف‌ها را نادیده بگیرید و
+فقط به شمارش خودکار خط\slash{}واژه تکیه کنید، \cargv{parthreshold} را روی
+false بگذارید.
+
+نسبت‌دادن نقل‌قول که در مثال‌های قبل نشان داده شد به‌ویژه وقتی با فرمان‌های
+کتاب‌نامه که در \autoref{chap:bibliography} شرح داده می‌شوند ترکیب شود مفید است.
+
+\subsection{نقل‌قول‌های خارجی}
+
+بستهٔ \pai{csquotes} با \pai{polyglossia} یکپارچگی عالی‌ای دارد. بنابراین با
+تغییر ساده زبان اصلی نوشتار، علامت‌های نقل‌قول به‌طور خودکار تنظیم می‌شوند.
+\begin{example}[standalone, paperwidth=5.5cm, paperheight=3.6cm]
+\usepackage{polyglossia}\usepackage{csquotes}%!hide
+% In preamble
+\setmainlanguage{french}
+% ...
+\begin{document}%!hide
+\textquote[Antoine de
+  Saint Exupéry]{Toute
+  nation est égoïste.
+  Toute nation considère
+  son égoïsme comme sacré.}
+\end{document}%!hide
+\end{example}
+
+اگر بسته را با گزینهٔ \cargv{autostyle} بارگذاری کنید، علامت‌های نقل‌قول را با زبان
+متن اطراف هم تطبیق می‌دهد.
+\begin{example}[standalone, paperwidth=5.5cm, paperheight=2.5cm]
+\usepackage{polyglossia}%!hide
+\setdefaultlanguage{english}\setotherlanguage{german}%!hide
+% In preamble
+\usepackage[autostyle]{csquotes}
+% ...
+\begin{document}%!hide
+\enquote{English quote}
+
+\begin{german}
+  \enquote{Deutsches zitat}
+\end{german}
+\end{document}%!hide
+\end{example}
+
+اگر اغلب به زبان‌های خارجی نقل‌قول می‌کنید، ممکن است از اینکه نخست با فرمان
+\lr{polyglossia} به زبانی تغییر دهید و بعد از \csi{textquote} استفاده کنید خسته شوید.
+برای پرهیز از این، \pai{csquotes} فرمان اضافی \csi{foreignquote} را تعریف می‌کند که
+زبان را به‌عنوان آرگومان اول می‌گیرد.
+\begingroup
+\begin{example}[standalone, paperwidth=0.8\linewidth, paperheight=1.6cm, vertical_pages]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{russian}\newfontfamily\russianfont{CMU Serif}\usepackage{csquotes}%!hide
+\begin{document}%!hide
+As Dostoevsky once wrote
+\foreignquote{russian}{%
+  Мир спасёт красота}.
+\end{document}%!hide
+\end{example}
+\endgroup
+فرمان‌های \csi{foreigntextquote} و \csi{foreignblockquote} و محیط
+\ei{foreigndisplayquote} نیز در دسترس‌اند و مانند آنچه در بخش قبل شرح داده شد کار
+می‌کنند.
+
+برخی زبان‌ها گونه‌های متعددی از علامت‌های نقل‌قول به کار می‌برند. برای تغییر گونهٔ
+مورد استفاده یک زبان مفروض، هنگام بارگذاری بستهٔ \pai{csquotes} گزینهٔ
+\cargv{\carg{language}=\carg{variant}} را اضافه کنید.
+\begin{example}[standalone, paperwidth=5.5cm, paperheight=1.6cm]
+\usepackage{polyglossia}\setdefaultlanguage{english}\setotherlanguage{german}%!hide
+% In preamble
+\usepackage[
+  autostyle,
+  german=guillemets,
+]{csquotes}
+% ...
+\begin{document}%!hide
+\foreignquote{german}{%
+  Deutsches zitat}
+\end{document}%!hide
+\end{example}
+
+\subsection{نقل‌قول‌های بلند و شعر}
+\LaTeX{} دو محیط اضافی فراهم می‌کند: \ei{quotation} و \ei{verse}.
+محیط \lr{\texttt{quotation}} برای نقل‌قول‌های بلندتر که چند پاراگراف را در بر می‌گیرند
+مفید است، چون خط اول هر پاراگراف را تورفته می‌کند. محیط \lr{\texttt{verse}} برای شعرهایی
+مفید است که شکست خط‌ها در آن‌ها مهم است. خط‌ها با صدور \csi{\bs} در پایان خط و یک خط
+خالی پس از هر بند از هم جدا می‌شوند. توجه کنید که این محیط‌ها توسط \pai{csquotes}
+تعریف نشده‌اند، پس آرگومان اختیاری نسبت‌دادن را نمی‌پذیرند و به بافت حساس نیستند.
+
+\begin{example}
+I wanted to quote my
+favourite speech:
+\begin{quotation}
+  This is a very
+  long speech.
+
+  It spans over multiple
+  paragraphs.
+\end{quotation}
+\end{example}
+
+\begin{example}
+I know only one English
+poem by heart. It is
+about Humpty Dumpty.
+\begin{verse}
+  Humpty Dumpty sat
+  on a wall:\\
+  Humpty Dumpty had
+  a great fall.\\
+  All the King's horses
+  and all the King's men\\
+  Couldn't put Humpty
+  together again.
+\end{verse}
+\end{example}
+
+\section{فهرست برنامه‌ها (نمایش کد)}\label{sec:code_listings}
+
+وقتی دربارهٔ \LaTeX{} یا زبان‌های برنامه‌نویسی دیگر می‌نویسید، اغلب لازم است تکه‌کدهای
+کوتاهی مانند \verb|\LaTeX{}| درج کنید. هرچند می‌توانید همهٔ نویسه‌ها را بگریزانید
+(escape)، این کار سریع خسته‌کننده می‌شود، به‌ویژه برای کدهای بلندتر که فاصله‌گذاری درست
+در خوانایی آن‌ها حیاتی است (\LaTeX{} فاصله‌های چندگانه را به یکی تبدیل می‌کند).
+سه راه‌حل برای این مسئله ارائه می‌کنیم.
+
+\subsection{عیناً (\lr{Verbatim})}\label{sec:verbatim}
+
+\LaTeX{} خودش فرمان \csi{verb} را دارد. این فرمان از این جهت غیرمعمول است که آرگومان
+اولش را با گروه‌ها نمی‌گیرد. در عوض آرگومان را میان یک جداکنندهٔ انتخابی می‌دهید که
+می‌تواند هر نویسه‌ای جز حرف، \lr{\texttt{*}} یا فاصله باشد. برای مثال، برای استفاده از
+\cargv{|} به‌عنوان جداکننده (که رایج است) چنین می‌نویسید
+\begin{lscommand}
+  \csi{verb}[|«\bs carg{text}»|: c]
+\end{lscommand}
+هر متنی که میان این جداکننده‌ها قرار گیرد مستقیماً چاپ می‌شود، گویی روی ماشین
+تحریر قدیمی (با قلم هم‌پهنا) تایپ شده است، با همهٔ فاصله‌ها و بدون اجرای هیچ فرمان
+\LaTeX{}.
+\begin{example}
+Use \verb|\LaTeX{}| to
+print \LaTeX.
+
+We normally use \verb+|+ but
+when it's not available we
+use \verb|+| to delimit the
+argument of the \verb|\verb|
+command.
+\end{example}
+
+نسخهٔ ستاره‌دار فرمان \csi{verb} فاصله‌ها را با نماد «\lr{\textvisiblespace{}}» جایگزین
+می‌کند.
+
+\begin{chktexignore}
+\begin{example}
+\verb*|\TeX user| will
+produce \TeX user.
+
+To get proper spacing use
+\verb*|\TeX{} user|.
+
+Several spaces are treated
+by \LaTeX{} as one space,
+so \verb*|a     b| will
+produce a     b.
+\end{example}
+\end{chktexignore}
+
+برای متن بلندتر ممکن است بخواهید از محیط \ei{verbatim} از بستهٔ \pai*{verbatim} استفاده
+کنید.
+\begin{example}
+\begin{verbatim}
+\documentclass{article}
+
+\begin{document}
+Small is beautiful.
+\end{document}
+\end{verbatim}
+\end{example}
+نسخهٔ ستاره‌دار آن به جای فاصله‌ها نماد «\lr{\textvisiblespace}» را رسم می‌کند.
+
+برای تکه‌کدها ممکن است مفید باشد که آن‌ها را در پرونده‌های جداگانه بیرون از نوشتار
+\LaTeX{} نگه دارید. این به شما اجازه می‌دهد آن‌ها را در ویرایشگر دلخواه خود ویرایش
+کنید و کد \LaTeX{} را شلوغ‌تر نمی‌کند. برای این کار از فرمان
+\csi{verbatiminput}[file: m] از بستهٔ \pai{verbatim} استفاده کنید.\footnote{این مثال و
+  مثال‌های بعدی از تکه‌کدهایی استفاده می‌کنند که در
+  \lr{\url{https://github.com/oetiker/lshort/tree/master/src/examples}} یافت می‌شوند.}
+\begin{example}[examplewidth=0.55\linewidth, vertical_mode]
+\verbatiminput{hello.c}
+\end{example}
+فرمان \csi{verbatiminput*} هم وجود دارد و دقیقاً همان‌طور که انتظار دارید کار می‌کند.
+
+محیط \lr{\texttt{verbatim}} و فرمان‌های \csi{verb} و \csi{verbatiminput} را نمی‌توان
+درون پارامترهای فرمان‌های دیگر به کار برد، پس کد زیر خطا می‌دهد.
+\begin{minted}{latex}
+Text\footnote{\verb|abc| cannot be used here.}
+\end{minted}
+اگر این برای شما مشکل است، به بستهٔ \pai*{fancyvrb} نگاه کنید.
+
+\subsection{بستهٔ \ei{listings}}
+
+محیط \ei{verbatim} برای تکه‌کدهای کوچک خوب است، اما بسیار خام است و ظاهری ساده دارد.
+برای اینکه کمی زیباترشان کنید می‌توانید از بستهٔ \pai*{listings} استفاده کنید. این بسته
+\begin{lscommand}
+  \csi{lstinline} command that works like \csi{verb} \\
+  \ei{lstlisting} environment that works like \ei{verbatim} \\
+  \csi{lstinputlisting} command that works like \csi{verbatiminput}
+\end{lscommand}
+\begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\lstinline|\LaTeX{}|
+
+\begin{lstlisting}
+Here is some \LaTeX{} code.
+\end{lstlisting}
+
+\lstinputlisting{hello.c}
+\end{example}
+را تعریف می‌کند.
+
+همان‌طور که می‌بینید، به‌طور پیش‌فرض تفاوت چندانی با \ei{verbatim environment} ندارد.
+تفاوت بزرگ این است که هر فرمان یک آرگومان اختیاری می‌پذیرد که به شما اجازه می‌دهد خروجی
+را سفارشی کنید. این آرگومان فهرستی از جفت‌های کلید-مقدار را که با ویرگول جدا شده‌اند
+می‌پذیرد. برای مثال، برای برجسته‌کردن خودکار کد می‌توانیم کلید \cargv{language} را بدهیم.
+
+\begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\lstinputlisting[language=C]{hello.c}
+\end{example}
+
+برای بسیاری، سبک پیش‌فرض فهرست‌ها ممکن است کمی عجیب به نظر برسد. نگران نباشید، این به‌آسانی
+اصلاح می‌شود. خروجی را می‌توان با کلیدهای زیر سفارشی کرد:
+\begin{lscommand}
+  \cargv{basicstyle}, \cargv{keywordstyle}, \cargv{identifierstyle} and
+  \cargv{commentstyle}
+\end{lscommand}
+توجه کنید که هنگام پیکربندی سبک‌ها لازم است از چند فرمان تغییر قلم استفاده کنید.
+فرمان‌های تغییر قلم بیشتر در \autoref{sec:fontsize} آمده‌اند.
+\begin{example}[examplewidth=0.55\linewidth]
+\lstinputlisting[
+  language=SQL,
+  basicstyle=\ttfamily,
+  commentstyle=\color{gray},
+  keywordstyle=\itshape,
+]{employee.sql}
+\end{example}
+
+اگر قصد دارید گزینه‌های مشابهی را برای بسیاری از فهرست‌های نوشتار به کار ببرید، می‌توانید
+از فرمان \csi{lstset} برای تنظیم آن‌ها از پیش استفاده کنید. به این ترتیب از تکرار آن‌ها
+هر بار که می‌خواهید کدی را حروف‌چینی کنید خودداری می‌کنید.
+
+\begin{example}[examplewidth=0.55\linewidth]
+\lstset{
+  language=C,
+  numbers=left,
+  xleftmargin=1.2em, %!hide
+  breaklines,
+  basicstyle=\ttfamily,
+  commentstyle=\color{gray},
+  prebreak=\textrightarrow,
+}
+
+\lstinputlisting{hello.c}
+
+The statement
+\lstinline|int x = 1;|
+assigns 1 to variable
+\lstinline|x|.
+\end{example}
+
+\lstset{basicstyle=\ttfamily,commentstyle=\color{gray}}
+
+اگر زبانی گویش‌های متعدد دارد، می‌توانید مشخص کنید کدام را می‌خواهید، درون کروشه پیش از
+نام زبان. باید مقدار را درون آکولاد بگذارید.
+\begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\lstinputlisting[language={[LaTeX]TeX}]{hello.tex}
+\end{example}
+هنگام ارائهٔ کد، اغلب می‌خواهیم به یک خط مشخص اشاره کنیم. برای اینکه خواننده را از
+شمردن اینکه کدام خط منظور ماست نجات دهیم، می‌توان شمارهٔ خط‌ها را با کلید
+\cargv{numbers} چاپ کرد. مقدارهای ممکن آن \cargv{none}، \cargv{left} و \cargv{right}
+هستند.
+\begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\lstset{xleftmargin=1.2em}%!hide
+\lstinputlisting[language=C, numbers=left]{hello.c}
+\end{example}
+ظاهر شماره‌ها را می‌توان با کلیدهای زیر بیشتر سفارشی کرد:
+\begin{description}
+  \item[\cargv{firstnumber}] اجازه می‌دهد اولین شماره را مشخص کنید. افزون بر عددها، این
+    کلید می‌تواند دو مقدار ویژه هم داشته باشد: \cargv{last} و \cargv{auto} (پیش‌فرض).
+    \cargv{last} شماره‌گذاری را از آخرین فهرست ادامه می‌دهد، در حالی که \cargv{auto} آن را
+    از آخرین فهرستی که آرگومان \cargv{name} یکسان دارد ادامه می‌دهد، یا اگر \cargv{name}
+    نباشد از نو شروع می‌کند.
+  \item[\cargv{stepnumber}] فقط هر شمارهٔ \(n\)‌ام را چاپ می‌کند. برای مثال، اگر
+    \cargv{stepnumber=7} بدهید، فقط شمارهٔ خط‌های \(1, 8, 15, 22, \ldots\) چاپ می‌شود.
+  \item[\cargv{numberblanklines}] کنترل می‌کند که شمارهٔ خط روی خط‌های خالی چاپ شود یا
+    نه. یا \cargv{true} یا \cargv{false}.
+  \item[\cargv{numberstyle}] اجازه می‌دهد قلم چاپ شماره‌ها را سفارشی کنید. فرمان‌های
+    تغییر قلم را می‌پذیرد، همان‌طور که در \autoref{sec:fontsize} شرح داده شده است.
+\end{description}
+\begin{example}[examplewidth=0.61\linewidth]
+\lstinputlisting[
+  language=C,
+  numbers=left,
+  stepnumber=2,
+  numberblanklines=false,
+  firstnumber=4,
+  xleftmargin=1.2em, %!hide
+  numberstyle=\tiny,
+]{hello.c}
+\end{example}
+
+اگر پرونده‌ای بلند دارید و می‌خواهید آن را تکه‌تکه نشان دهید، می‌توانید از کلیدهای
+\cargv{firstline} و \cargv{lastline} استفاده کنید.
+\begin{example}[examplewidth=0.6\linewidth]
+The \lstinline|main|
+function body
+consists of:
+\lstinputlisting[
+  language=C,
+  firstline=5,
+  lastline=6,
+]{hello.c}
+\end{example}
+
+اگر می‌خواهید خط‌های بلند را حروف‌چینی کنید، می‌توانید به \pai{listings} دستور بدهید با
+کلید \cargv{breaklines} آن‌ها را خودکار بشکند.
+\begin{example}[examplewidth=0.6\linewidth]
+\lstinputlisting[
+  language=python,
+  numbers=left,
+  xleftmargin=1.2em, %!hide
+  breaklines,
+]{factorial.py}
+\end{example}
+می‌توانید عرض تورفتگی را با کلید \cargv{breakindent} سفارشی کنید. ممکن است مفید باشد
+با استفاده از کلیدهای \cargv{prebreak} و \cargv{postbreak}، که مقدارشان را به‌ترتیب پیش
+از و پس از یک شکست مصنوعی خط چاپ می‌کنند، نشان دهید که شکست خط رخ داده است.
+\autoref{lst:prepostbreak} مثالی از این را نشان می‌دهد.
+\begin{listing}
+  \begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\lstinputlisting[
+  language=python,
+  numbers=left,
+  xleftmargin=1.2em, %!hide
+  breaklines,
+  breakindent=1cm,
+  prebreak=\textrightarrow,
+  postbreak=\textleftarrow,
+]{factorial.py}
+\end{example}
+  \caption{مثالی از علامت‌گذاری شکست‌های مصنوعی خط در بستهٔ \ei{listing}.}\label{lst:prepostbreak}
+\end{listing}
+
+یکی از ویژگی‌های جالب بستهٔ \pai{listings} این است که می‌توانید کد \LaTeX{} را درون
+فهرست ارزیابی کنید. ساده‌ترین راه دادن کلید \cargv{texcl} است که نحو \LaTeX{} را درون
+توضیحات فعال می‌کند.
+\begin{example}
+\begin{lstlisting}[
+  texcl,
+  language=haskell,
+]
+-- I can use \LaTeX{} here.
+-- The cost is in \texteuro{}
+cost x = show (
+    foldr (+) 0 x
+  ) ++ " eur"
+\end{lstlisting}
+\end{example}
+
+این ویژگی به‌ویژه در ترکیب با فرمان \csi{label} مفید است. می‌توانیم از آن برای اشاره به
+یک خط مشخص از کد بدون ثابت‌نوشتن آن در نوشتار استفاده کنیم.
+\begin{example}
+\begin{lstlisting}[
+  texcl,
+  numbers=left,
+  xleftmargin=1.2em, %!hide
+  language=haskell,
+]
+cost x = show (
+    foldr (+) 0 x
+  ) ++ " eur" -- \label{concat}
+\end{lstlisting}
+The \lstinline|++| in Haskell
+as seen in line~\ref{concat}
+means string concatenation.
+\end{example}
+اشکال این روش این است که توضیحات خالی‌ای وارد می‌کند که فقط برای جا دادن برچسب هستند.
+برای رفع این می‌توانیم از کلید \cargv{escapeinside} استفاده کنیم که دو جداکننده‌ای را
+می‌پذیرد که کد \LaTeX{} را می‌توان میان آن‌ها تایپ کرد. خود جداکننده‌ها چاپ نمی‌شوند.
+\begin{example}
+\begin{lstlisting}[
+  escapeinside={(*}{*)},
+  numbers=left,
+  xleftmargin=1.2em, %!hide
+  language=haskell,
+]
+cost x = show ( (*\label{show}*)
+    foldr (+) 0 x
+  ) ++ " eur" (*(\texteuro)*)
+\end{lstlisting}
+The \lstinline|show| in Haskell
+as seen in line~\ref{show}
+converts its argument to a string.
+\end{example}
+
+\subsection{بستهٔ \pai{minted}}
+
+هرچند بستهٔ \pai{listings} به شما امکان می‌دهد تکه‌کدهایی با ظاهر کاملاً خوب
+حروف‌چینی کنید، ممکن است باز هم از برخی جهات آن را ناکافی بیابید. آشکارترین مشکل
+رنگ‌آمیزی نحو است: ممکن است ببینید زبان مورد علاقهٔ شما پشتیبانی نمی‌شود. می‌توانید سبکی
+سفارشی برای زبان بنویسید، اما بر جست‌وجوی ساده کلیدواژه‌ها تکیه دارد، پس فقط برای
+زبان‌های ساده گزینهٔ خوبی است.
+
+اگر این برای شما مشکل است، شاید ارزش داشته باشد بستهٔ \pai*{minted} را در نظر بگیرید.
+این بسته برای رنگ‌آمیزی کد به برنامهٔ \lr{Pygments}~\cite{pygments} متکی است. برخلاف
+بستهٔ \pai{listings}، این برنامه برای رنگ‌آمیزی کد از ماشین‌های پشته‌ای (pushdown
+automata) استفاده می‌کند که ممکن است نتایج بسیار بهتری بدهد. افزون بر این، سبک‌های
+از پیش تعریف‌شده و پشتیبانی زبان بسیار غنی‌تر از آنچه بستهٔ \pai{listings} ارائه می‌کند
+است. این همان بسته‌ای است که در نسخهٔ اصلی انگلیسی این کتاب برای رنگ‌آمیزی مثال‌ها به کار
+رفته است. \emph{نکتهٔ نسخهٔ فارسی:} برای اینکه ساخت این نسخه به نصب
+\lr{Python}/\lr{Pygments} وابسته نباشد، کدهای این کتاب با \pai{listings} حروف‌چینی
+شده‌اند و خروجی مثال‌های \pai{minted} که در ادامه می‌آید در این نسخه فقط به‌صورت کد
+نشان داده می‌شود.
+
+از آنجا که بستهٔ \pai{minted} به برنامه‌ای بیرونی تکیه دارد، پیش از استفاده از آن دو کار
+لازم است انجام دهید:
+\begin{enumerate}
+  \item مطمئن شوید برنامهٔ \lr{Pygments} نصب است. اگر از یک سیستم \Unix{} استفاده
+        می‌کنید احتمالاً اجرای\\
+        \verb|pip install Pygments|\\
+        کافی است. اطلاعات بیشتر را در وب‌گاه رسمی آن می‌توانید بیابید:
+        \citeurl{pygments} و در مستندات بستهٔ \pai*{minted}.
+
+  \item
+        هنگام کامپایل نوشتار \LaTeX{} پرچم \verb|--shell-escape| را اضافه کنید،
+        برای مثال:\\
+        \verb|xelatex --shell-escape document.tex|
+\end{enumerate}
+مهم است بفهمید پرچم رمزآلودی که در نکتهٔ دوم آمد واقعاً چه معنایی دارد. این پرچم به
+نوشتار \LaTeX{} اجازه می‌دهد هر برنامه‌ای را از طریق پوسته (shell) فراخوانی کند. اجازه
+بدهید برای روشن‌شدن مطلب تکرار کنم: \emph{فعال‌کردن این پرچم به نوشتار \LaTeX{} اجازه
+  می‌دهد هر برنامه‌ای را از طریق پوسته فراخوانی کند}. این یعنی یک نوشتار مخرب برای مثال
+می‌تواند همهٔ پرونده‌های رایانهٔ شما را پاک کند. این پرچم را فقط وقتی فعال کنید که
+نوشتار از منبعی مطمئن باشد.
+
+وقتی این الزامات را برآورده کردید، می‌توانید بسته را به شیوه‌ای مشابه رویکرد قبلی با
+\pai{listings} به کار ببرید. این بسته
+\begin{lscommand}
+  \csi{mintinline}[options:o, language:m, code:m] \\
+  \csi{inputminted}[options:o, language:m, code:m] \\
+  \ei*{minted}[options:o, language:m]
+\end{lscommand}
+را فراهم می‌کند. برخلاف \pai{listings}، \carg{language} پارامتری الزامی است.
+فرمان \csi{mintinline} هم با گروه‌های عادی و هم با جداکننده‌های سفارشی کار می‌کند.
+\begin{lstltr}
+\mintinline{latex}|\LaTeX{}|
+
+\begin{minted}{python}
+x = 0
+for i in range(10):
+  x += 2**i
+print(f"Result: {x}")
+\end{minted}
+
+\inputminted{rust}{age.rs}
+\end{lstltr}
+
+توانایی‌های \pai{minted} با بستهٔ \pai{listings} قابل مقایسه است. برخی گزینه‌ها مترادف
+دارند که استفاده از آن‌ها را مشابه بستهٔ \pai{listings} می‌کند. برای مثال برای فعال‌کردن
+شمارهٔ خط می‌توانید از کلید \cargv{linenos} (که مقداری بولی است) یا کلید
+\cargv{numbers} (که \cargv{left}، \cargv{right}، \cargv{none} یا \cargv{both} می‌پذیرد)
+استفاده کنید.
+\begin{lstltr}
+\inputminted[
+  linenos,
+  
+]{css}{review.css}
+\end{lstltr}
+می‌توانید شماره‌گذاری خط‌ها را با \cargv{firstnumber} و \cargv{stepnumber} تغییر دهید.
+افزون بر این می‌توانید برخی خط‌ها را با کلید \cargv{highlightlines} برجسته کنید تا
+توجه جلب شود. توجه کنید که \cargv{highlightlines} از شمارهٔ خط‌های تبدیل‌شده استفاده
+می‌کند.
+\begin{chktexignore}
+\begin{lstltr}
+\inputminted[
+  linenos,
+  
+  firstnumber=5,
+  stepnumber=3,
+  highlightlines={6, 10-12}
+]{coq}{em.v}
+\end{lstltr}
+\end{chktexignore}
+
+مانند بستهٔ \pai{listings}، \cargv{breaklines} شکستن خودکار خط‌های بلند را فعال می‌کند،
+اما فقط در نویسه‌های فاصله می‌شکند. اگر می‌خواهید شکست‌ها هرجا رخ دهند از کلید
+\cargv{breakanywhere} استفاده کنید. رفتار شکستن را می‌توان با کلیدهای
+\cargv{breakbytoken}، \cargv{breakbytokenanywhere}، \cargv{breakbefore} و
+\cargv{breakafter} ریزتنظیم کرد.
+\begin{lstltr}
+\inputminted[
+  linenos,
+  
+  breaklines,
+]{haskell}{quicksort.hs}
+\end{lstltr}
+همان‌طور که می‌بینید، به‌طور پیش‌فرض نماد «\(\hookrightarrow\)» را برای نشان‌دادن رخ‌دادن
+شکست خودکار خط درج می‌کند. می‌توانید نمادهای چاپ‌شده را با کلیدهای
+\cargv{breaksymbolleft} و \cargv{breaksymbolright} سفارشی کنید.
+
+برای استفاده از \LaTeX{} درون توضیحات می‌توانید از \cargv{texcl} یا مترادف آن
+\cargv{texcomments} استفاده کنید. همچنین می‌توانید جداکننده‌های گریز \LaTeX{} سفارشی را
+با \cargv{escapeinside} اضافه کنید، اما این‌ها باید یک نشانهٔ (token) تکی باشند (برخلاف
+\pai{listings}).
+\begin{lstltr}
+\begin{minted}[
+  linenos,
+  
+  texcomments,
+  escapeinside=||,
+]{html}
+<!DOCTYPE html>
+<html>
+  <head> |\label{head}|
+    <title>On |\LaTeX{}|</title>
+  </head>
+  <body>
+    <div class="review">
+      <!-- \LaTeX{} review -->
+      <p>It's awesome!</p>
+    </div>
+  </body>
+</html>
+\end{minted}
+The \mintinline{html}{<head>}
+element in line~\ref{head}
+contains page metadata.
+\end{lstltr}
+
+برنامهٔ \lr{Pygments} با سبک‌های از پیش تعریف‌شدهٔ فراوانی برای حروف‌چینی کد همراه است.
+برای انتخاب میان آن‌ها از کلید \cargv{style} استفاده کنید.
+\begin{lstltr}
+\inputminted[
+  style=bw,
+]{bash}{echo.sh}
+\inputminted[
+  style=sas,
+]{bash}{echo.sh}
+\inputminted[
+  style=xcode,
+]{bash}{echo.sh}
+\end{lstltr}
+
+برای اینکه لازم نباشد گزینه‌ها را برای هر فهرست و تکه‌کد تنظیم کنید، می‌توانید از
+\csi{setminted} برای تعریف مقدارهای پیش‌فرض استفاده کنید.
+\begin{lstltr}
+\setminted{
+  linenos,
+  
+  breaklines,
+  style=xcode,
+}
+\inputminted{c++}{goodbye.cpp}
+\end{lstltr}
+
+\section{جدول‌ها}\label{sec:tables}
+
+در \LaTeX{} محیطی که برای حروف‌چینی جدول‌ها (و بیشتر) به کار می‌رود \ei{tabular} نام
+دارد. هرچند می‌توان آن را به‌تنهایی به کار برد، طرح‌بندی جدول‌های حاصل بسیار قدیمی به
+نظر می‌رسد. توصیه می‌کنیم بستهٔ \pai*{booktabs} را اضافه کنید که چند فرمان فراهم می‌کند
+تا جدول‌هایی زیبا و مدرن حروف‌چینی کنید.
+
+توجه کنید که بستهٔ \pai*{booktabs} محیط tabular را تغییر نمی‌دهد، فقط چند فرمان اضافی
+برای فاصله‌گذاری و افزودن خط به جدول‌هایتان می‌افزاید. اگر برای نشریه‌ای می‌نویسید که
+الزامات دیگری دارد، مانند استفاده‌نکردن از هیچ بستهٔ اضافی، به‌سادگی از فرمان‌های
+اضافی \pai*{booktabs} استفاده نکنید.
+
+برای دستیابی به طرح‌بندی‌های پیشرفته‌تر جدول، در این بخش با بسته‌های \pai*{longtable}،
+\pai*{array} و \pai*{multirow} هم آشنا خواهید شد. آن‌ها چنان مفیدند که احتمالاً
+می‌خواهید همه را بی‌درنگ در مقدمهٔ نوشتارتان بگذارید.
+
+افزون بر شرح فرمان‌ها، مستندات \pai{booktabs}~\cite{pack:booktabs} شامل رهنمودهایی برای
+حروف‌چینی جدول‌های حرفه‌ای‌نما است. ما هنگام نوشتن این کتابچه این رهنمودها را جدی
+گرفته‌ایم. برخی از آن‌ها را در این بخش خواهید یافت.
+
+\subsection{جدول‌های پایه}
+
+محیط \ei{tabular} شکل زیر را دارد
+\begin{lscommand}
+  \ei*{tabular}[pos:o, colspec:m]
+\end{lscommand} %
+آرگومان \carg{colspec}، که مخفف مشخص‌کننده‌های ستون است، قالب ستون‌های جدول را تعیین
+می‌کند. از \cargv{l} برای ستونی با متن چپ‌چین، از \cargv{r} برای متن راست‌چین و از
+\cargv{c} برای متن وسط‌چین استفاده کنید. درون محیط، از \ai{\&} برای آغاز خانهٔ بعدی در
+سطر جاری و از \csi{\bs} برای آغاز سطر بعدی استفاده کنید.
+\begin{example}
+\begin{tabular}{lcr}
+  left & centre & right \\
+  1    & 2      & 3     \\
+\end{tabular}
+\end{example}
+توجه کنید که متن درون خانه‌ها شکسته نمی‌شود. اگر می‌خواهید ستون متنی تراز‌شده با شکست
+خط داشته باشد، از مشخص‌کنندهٔ ستون \cargv{p\{\carg{width}\}} استفاده کنید، که در آن
+\carg{width} عرض ستون است.
+\begin{example}
+\begin{tabular}{lp{3cm}}
+  left & Very long paragraph
+         that gets broken into
+         multiple lines. \\
+  1    & Another one,
+         but shorter. \\
+\end{tabular}
+\end{example}
+
+آرگومان اختیاری \carg{pos} موقعیت عمودی جدول را نسبت به خط پایهٔ متن مشخص می‌کند.
+سه ترازبندی ممکن است: \cargv{c} جدول را وسط می‌گذارد (پیش‌فرض)، \cargv{t} با خط پایهٔ
+سطر بالا و \cargv{b} با خط پایهٔ سطر پایین مطابقت می‌دهد.
+\begin{example}[examplewidth=0.85\linewidth, vertical_mode]
+text
+\begin{tabular}{ll} 1 & 2 \\ 3 & 4 \\ \end{tabular}
+text
+\begin{tabular}[t]{ll} 1 & 2 \\ 3 & 4 \\ \end{tabular}
+text
+\begin{tabular}[b]{ll} 1 & 2 \\ 3 & 4 \\ \end{tabular}
+text
+\end{example}
+
+آنچه تاکنون دیدیم اجازه می‌دهد برخی موارد را در سطرها و ستون‌ها هم‌تراز کنیم، اما
+جدول‌های واقعی به سرستون‌های قابل‌رؤیت نیاز دارند. برای درج آن‌ها از فرمان‌های
+\csi{toprule}، \csi{midrule} و \csi{bottomrule} از بستهٔ \pai{booktabs} استفاده کنید.
+همهٔ این‌ها یک آرگومان اختیاری می‌پذیرند که ضخامتشان را مشخص می‌کند، اما معمولاً
+تنظیمات پیش‌فرض خوب‌اند. برای نمونه‌ای از استفادهٔ این فرمان‌ها
+\autoref{lst:booktabssimple} را ببینید.
+\begin{listing}
+  \begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\begin{tabular}{lcl}
+  \toprule
+  Alignment & Letter & Niceness  \\
+  \midrule
+  Left      & l      & Very nice \\
+  Centre    & c      & Very nice \\
+  Right     & r      & Very nice \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{یک جدول ساده با فرمان‌های \ei{booktabs}.}\label{lst:booktabssimple}
+\end{listing}
+
+با این فرمان‌ها از قبل می‌توانید جدول‌های ساده اما خوش‌نما تولید کنید. شاید از خود
+بپرسید چرا نگفته‌ایم چگونه خط‌های عمودی میان ستون‌ها بیفزایید. آن‌ها را نگفتیم چون قاعدهٔ
+اول تولید جدول‌های حرفه‌ای‌نما این است که \emph{نباید} از خط عمودی استفاده کنید.
+
+قاعدهٔ دوم این است که هرگز از خط‌های دوگانه، مانند آنچه در \autoref{lst:doublerule}
+نشان داده شده، استفاده نکنید.
+\begin{listing}
+  \begin{chktexignore}
+  \begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\begin{tabular}{lll}
+  \toprule[0.1cm]
+  \toprule
+  Person      & Face & Table    \\
+  \midrule
+  \midrule
+  Me          & :(   & Not nice \\
+  You         & :[   & Awful    \\
+  Your reader & :<   & Terrible \\
+  \bottomrule
+  \bottomrule[0.1cm]
+\end{tabular}
+\end{example}
+\end{chktexignore}
+  \caption{نمونهٔ ضدمثال از به کار بردن خط‌های دوگانه درون جدول.}\label{lst:doublerule}
+\end{listing}
+خط‌های پیش‌فرض از قبل برای نشان‌دادن معنایشان ضخامت‌های متفاوتی دارند. استفاده از
+خط‌های بیش از لزوم یعنی شلوغ‌کردن فضا بدون افزودن اطلاعات. اگر به این دو قاعده پایبند
+باشید، جدول‌هایتان از پیش ظاهر کاملاً خوبی خواهند داشت.
+
+برای اینکه جدول‌ها حتی براق‌تر به نظر برسند، شاید بخواهید فاصلهٔ ابتدایی و انتهایی
+ستون اول و آخر را حذف کنید. برای کنترل فاصله میان ستون‌ها از مشخص‌کنندهٔ ستون
+\cargv{@\{\carg{sep}\}} استفاده کنید، که در آن \carg{sep} یا متن است یا فاصله. فاصله با
+طول دلخواه را می‌توان با فرمان \csi{hspace}[width: m] درج کرد. محتوای آرگومان‌های
+\carg{sep} میان خانه‌های ستون مربوط قرار می‌گیرد.
+\begin{example}[examplewidth=0.3\linewidth]
+\begin{tabular}{
+  @{a} c @{\hspace{1cm}} c @{|} c @{ b}
+}
+  1 & 2 & 3 \\
+  4 & 5 & 6\\
+  7 & 8 & 9\\
+\end{tabular}
+\end{example}
+اگر \carg{sep} را خالی بگذارید فاصلهٔ میان ستون‌ها را حذف می‌کند. برای مثال
+\autoref{lst:sleek} را ببینید.
+\begin{listing}
+  \begin{chktexignore}
+  \begin{example}[examplewidth=0.6\linewidth, vertical_mode]
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Person      & Face & Table       \\
+  \midrule
+  Me          & :)   & Nice        \\
+  You         & :]   & Sleek       \\
+  Your reader & :>   & Informative \\
+  \bottomrule
+\end{tabular}
+\end{example}
+\end{chktexignore}
+  \caption{مثالی از به کار بردن مشخص‌کنندهٔ ستون \cargv{@\{\}} برای حذف جداکننده‌های بیرونی.}\label{lst:sleek}
+\end{listing}
+
+گاهی ممکن است منطقی باشد ستون‌ها را زیر یک سرعنوان گروه‌بندی کنیم. برای این کار به دو
+چیز نیاز داریم: راهی برای گروه‌بندی چند ستون سرعنوان، و داشتن خطی که همان ستون‌ها را
+بپوشاند (زیر خانهٔ ادغام‌شدهٔ سرعنوان). از فرمان
+\begin{lscommand}
+  \csi{multicolumn}[ncols:m, colspec:m, text:m]
+\end{lscommand}
+برای ادغام خانه‌ها استفاده کنید. آرگومان \carg{ncols} نشان می‌دهد \carg{text} چند ستون
+را باید در بر بگیرد، و \carg{colspec} مشخصهٔ ستون محتوای جدید است---همان‌طور که هنگام
+شروع محیط \ei{tabular}. برای مثال \autoref{lst:multicolumn} را ببینید.
+\begin{listing}
+  \begin{chktexignore}
+  \begin{example}[examplewidth=0.8\linewidth, vertical_mode]
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Person      & Face & Table                      \\
+  \midrule
+  Me          & :)   & Nice                       \\
+  You         & :]   & Sleek                      \\
+  Your reader & \multicolumn{2}{c}{Not available} \\
+  \bottomrule
+\end{tabular}
+\end{example}
+\end{chktexignore}
+  \caption{مثالی از استفاده از فرمان \csi{multicolumn} در جدول.}\label{lst:multicolumn}
+\end{listing}
+
+برای اینکه خط افقی چند ستون را بپوشاند از فرمان
+\begin{lscommand}
+  \csi{cmidrule}[dim:o, trim:p, a-b:m]
+\end{lscommand}
+استفاده کنید. هرچند این فرمان برای \carg{trim} نحو غیراستاندارد به کار می‌برد، این فقط
+یک آرگومان اختیاری با جفت جداکنندهٔ متفاوت است.\footnote{این نحو اجازه می‌دهد آرگومان
+  اختیاری دوم بدون اولی مشخص شود، که اگر برای هر دو کروشه به کار می‌رفت ناممکن بود.}
+\carg{dim} به ما اجازه می‌دهد ضخامت خط را مشخص کنیم. آرگومان \carg{trim} هر ترکیبی از
+\cargv{r}، \cargv{r\{\carg{dim}\}}، \cargv{l} یا \cargv{l\{\carg{dim}\}} را می‌پذیرد. این
+به شما اجازه می‌دهد خط را از راست یا چپ، به‌اندازهٔ پیش‌فرض بسته یا \carg{dim}
+مشخص‌شده، کوتاه کنید. معمولاً توصیه می‌شود خط‌ها از سمتی که با ستون‌های دیگر تماس
+دارند کوتاه شوند. تنها آرگومان الزامی این فرمان بازهٔ ستون‌هایی است که خط روی آن‌ها
+کشیده می‌شود (\carg{a-b}). برای مثال \autoref{lst:cmidrule} را ببینید.
+\begin{listing}
+  \begin{chktexignore}
+  \begin{example}[examplewidth=0.85\linewidth, vertical_mode]
+\begin{tabular}{@{}lll@{}}
+  \toprule
+              & \multicolumn{2}{c}{Reaction}      \\
+  \cmidrule(l){2-3}
+  Person      & Face & Exclamation                \\
+  \midrule
+  Me          & :)   & Nice                       \\
+  You         & :]   & Sleek                      \\
+  Your reader & \multicolumn{2}{c}{Not available} \\
+  \bottomrule
+\end{tabular}
+\end{example}
+\end{chktexignore}
+  \caption{مثالی از استفاده از فرمان \csi{cmidrule} درون جدول.}\label{lst:cmidrule}
+\end{listing}
+
+اگر نیاز دارید یک خانه به جای ستون‌ها چند سطر را بپوشاند، باید از بستهٔ \pai{multirow}
+استفاده کنید. فرمان اصلی آن کمی پیچیده‌تر است
+\begin{lscommand}
+  \csi{multirow}[vpos:o, nrows:m, width:m, vmove:o, text:m]
+\end{lscommand}
+آرگومان‌ها از این قرارند
+\begin{description}
+  \item[\carg{vpos}] موقعیت عمودی متن درون خانه است. می‌تواند \cargv{c} برای وسط
+    (پیش‌فرض)، \cargv{t} برای بالا یا \cargv{b} برای پایین باشد.
+  \item[\carg{nrows}] تعداد سطرهایی است که خانهٔ جدید باید بپوشاند.
+  \item[\carg{width}] عرض خانه است. افزون بر طول معمولی، می‌توانید دو آرگومان ویژه هم
+    اینجا بدهید: \cargv{*} برای طول طبیعی متن و \cargv{=} برای عرض برابر با ستون (این
+    فقط وقتی معنا دارد که عرض ستون مشخص شده باشد، برای مثال با \cargv{p\{3cm\}}).
+  \item[\carg{vmove}] اجازه می‌دهد موقعیت متن را وقتی خیلی پایین یا خیلی بالاست تنظیم
+    کنید.
+  \item[\carg{text}] متنی است که باید درون خانه گذاشته شود.
+\end{description}
+برخلاف \csi{multicolumn} هنوز باید همهٔ خانه‌های سطرهای باقی‌مانده را بنویسید، اما
+باید خالی باشند. برای مثال \autoref{lst:multirow} را ببینید.
+\begin{listing}
+  \begin{chktexignore}
+  \begin{example}[examplewidth=0.85\linewidth, vertical_mode]
+\begin{tabular}{@{}lll@{}}
+  \toprule
+              & \multicolumn{2}{c}{Reaction}      \\
+  \cmidrule(l){2-3}
+  Person      & Face            & Exclamation     \\
+  \midrule
+  \multirow[t]{2}{*}{VIPs} & :) & Nice            \\
+              & :]              & Sleek           \\
+  Others      & \multicolumn{2}{c}{Not available} \\
+  \bottomrule
+\end{tabular}
+\end{example}
+\end{chktexignore}
+  \caption{مثالی از استفاده از \csi{multirow} درون جدول.}\label{lst:multirow}
+\end{listing}
+
+به‌طور کلی استفاده از فرمان \csi{multirow} برای نشان‌دادن مقدارهای مشترک میان چند سطر
+ایدهٔ خوبی نیست. معمولاً تکرار مقدارهای مورد نظر جدول را خواناتر می‌کند.
+
+وقتی داده‌های عددی را در جدول حروف‌چینی می‌کنید، شاید بخواهید آن‌ها را بر پایهٔ
+ممیز اعشار هم‌تراز کنید. راهی برای این کار (و بیشتر) در \autoref{sec:sitables} شرح داده
+شده است. آن بخش همچنین چند رهنمود دربارهٔ حروف‌چینی داده‌های عددی در جدول‌ها دارد.
+
+\subsection{جدول‌های بلند}
+
+مطالبی که با محیط tabular حروف‌چینی می‌شوند همیشه در یک صفحه کنار هم می‌مانند. این برای
+جدول‌های به‌ویژه بلند مشکل می‌سازد. اگر جدول شما چندان پهن نیست، شاید بتوانید با
+حروف‌چینی سطرها در کنار هم از آن بگذرید. سپس باید فاصلهٔ بزرگ‌تری میان آن‌ها بگذارید تا
+نشان دهید جدا هستند؛ یا با استفاده از \cargv{@\{...\}} یا با گذاشتن یک ستون خالی میان
+آن‌ها، همان‌طور که در \autoref{lst:rowsnext} نشان داده شده است.
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.6\linewidth]
+\begin{tabular}{@{}cllcl@{}}
+  \toprule
+  Digit & Word  && Digit & Word  \\
+  \midrule
+  0     & Zero  && 5     & Five  \\
+  1     & One   && 6     & Six   \\
+  2     & Two   && 7     & Seven \\
+  3     & Three && 8     & Eight \\
+  4     & Four  && 9     & Nine  \\
+  \bottomrule
+\end{tabular}
+\end{example}
+  \caption{مثالی از تولید جدولی که سطرهایش کنار هم‌اند.}\label{lst:rowsnext}
+\end{listing}
+
+این رویکرد آشکارا برای جدول‌های \emph{واقعاً} بلند کار نمی‌کند. اینجاست که بستهٔ
+\pai{longtable} می‌درخشد. این بسته محیط \ei{longtable} را تعریف می‌کند که مانند محیط
+\ei{tabular} کار می‌کند اما اجازهٔ شکست صفحه درونش را می‌دهد.
+
+\begin{lscommand}
+  \ei*{longtable}[align:o, colspec:m]
+\end{lscommand}
+برخلاف \ei{tabular}، \ei{longtable} همیشه پاراگراف جدیدی را شروع می‌کند و به‌طور
+پیش‌فرض وسط‌چین است. بنابراین آرگومان اختیاری \carg{align} مشخص می‌کند جدول وسط‌چین،
+چپ‌چین یا راست‌چین باشد. از \cargv{c}، \cargv{l} و \cargv{r} برای مشخص‌کردن آن
+استفاده کنید. آرگومان \carg{colspec} مانند محیط \ei{tabular} است. برای مثال
+\autoref{lst:longtable} را ببینید.
+
+\begin{listing}
+  \begin{lined}{0.8\linewidth}
+    \begin{example}[standalone, to_page=2, paperwidth=4.5cm, paperheight=3.5cm, vertical_pages]
+%!hidebegin
+\geometry{margin=0.1cm}
+\usepackage{longtable}
+\usepackage{booktabs}
+\begin{document}
+%!hideend
+\begin{longtable}{cl}
+  \toprule
+  Number & Word \\
+  \midrule
+  0      & Zero \\
+  1      & One  \\
+  2      & Two  \\
+  % ...
+%!hidebegin
+  3      & Three \\
+  4      & Four  \\
+  5      & Five  \\
+  6      & Six   \\
+  7      & Seven \\
+  8      & Eight \\
+  9      & Nine  \\
+%!hideend
+  10     & Ten  \\
+  \bottomrule
+\end{longtable}
+\end{document} %!hide
+\end{example}
+  \end{lined}
+  \caption{مثالی از استفاده از محیط \ei{longtable}.}\label{lst:longtable}
+\end{listing}
+
+توجه کنید که شکست‌های صفحه همیشه میان سطرها قرار می‌گیرند. اگر سطر بلندی دارید که با
+مشخصهٔ \cargv{p\{...\}} ساخته شده، شکسته نمی‌شود (همان‌طور که در
+\autoref{lst:longtablepars} دیده می‌شود).
+\begin{listing}
+  \begin{lined}{12cm}
+    \begin{example}[standalone, to_page=3, paperwidth=5.5cm, paperheight=2cm, vertical_pages]
+%!hidebegin
+\usepackage{longtable}
+\usepackage{booktabs}
+\begin{document}
+%!hideend
+\begin{longtable}{
+  cp{2cm}
+}
+  \toprule
+  Number & Words              \\
+  \midrule
+  0      & Zero               \\
+  1      & Multi paragraph
+           text.
+
+           It makes the table
+           cell very tall.    \\
+  2      & Two                \\
+  \bottomrule
+\end{longtable}
+\end{document} %!hide
+\end{example}
+  \end{lined}
+
+  \caption{ضدمثالی از استفاده از \ei{longtable} با این فرض که پاراگراف‌های درون
+    خانه‌ها را می‌شکند.}\label{lst:longtablepars}
+\end{listing}
+
+محیط \ei{longtable} چند فرمان اضافی هم تعریف می‌کند که سطرهای جدول را پایان می‌دهند.
+یکی از آن‌ها \csi{textbackslash*} است که مانند کاربردش در پاراگراف از شکست صفحه پس از
+سطر جلوگیری می‌کند. فرمان‌های مفید دیگر \csi{endhead}، \csi{endfirsthead}،
+\csi{endfoot} و \csi{endlastfoot} هستند. اگر سطری را با آن‌ها پایان دهید، سطرهای
+پیشین را به‌عنوان سرصفحه و پاصفحهٔ جدول تعیین می‌کنند. فرمان‌های \csi{endhead} و
+\csi{endfoot} سرصفحه و پاصفحه را در هر صفحه می‌گذارند، در حالی که \csi{endfirsthead} و
+\csi{endlastfoot} آن‌ها را در صفحهٔ اول و آخر می‌گذارند. نمونه‌ای از استفادهٔ این
+فرمان‌ها در \autoref{lst:longtablerunning} آمده است.
+\begin{listing}
+  \begin{example}[
+    standalone,
+    to_page=2,
+    paperwidth=4.3cm,
+    paperheight=5cm,
+    examplewidth=8.7cm,
+    vertical_mode,
+  ]
+%!hidebegin
+\usepackage{longtable}
+\usepackage{booktabs}
+\begin{document}
+%!hideend
+\begin{longtable}{cl}
+  \toprule
+  \multicolumn{2}{c}{V.~Important Table} \\
+  Number & Word                           \\
+  \midrule \endfirsthead
+
+  \toprule
+  \multicolumn{2}{c}{VIT (continued)}    \\
+  Number & Word                          \\
+  \midrule \endhead
+
+  \midrule
+  \multicolumn{2}{c}{Not the end}        \\
+  \bottomrule \endfoot
+
+  \midrule
+  \multicolumn{2}{c}{The end of VIT}     \\
+  \bottomrule \endlastfoot
+
+  0      & Zero   \\
+  1      & One    \\
+  % ...
+%!hidebegin
+  2      & Two     \\
+  3      & Three \\
+  4      & Four  \\
+  5      & Five  \\
+  6      & Six   \\
+  7      & Seven \\
+  8      & Eight \\
+  9      & Nine  \\
+  %!hideend
+  10     & Ten    \\
+\end{longtable}
+\end{document} %!hide
+\end{example}
+  \caption{مثالی از \ei{longtable} با سرصفحه و پاصفحهٔ جاری.}\label{lst:longtablerunning}
+\end{listing}
+
+توجه کنید که هرچند می‌توانید \csi{multicolumn} و \csi{multirow} را درون محیط
+\ei{longtable} به‌طور عادی به کار ببرید، ممکن است جدول بسیار پیچیده شود. در این صورت
+\LaTeX{} برای محاسبهٔ درست عرض ستون‌ها به چند گذر نیاز خواهد داشت.
+
+\subsection{جدول‌های پیشرفته و غیرجدول‌ها}
+
+در متن معمولی می‌توانید مقدار فاصلهٔ میان دو خط را به‌صورت آرگومان اختیاری فرمان
+\csi{\textbackslash} مشخص کنید. آیا همین را می‌توان درون جدول کرد؟ معلوم می‌شود
+می‌توان، اما یک نکته هست. اگر آن را همراه با ستون \cargv{p\{...\}} به کار ببرید، فاصلهٔ
+حاصل بسته به ترتیب ستون‌ها متفاوت خواهد بود.
+\begin{example}[standalone, paperheight=3cm, paperwidth=0.57\linewidth]
+\begin{document} %!hide
+\noindent %!hide
+\begin{tabular}{lp{1cm}}
+  1 & 2\newline x \\[1cm]
+  3 & 4           \\
+\end{tabular}
+\begin{tabular}{p{1cm}l}
+  2\newline x & 1 \\[1cm]
+  4           & 3 \\
+\end{tabular}
+\end{document} %!hide
+\end{example}
+این رفتار غیرشهودی ناشی از این است که فاصلهٔ افزوده بر پایهٔ آخرین ستون محاسبه می‌شود.
+برای جلوگیری از آن، به‌سادگی \mintinline{latex}|\usepackage{array}| را به مقدمه‌تان
+بیفزایید. چون این هیچ ضرری ندارد، توصیه می‌شود هنگام شروع هر نوشتار جدید همیشه این
+بسته را به کار ببرید تا بعداً جدول‌هایی که به رفتار اصلی تکیه دارند خراب نشوند. بستهٔ
+\pai{array} چند مشخص‌کنندهٔ ستون اضافی هم تعریف می‌کند.
+
+مشخص‌کنندهٔ \cargv{p\{...\}} اجازه می‌دهد متنی با شکست خط درون جدول درج شود. اما متن
+همیشه از بالا شروع می‌شود، پس بستهٔ \pai{array} دو مشخص‌کنندهٔ اضافی تعریف می‌کند:
+\cargv{m\{...\}} برای متن وسط‌چین عمودی و \cargv{b\{...\}} برای متنی که عمودی از پایین
+قرار می‌گیرد.
+\begin{example}[examplewidth=0.57\linewidth]
+\begin{tabular}{
+  lp{1.4cm}m{1.4cm}b{1.4cm}
+}
+  Cell                 &
+  Top matches cell.    &
+  Centre matches cell. &
+  Bottom matches cell. \\
+\end{tabular}
+\end{example}
+
+وقتی ستونی باید به شیوه‌ای معین قالب‌بندی شود، گذاشتن فرمان‌های یکسان در هر خانه
+ناراحت‌کننده است. افزون بر این، اگر تصمیم بگیرید چیزی در قالب‌بندی باید تغییر کند،
+مجبور می‌شوید هر خانه را جداگانه ویرایش کنید. برای پرهیز از این، بستهٔ \pai{array}
+مشخص‌کننده‌های ستون \cargv{>\{\carg{cmds}\}} و \cargv{<\{\carg{cmds}\}} را تعریف می‌کند
+که می‌توان با آن‌ها مقداری کد را پیش از ستون و پس از آن قرار داد.
+\begin{example}
+\begin{tabular}{
+  l
+  >{\begin{em}}l<{\end{em}}
+}
+  text & emphasised text \\
+  text & emphasised text \\
+  text & emphasised text \\
+\end{tabular}
+\end{example}
+
+% TODO: Find a useful environment that still does this.
+\begin{comment}
+Some environments change the meaning of the \csi{\textbackslash} command thus
+making it unavailable to go to the next row. In such occasions you may use the
+\csi{tabularnewline} command.
+\begin{example}
+\begin{tabular}{
+  >{\begin{FlushLeft}}
+    p{2cm}
+  <{\end{FlushLeft}}
+  >{\begin{FlushRight}}
+    p{2cm}
+  <{\end{FlushRight}}
+}
+  This cell will
+    be flushed left. &
+  This cell will
+    be flushed right.
+  \tabularnewline
+
+  This \\ is newline &
+  Here \\ too
+  \tabularnewline
+\end{tabular}
+\end{example}
+\end{comment}
+
+هرچند استفاده از \cargv{>\{...\}} و \cargv{<\{...\}} وقتی فقط یک چنین ستونی داریم به
+کار می‌آید، وقتی ستون‌های بسیاری از یک نوع در جدول‌ها ظاهر می‌شوند به‌سرعت ناراحت‌کننده
+می‌شود. در آن صورت ممکن است بهتر باشد از فرمان
+\begin{lscommand}
+  \csi{newcolumntype}[newcolspec:m, definition:m]
+\end{lscommand}
+استفاده کنیم، که در آن \carg{newcolspec} یک حرف تکی است که برای مشخص‌کردن ستون‌ها به کار
+می‌رود و \carg{definition} آن چیزی است که هنگام استفاده از آن باید در جدول درج شود.
+\begin{example}
+\newcolumntype{e}{
+  >{\begin{em}\begin{FlushLeft}}
+  p{2.5cm}
+  <{\end{FlushLeft}\end{em}}
+}
+\begin{tabular}{ee}
+  This cell will
+    be flushed left
+    and emphasised. &
+  This cell will
+    be flushed left
+    and emphasised.
+  \tabularnewline
+
+  This cell will
+    be flushed left
+    and emphasised. &
+  This cell will
+    be flushed left
+    and emphasised.
+  \tabularnewline
+\end{tabular}
+\end{example}
+
+برای ساختن یک شبکهٔ دوز (tic-tac-toe) باید چند خط عمودی و افقی با ضخامت یکسان بگذارید.
+برای این کار می‌توانید از مشخص‌کنندهٔ ستون \cargv{|}~(خط عمودی) برای خط‌های عمودی و
+\csi{hline} برای خط‌های افقی استفاده کنید.
+\begin{chktexignore}
+  \begin{example}
+\begin{tabular}{c|c|c}
+  O & X & O \\
+  \hline
+  X & X & O \\
+  \hline
+  X & O & X \\
+\end{tabular}
+\end{example}
+\end{chktexignore}
+اگر شبکهٔ شما پیچیده‌تر شود، شاید به فرمان \csi{cline}[a-b: m] %chktex 8
+نیاز پیدا کنید که خطی افقی می‌کشد که فقط ستون‌های مشخص‌شده را می‌پوشاند.
+\begin{chktexignore}
+  \begin{example}[examplewidth=0.35\linewidth]
+\begin{tabular}{|cccc|}
+  \cline{4-4}
+  a & a & \multicolumn{1}{c|}{a} & b \\
+  \cline{2-3}
+  a & \multicolumn{1}{|c}{b} & b & b \\
+  \cline{2-2}
+  a & a & \multicolumn{1}{|c}{b} & b \\
+  \cline{1-2}
+\end{tabular}
+\end{example}
+\end{chktexignore}
+
+\section{درج نگاره‌ها و تصاویر}\label{sec:images}
+
+خود \LaTeX{} امکاناتی برای درج تصویر ندارد. برای این کار لازم است از بستهٔ
+\pai*{graphicx} استفاده کنید. این بسته فرمان
+\begin{lscommand}
+  \csi{includegraphics}[options: o, file: m]
+\end{lscommand}
+را فراهم می‌کند که می‌توان با آن \carg{file} را در نوشتار درج کرد.\footnote{در مثال‌های
+  بعدی از تصاویر بستهٔ \pai*{mwe} استفاده می‌کنیم که باید با توزیع \LaTeX{} شما نصب
+  باشد.}
+\begin{example}
+Here is an image:
+%!showbegin !hide
+\includegraphics{example-image}
+%!showend !hide
+\includegraphics[width=3cm]{example-image}%!hide
+\end{example}
+پرونده می‌تواند \lr{PDF}، \lr{PNG} یا \lr{JPEG} باشد. اگر پسوند را حذف کنید،
+\LaTeX{} موارد زیر را به‌ترتیب امتحان می‌کند: \eei{.pdf}، \eei{.png}، \eei{.jpg}،
+\eei{.mps}، \eei{.jpeg}، \eei{.jbig2}، \eei{.jb2}. توجه کنید که اگر نام پرونده‌تان شامل
+نقطه (غیر از نقطهٔ پسوند) باشد، نام پایه‌اش باید میان آکولاد گذاشته شود، به این صورت:
+\begin{code}
+  \mintinline{latex}|\includegraphics{{image.with.dots}.jpg}|
+\end{code}
+
+پارامتر \carg{options} فهرستی از کلیدها و مقدارها است که با ویرگول جدا شده‌اند.
+ابتدایی‌ترین کلیدها \cargv{width} و \cargv{height} هستند. اگر فقط یکی داده شود،
+\LaTeX{} دیگری را محاسبه می‌کند تا نسبت ابعاد تصویر اصلی حفظ شود.
+\begin{example}[examplewidth=0.85\linewidth, vertical_mode]
+\includegraphics[width=2cm]{example-image}
+\includegraphics[height=1cm]{example-image}
+\includegraphics[width=2cm, height=1cm]{example-image}
+\end{example}
+
+همچنین می‌توانید کلید \cargv{keepaspectratio} را بدهید. این معنای کلیدهای \cargv{width}
+و \cargv{height} را به بیشینهٔ عرض و ارتفاع \emph{ممکن} تغییر می‌دهد.
+\begin{example}[examplewidth=0.6\linewidth]
+\includegraphics[
+  width=2cm,
+  height=2cm,
+]{example-image}
+\includegraphics[
+  width=2cm,
+  height=2cm,
+  keepaspectratio,
+]{example-image}
+\end{example}
+
+به جای مشخص‌کردن عرض یا ارتفاع، می‌توانید آرگومان \cargv{scale} را هم بدهید تا تصویر
+را به‌اندازهٔ مشخصی مقیاس کند. دادن مقدار منفی تصویر را بازتاب می‌دهد.
+\begin{example}[examplewidth=0.6\linewidth]
+\includegraphics[
+  scale=0.1,
+]{example-image}
+\includegraphics[
+  scale=0.3,
+]{example-image}
+\includegraphics[
+  scale=-0.15,
+]{example-image}
+%!hidebegin
+\vspace{1.3cm}
+\end{example}
+
+اگر می‌خواهید تصویر را بچرخانید، می‌توانید کلید \cargv{angle} را بدهید. به‌طور پیش‌فرض
+تصویر حول گوشهٔ پایین-چپش می‌چرخد. می‌توانید نقطهٔ لنگر را با مشخص‌کردن کلید
+\cargv{origin} تغییر دهید. مقدار آن می‌تواند یک یا دو مورد از مشخصه‌های زیر را داشته
+باشد: \cargv{l} برای چپ، \cargv{r} برای راست، \cargv{c} برای مرکز، \cargv{t} برای بالا،
+\cargv{b} برای پایین و \cargv{B} برای خط پایه (که با تصویرهای \TikZ{} همان‌طور که در
+\autoref{chap:graphics} شرح داده شده مفید است). بنابراین برای مثال \cargv{lc} تصویر را
+حول مرکز لبهٔ چپش می‌چرخاند، در حالی که \cargv{c} آن را حول مرکزش می‌چرخاند.
+\begin{example}
+Text \includegraphics[
+  scale=0.1, %!hide
+  angle=45,
+]{example-image}
+Text \includegraphics[
+  scale=0.1, %!hide
+  angle=180,
+]{example-image}  \\
+Text \includegraphics[
+  scale=0.1, %!hide
+  angle=180,
+  origin=c,
+]{example-image}
+Text \includegraphics[
+  scale=0.1, %!hide
+  angle=180,
+  origin=lt,
+]{example-image}
+\end{example}
+
+اگر می‌خواهید فقط بخشی از تصویر را نشان دهید، می‌توانید کلید \cargv{clip} را مشخص کنید
+و کلید \cargv{viewport} را روی بخش مورد نیاز تصویر تنظیم کنید. \cargv{viewport} به‌عنوان
+مقدارش چهار عدد می‌گیرد: دو عدد اول نقطهٔ پایین-چپ یک مستطیل و دو عدد آخر نقطهٔ
+بالا-راست مستطیل را مشخص می‌کنند.
+\begin{example}
+\includegraphics[
+  clip,
+  viewport=3cm 3cm 8.5cm 5.5cm,
+]{example-image}
+\end{example}
+
+اگر پرونده‌ای \lr{PDF} را درج می‌کنید، \csi{includegraphics} فقط صفحهٔ اول آن را درج
+می‌کند. اگر می‌خواهید صفحهٔ دیگری را مشخص کنید، آن را به کلید \cargv{page} بدهید.
+\begin{example}
+\includegraphics[
+  width=1.5cm,
+]{example-image-a4-numbered}
+\includegraphics[
+  width=1.5cm,
+  page=2,
+]{example-image-a4-numbered}
+\includegraphics[
+  width=1.5cm,
+  page=11,
+]{example-image-a4-numbered}
+\end{example}
+
+اگر گزینهٔ \cargv{draft} را بدهید، به جای تصویرهای واقعی فقط نام آن‌ها چاپ می‌شود، تا
+در اندازهٔ پرونده و زمان پردازش صرفه‌جویی شود. این کلید اگر در گزینه‌های
+\csi{documentclass} مشخص شده باشد از آن به ارث می‌رسد.
+\begin{example}
+\includegraphics[
+  scale=0.3,
+  draft,
+]{example-image}
+\end{example}
+
+\section{اشیای شناور}
+
+اگر بکوشید متنی بلندتر با جدول و تصویر بنویسید، به‌زودی متوجه مشکلی خواهید شد: آن‌ها
+را نمی‌توان میان چند صفحه شکست (مگر \pai{longtable}ها). اگر آن‌ها را ساده در جریان متن
+عادی درج کنید، وقتی تصویر بزرگ است و متن پیش از آن به پایین صفحه نزدیک است، فضای خالی
+فراوانی به وجود می‌آید. در \autoref{lst:floatrationale} صفحهٔ اول نیمه‌خالی است.
+\begin{listing}
+  \begin{lined}{11cm}
+    \begin{example}[standalone, paperheight=4cm, to_page=2, vertical_pages]
+\usepackage{graphicx} %!hide
+\usepackage{ragged2e} %!hide
+\geometry{includefoot} %!hide
+\begin{document}%!hide
+Here is some text
+to take up some space.
+
+Below this text is an image.
+
+\begin{Center}
+  \includegraphics[
+    scale=0.2
+  ]{example-image}
+\end{Center}
+
+Here is more text.
+\end{document}%!hide
+\end{example}
+  \end{lined}
+  \caption{ضدمثالی از صفحهٔ نیمه‌خالی به دلیل تصویر بزرگ و ناشناور.}\label{lst:floatrationale}
+\end{listing}
+
+راه‌حل این مشکل «شناورکردن» هر شکل یا جدولی است که در صفحهٔ جاری جا نمی‌شود به صفحه‌ای
+بعدی، در حالی که صفحهٔ جاری با متن اصلی پر می‌شود. \LaTeX{} دو محیط برای
+\wi{اشیای شناور} ارائه می‌دهد؛ یکی برای جدول‌ها و یکی برای شکل‌ها. برای بهره‌برداری
+کامل از این دو محیط مهم است تقریباً بدانید \LaTeX{} شناورها را در درون چگونه اداره
+می‌کند. در غیر این صورت شناورها ممکن است منبع بزرگ ناکامی شوند، چون \LaTeX{} هرگز آن‌ها
+را همان‌جا که شما می‌خواهید نمی‌گذارد.
+
+بیایید ابتدا نگاهی به فرمان‌هایی که \LaTeX{} برای شناورها فراهم می‌کند بیندازیم. هر
+مطلبی که درون محیط \ei{figure} یا \ei{table} قرار گیرد به‌عنوان ماده‌ٔ شناور رفتار
+می‌شود.
+\begin{lscommand}
+  \ei*{figure}[placement specifier:o] \\
+  \ei*{table}[placement specifier:o]
+\end{lscommand}
+پارامتر اختیاری \carg{placement specifier} برای گفتن مکان‌هایی به \LaTeX{} به کار می‌رود
+که شناور مجاز است به آن‌ها منتقل شود. یک \carg{placement specifier} از ساختن رشته‌ای از
+\emph{اجازه‌های قرارگیری شناور} ساخته می‌شود. برای شرح مشخصه‌های موجود
+\autoref{tab:permiss} را ببینید. توجه کنید که ترتیب مشخصه‌ها اهمیتی ندارد.
+
+\begin{table}
+  \begin{minipage}{\textwidth}
+    \centering
+    \caption{اجازه‌های قرارگیری شناور.}\label{tab:permiss}
+    \begin{tabular}{@{}cp{8cm}@{}}
+      \toprule
+      مشخصه       & اجازهٔ قرار دادن شناور \ldots                    \\
+      \midrule
+      \lr{\texttt{h}} & \emph{همین‌جا} دقیقاً در جایی از متن
+      که رخ داده است. این بیشتر برای شناورهای کوچک مفید است.        \\
+      \lr{\texttt{t}} & در \emph{بالای} صفحه                         \\
+      \lr{\texttt{b}} & در \emph{پایین} صفحه                         \\
+      \lr{\texttt{p}} & در \emph{صفحهٔ} ویژه‌ای که فقط شناورها دارد. \\
+      \lr{\texttt{!}} & بدون درنظرگرفتن بیشتر
+      پارامترهای درونی\footnote{مانند بیشینهٔ تعداد
+        شناور مجاز در یک صفحه.}،
+      که در غیر این صورت می‌توانستند از قرارگرفتن
+      این شناور جلوگیری کنند.                                      \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{table}
+
+برای مثال، یک شناور جدول را می‌توان با خط زیر شروع کرد:
+\begin{code}
+\mintinline{latex}|\begin{table}[!hbp]|
+\end{code}
+\wi{مشخص‌کنندهٔ قرارگیری} \cargv{[!hbp]} به \LaTeX{} اجازه می‌دهد جدول را همین‌جا
+(\cargv{h}) یا در پایین (\cargv{b}) صفحه‌ای یا در صفحهٔ ویژهٔ شناورها (\cargv{p}) بگذارد،
+و همهٔ این‌ها حتی اگر چندان خوب به نظر نرسد (\cargv{!}). اگر هیچ مشخص‌کنندهٔ قرارگیری
+داده نشود، کلاس‌های استاندارد \cargv{[tbp]} را فرض می‌کنند.
+
+\LaTeX{} هر شناوری را که ببیند مطابق مشخص‌کنندهٔ قرارگیری که نویسنده داده قرار می‌دهد.
+اگر شناوری را نتوان در صفحهٔ جاری گذاشت، یا به صف شکل‌ها یا به صف جدول‌ها
+موکول می‌شود.\footnote{این‌ها صف‌های FIFO---«اولین ورودی، اولین خروجی»---هستند!}
+وقتی صفحهٔ جدیدی شروع می‌شود، \LaTeX{} نخست بررسی می‌کند آیا می‌توان یک «صفحهٔ شناور»
+ویژه را با شناورهای صف‌ها پر کرد. اگر این ممکن نباشد، با اولین شناور هر صف طوری رفتار
+می‌شود که گویی همین حالا در متن رخ داده است: \LaTeX{} دوباره می‌کوشد آن را مطابق
+مشخص‌کننده‌های قرارگیری‌اش بگذارد (به‌جز \cargv{h} که دیگر ممکن نیست). هر شناور
+جدیدی که در متن رخ دهد در صف‌های مناسب قرار می‌گیرد. \LaTeX{} ترتیب اصلی ظاهرشدن هر نوع
+شناور را کاملاً حفظ می‌کند. به همین دلیل شکلی که نتوان قرار داد همهٔ شکل‌های بعدی را
+به انتهای نوشتار می‌راند. بنابراین:
+\begin{quote}
+  اگر \LaTeX{} شناورها را آن‌طور که انتظار دارید قرار نمی‌دهد،
+  اغلب فقط یک شناور است که یکی از دو صف شناورها را مسدود کرده است.
+\end{quote}
+
+هرچند می‌توان به \LaTeX{} مشخص‌کننده‌های قرارگیری تک‌مکانی داد، این مشکل ایجاد می‌کند.
+اگر شناور در مکان مشخص‌شده جا نشود گیر می‌کند و شناورهای بعدی را مسدود می‌کند. به‌ویژه
+هرگز، هرگز نباید از گزینهٔ [h] استفاده کنید---آن‌قدر بد است که در نسخه‌های جدیدتر
+\LaTeX به‌طور خودکار با [ht] جایگزین می‌شود.
+
+با استفاده از شناورها، می‌توان \autoref{lst:floatrationale} را با بازنویسی آن مانند
+\autoref{lst:floatexample} بهتر کرد. همان‌طور که در آنجا می‌بینید، \LaTeX{} به
+حروف‌چینی متن باقی‌مانده ادامه داد و درج تصویر را به صفحهٔ بعد موکول کرد.
+\begin{listing}
+  \begin{lined}{11cm}
+    \begin{example}[standalone, paperheight=4cm, to_page=2, vertical_pages]
+\usepackage{graphicx} %!hide
+\geometry{includefoot} %!hide
+\begin{document}%!hide
+Here is some text
+to take up some space.
+
+Below this text is an image.
+
+\begin{figure}
+  \centering
+  \includegraphics[
+    scale=0.2
+  ]{example-image}
+\end{figure}
+
+Here is more text.
+\end{document}%!hide
+\end{example}
+  \end{lined}
+  \caption{مثالی از استفاده از شناور \ei{figure} برای دستیابی به جایگذاری پویای
+    تصویر درون نوشتار.}\label{lst:floatexample}
+\end{listing}
+
+پس از توضیح بخش دشوار، چند نکتهٔ دیگر دربارهٔ محیط‌های \ei{table} و \ei{figure} باقی
+مانده است. از فرمان
+\begin{lscommand}
+  \csi{caption}[short caption: o, full caption: m]
+\end{lscommand}
+برای تعریف عنوان (caption) شناور استفاده کنید. شمارهٔ جاری و رشتهٔ «شکل» یا «جدول» را
+\LaTeX{} می‌افزاید.
+
+دو فرمان
+\begin{lscommand}
+  \csi{listoffigures} and \csi{listoftables}
+\end{lscommand}
+مانند فرمان \csi{tableofcontents} عمل می‌کنند و به‌ترتیب فهرست شکل‌ها یا جدول‌ها را چاپ
+می‌کنند. این فهرست‌ها کل عنوان را نشان می‌دهند، پس اگر تمایل به استفاده از عنوان‌های
+بلند دارید باید نسخهٔ کوتاه‌تری از عنوان برای فهرست‌ها داشته باشید. این کار با وارد
+کردن نسخهٔ کوتاه درون کروشه پس از فرمان \csi{caption} انجام می‌شود.
+\begin{code}
+\mintinline{latex}|\caption[Short]{LLLLLoooooonnnnnggggg}|
+\end{code}
+
+برای ساختن ارجاع به یک شناور درون متن از \csi{label} و \csi{ref} استفاده کنید. توجه کنید
+که فرمان \csi{label} باید \emph{پس از} فرمان \csi{caption} بیاید، چون می‌خواهید به شمارهٔ
+عنوان ارجاع دهد. \autoref{lst:floatrefs} نمونه‌ای از کاربرد این فرمان‌ها را نشان
+می‌دهد.
+\begin{listing}
+  \begin{lined}{11cm}
+    \begin{example}[standalone, paperheight=4.5cm, to_page=2, vertical_pages]
+\usepackage{graphicx} %!hide
+\geometry{includefoot} %!hide
+\begin{document}%!hide
+\listoffigures
+\vspace{.3cm}%!hide
+
+Here is some text describing
+the Figure~\ref{figure}.
+
+\begin{figure}
+  \centering
+  \includegraphics[
+    scale=0.2
+  ]{example-image}
+  \caption[A figure]{An
+    interesting figure}%
+  \label{figure}
+\end{figure}
+
+Here is more text.
+\end{document}%!hide
+\end{example}
+  \end{lined}
+  \caption{مثالی از استفاده از شناور \ei{figure} همراه با ارجاع‌ها و فهرست
+    شکل‌ها.}\label{lst:floatrefs}
+\end{listing}
+
+در شرایطی ممکن است لازم باشد از فرمان
+\begin{lscommand}
+  \csi{clearpage} or even the \csi{cleardoublepage}
+\end{lscommand}
+استفاده کنید. این فرمان به \LaTeX{} دستور می‌دهد همهٔ شناورهای باقی‌مانده در صف‌ها را
+بی‌درنگ بگذارد و سپس صفحهٔ جدیدی آغاز کند. \csi{cleardoublepage} حتی به صفحهٔ سمت
+راست بعدی می‌رود.
+
+\subsection{ساختن نوع شناور دلخواه}
+
+اگر افزون بر «جدول» و «شکل» نوع‌های شناور دیگری می‌خواهید، از بستهٔ \pai*{newfloat}
+استفاده کنید. این بسته فرمان
+\begin{lscommand}
+  \csi{DeclareFloatingEnvironment}[options: o, name: m]
+\end{lscommand}
+را فراهم می‌کند. برای مثال \mintinline{latex}|\DeclareFloatingEnvironment{cat}| محیط
+جدید \mintinline{latex}|cat| را تعریف می‌کند که مانند محیط‌های \ei{figure} و \ei{table}
+قابل استفاده است، و فرمان \mintinline{latex}|\listofcats| که مانند \csi{listoftables}
+کار می‌کند. می‌توانید شناورها را با \carg{options} سفارشی کنید تا عنوان‌های چاپ‌شده
+(\cargv{name})، عنوان فهرست (\cargv{listname}) یا قرارگیری پیش‌فرض (\cargv{placement})
+را تغییر دهید.
+
+\subsection{محیط \ei{longtable}}
+
+اشیای شناور فقط یک صفحه را اشغال می‌کنند. بنابراین قراردادن \ei{longtable} درون یکی از
+آن‌ها معنا ندارد. با این حال ممکن است بخواهید \ei{longtable} را با عنوانی در فهرست
+جدول‌ها داشته باشید. بستهٔ \pai{longtable} فرمان \csi{caption} مخصوص خود را تعریف می‌کند
+که می‌توانید درون محیط به کار ببرید. استفادهٔ آن مشابه فرمان استاندارد \csi{caption}
+است، جز اینکه مانند یک سطر رفتار می‌شود. اگر به فرمان \csi{caption} یک آرگومان اختیاری
+خالی بدهید، به‌طور عادی حروف‌چینی می‌شود اما در فهرست جدول‌ها نمی‌آید، که اگر بخواهید
+عنوان جاری داشته باشید مفید است. برای مثال \autoref{lst:longrunningcaption} را ببینید.
+
+\begin{listing}
+  \begin{lined}{0.8\linewidth}
+    \begin{example}[standalone,
+    to_page=2,
+    paperwidth=4.1cm,
+    paperheight=4cm,
+    vertical_pages,
+]
+%!hidebegin
+\usepackage{longtable}
+\usepackage{booktabs}
+
+\begin{document}
+%!hideend
+\begin{longtable}{@{}cl@{}}
+  \caption{Numbers}       \\
+  \toprule
+  Number & Word           \\
+  \midrule \endfirsthead
+
+  \caption[]{(continued)} \\
+  \toprule
+  Number & Word           \\
+  \midrule \endhead
+
+  \bottomrule \endfoot
+  \bottomrule \endlastfoot
+
+  0      & Zero   \\
+  % ...
+%!hidebegin
+  1      & One    \\
+  2      & Two     \\
+  3      & Three \\
+  4      & Four  \\
+  5      & Five  \\
+  6      & Six   \\
+  7      & Seven \\
+  8      & Eight \\
+  9      & Nine  \\
+  10     & Ten    \\
+  11     & Eleven \\
+  12     & Twelve \\
+  %!hideend
+\end{longtable}
+\end{document} %!hide
+\end{example}
+  \end{lined}
+  \caption{مثالی از \ei{longtable} با عنوان جاری.}\label{lst:longrunningcaption}
+\end{listing}
+
+\section{پروژه‌های بزرگ}
+هنگام کار روی نوشتارهای بزرگ ممکن است بخواهید پروندهٔ ورودی را به چند بخش تقسیم کنید.
+\LaTeX{} دو فرمان دارد که در این کار کمک می‌کنند.
+
+از فرمان
+\begin{lscommand}
+  \csi{include}[filename: m]
+\end{lscommand}
+در بدنهٔ نوشتار برای درج محتوای پرونده‌ای دیگر به نام \emph{filename.tex} استفاده کنید.
+توجه کنید که \LaTeX{} پیش از پردازش مطالب ورودی از \emph{filename.tex} صفحهٔ جدیدی را
+آغاز می‌کند.
+
+فرمان دوم را می‌توان در مقدمه به کار برد. به شما امکان می‌دهد به \LaTeX{} دستور بدهید
+فقط برخی از پرونده‌های \lr{\texttt{\textbackslash{}include}}شده را ورودی بگیرد.
+\begin{lscommand}
+  \csi{includeonly}[{{«\bs carg{filename}», «\bs carg{filename}», ...}}: c]
+\end{lscommand}
+پس از اجرای این فرمان در مقدمهٔ نوشتار، فقط فرمان‌های \csi{include} برای نام‌پرونده‌هایی
+اجرا می‌شوند که در آرگومان فرمان \csi{includeonly} فهرست شده‌اند.
+
+فرمان \csi{include} حروف‌چینی متن درج‌شده را در صفحهٔ جدید آغاز می‌کند. این هنگام
+استفاده از \csi{includeonly} مفید است، چون شکست صفحه‌ها حتی اگر برخی پرونده‌های
+\csi{include} حذف شوند جابه‌جا نمی‌شود. گاهی ممکن است این مطلوب نباشد. در این حالت از
+فرمان
+\begin{lscommand}
+  \csi{input}[filename: m]
+\end{lscommand}
+استفاده کنید. این فرمان فقط پرونده‌ٔ مشخص‌شده را درج می‌کند.
+بدون لباس‌های پرزرق‌وبرق، بدون هیچ قید و شرطی.
+
+برای اینکه \LaTeX{} نوشتار شما را سریع بررسی کند، از بستهٔ \pai{syntonly} استفاده
+کنید. این بسته باعث می‌شود \LaTeX{} نوشتار شما را مرور کند و فقط نحو و استفادهٔ درست
+فرمان‌ها را بررسی کند، اما هیچ خروجی (\lr{PDF}) تولید نکند. چون \LaTeX{} در این حالت
+سریع‌تر اجرا می‌شود، ممکن است زمان ارزشمندی صرفه‌جویی کنید. استفاده بسیار ساده است:
+
+\begin{minted}{latex}
+  \usepackage{syntonly}
+  \syntaxonly
+\end{minted}
+وقتی می‌خواهید صفحه‌ها را تولید کنید، فقط خط دوم را توضیح (comment) کنید
+(با افزودن علامت درصد).

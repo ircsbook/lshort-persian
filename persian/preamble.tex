@@ -1,0 +1,25 @@
+% The Not So Short Introduction to LaTeX -- Persian edition
+% Based on the English original, see src/preamble.tex for the license.
+\RequirePackage[colorlinks]{hyperref}
+\hypersetup{
+  pdfinfo = {
+      Title = {مقدمه‌ای نه چندان کوتاه بر لاتک ۲ایپسیلون},
+      Author = {Tobias Oetiker, Marcin Serwin,
+          Hubert Partl, Irene Hyna and Elisabeth Schlegl}
+    }
+}
+
+\usepackage{lshort}
+\usepackage{makeidx,shortvrb,latexsym}
+\usepackage{biblatex}
+\addbibresource{lshort.bib}
+\makeindex
+\typeout{Copyright T.Oetiker, M.Serwin, H.Partl, E.Schlegl, I.Hyna}
+
+\DeclareMathOperator{\argh}{argh}
+\DeclareMathOperator*{\nut}{Nut}
+
+\theoremstyle{definition} \newtheorem{law}{Law}
+\theoremstyle{plain}      \newtheorem{jury}[law]{Jury}
+\theoremstyle{remark}     \newtheorem*{marg}{Margaret}
+\newtheorem{mur}{Murphy}[section]

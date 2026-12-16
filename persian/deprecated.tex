@@ -1,0 +1,380 @@
+% Persian translation of ../src/deprecated.tex
+% !TEX root = ./lshort.tex
+% chktex-file 11
+\chapter{چیزهایی که نباید به کار ببرید}
+
+\begin{intro}
+  \LaTeX{} اکنون بیش از ۳۰ سال است که وجود دارد و عمدتاً سازگاری با نسخه‌های قبلی را حفظ
+  کرده است. یعنی می‌توانید به‌راحتی تکه‌هایی از نوشتار دوستتان را که ده سال پیش نوشته شده
+  بردارید و امروز در نوشتار خودتان به کار ببرید. در موارد فراوان این بدون هیچ مشکلی کار
+  می‌کند. اما با اینکه \LaTeX{} از کد قدیمی خوشحال به نظر می‌رسد، باز هم نباید این کار را
+  بکنید. نگاه کنید!
+\end{intro}
+
+\begingroup
+\ExplSyntaxOn
+\NewDocumentCommand{\instead}{mm}{
+  \begin{tabular}{@{}l@{}l@{}}
+    \toprule
+    به~جای                             & استفاده~کنید \\
+    \midrule
+    \begin{minipage}[t]{0.5\textwidth}
+      #1
+    \end{minipage} &
+    \begin{minipage}[t]{0.5\textwidth}
+      #2
+    \end{minipage}        \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \par\noindent
+  \nopagebreak
+  \peek_remove_spaces:n {
+    \lshort_gobblepars:
+  }
+}
+
+% Persian edition: the verbatim arguments are typeset with a plain monospace
+% font (no minted/listings), left to right. Newlines arrive as \obeyedline.
+\NewDocumentCommand{\lshortvtt}{m}{
+  \begin{latin}\begingroup\ttfamily\def\obeyedline{\par}\noindent\ignorespaces #1\endgroup\end{latin}
+}
+\NewDocumentCommand{\chto}{+v+v}{
+  \begin{trivlist}
+    \item
+    \begin{minipage}{0.4\textwidth}
+      \lshortvtt{#1}
+    \end{minipage}
+    \hspace{\stretch{1}}
+    \(\longleftarrow\)
+    \hspace{\stretch{1}}
+    \begin{minipage}{0.4\textwidth}
+      \lshortvtt{#2}
+    \end{minipage}
+  \end{trivlist}
+}
+\NewDocumentCommand{\vchto}{+v+v}{
+  \begin{center}
+    \lshortvtt{#1}\par
+    \(\big\downarrow\)\\[.2cm]
+    \lshortvtt{#2}
+  \end{center}
+}
+
+\NewCommandCopy{\oldsec}{\section}
+\RenewDocumentCommand{\section}{m}{\oldsec{\ldots{}~برای~#1}}
+\ExplSyntaxOff
+
+\section{ریاضی نمایشی}\label{sec:display_math}
+\instead{
+\ai{\$\$}
+} {
+\csi{[}, \csi{]} \\
+\ei*{equation*}\\
+\ei*{displaymath}\\
+(همه با بستهٔ \pai{amsmath}.)
+}
+
+\ai{\$\$} نحو \hologo{plainTeX} است و نمی‌توان آن را تغییر داد. \ei{displaymath} و \csi{[}
+فرمان‌های \hologo{LaTeX} هستند که از نظر فاصله‌گذاری و ویژگی‌ها کمی بهترند، اما مهم‌تر اینکه
+می‌توان آن‌ها را بازتعریف کرد. با \pai{amsmath} هر دو به‌عنوان مترادف \ei{equation*}
+بازتعریف می‌شوند که فاصله‌گذاری بهینه و یکنواخت تولید می‌کند.
+
+\chto|$$ 2 + 2 = 4 $$||\[ 2 + 2 = 4 \]| %chktex 45
+
+\section{ریاضی درون‌خطی}
+\instead{
+  \ai{\$}
+} {
+  \csi{(}, \csi{)}
+}
+
+مانند \autoref{sec:display_math}، \ai{\$} هم نحو \hologo{plainTeX} است و نمی‌توان آن را
+بازتعریف کرد. در حال حاضر هیچ تفاوت دیداری میان \ai{\$} و نسخهٔ جدید نیست، اما اگر
+بخواهید خودتان فرمان را تغییر دهید ممکن است مشکل‌ساز شود. همچنین فرمان‌های \csi{(} و
+\csi{)} می‌توانند تودرتویی حالت ریاضی را تشخیص دهند و در صورت رخ‌دادن آن خطا تولید کنند.
+
+\chto|$ 2 + 2 = 4 $||\( 2 + 2 = 4 \)|
+
+\section{حروف‌چینی ریاضی}
+\instead{
+  \csi{over} \\
+  \csi{choose} \\
+  \csi{overwithdelims} \\
+  \csi{atop} \\
+  \csi{atopwithdelims} \\
+  \csi{above} \\
+  \csi{abovewithdelims}
+} {
+  \csi{frac} \\
+  \csi{binom} (\pai{amsmath}) \\
+  \csi{genfrac} (\pai{amsmath})
+}
+
+این‌ها فرمان‌های \hologo{plainTeX} برای تولید کسرها، ضرایب دوجمله‌ای و ساختارهای مرتبط
+هستند. به دلیل نحو غیرمعمولشان، استفاده از آن‌ها ممکن است به کدی مبهم بینجامد. بهتر است از
+فرمان‌هایی که در \autoref{sec:fractions} شرح داده شد استفاده کنید.
+\begin{chktexignore}
+\chto|{a \over b}||\frac{a}{b}|
+\chto|{a \choose b}|
+|\usepackage{amsmath}
+% ...
+\binom{a}{b}|
+\end{chktexignore}
+
+\section{تعریف فرمان‌های جدید}\label{sec:def}
+\instead{
+  \csi{newcommand} \\
+  \csi{renewcommand} \\
+  \csi{def}
+} {
+  \csi{NewDocumentCommand} \\
+  \csi{RenewDocumentCommand} \\
+  \csi{DeclareDocumentCommand}
+}
+
+هر دو \csi{newcommand} و \csi{renewcommand} ماکروهای \hologo{LaTeX2e} هستند. آن‌ها به
+اندازهٔ خانوادهٔ \lr{\texttt{...DocumentCommand}} که در \autoref{sec:new_commands} شرح داده
+شد گویا نیستند. نحوشان فقط یک آرگومان اختیاری با مقدار پیش‌فرض (که به‌عنوان آرگومان اختیاری
+دوم مشخص می‌شود) و پس از آن چند آرگومان اجباری (که به‌صورت عدد در آرگومان اختیاری اول
+مشخص می‌شود) را اجازه می‌دهد.
+\begin{chktexignore}
+  \vchto|\newcommand{\foo}[4][bar]{ ... }|%
+  |\NewDocumentCommand{\foo}{O{bar}mmmm}{ ... }|
+\end{chktexignore}
+
+فرمان \csi{def} یک ابتدایی (primitive) \hologo{plainTeX} است. این فرمان \emph{همیشه}
+فرمان را تعریف می‌کند، حتی اگر از قبل تعریف شده باشد. این معمولاً مطلوب نیست، اما اگر
+لازم بود می‌توانید از \csi{DeclareDocumentCommand} استفاده کنید.
+\begin{chktexignore}
+  \vchto|\def\foo#1#2#3{ ... }|
+  |\NewDocumentCommand{\foo}{mmm}{ ... }|
+\end{chktexignore}
+
+\section{کپی‌کردن فرمان‌ها}
+\instead{
+  \csi{let}
+} {
+  \csi{NewCommandCopy} \\
+  \csi{RenewCommandCopy} \\
+  \csi{DeclareCommandCopy}
+}
+
+مانند \autoref{sec:def}، \csi{let} هم ابتدایی \hologo{plainTeX} است که از بازتعریف
+تصادفی محافظت نمی‌کند. افزون بر این با برخی فرمان‌های \hologo{LaTeX} درست کار نمی‌کند.
+از \csi{NewCommandCopy} همان‌طور که در \autoref{sec:copyingcommands} شرح داده شد استفاده
+کنید.
+\chto|\let\foo\bar||\NewCommandCopy\foo\bar|
+
+\section{هم‌تراز کردن معادله‌ها}
+\instead{
+  \ei*{eqnarray} \\
+  \ei*{eqnarray*}
+}{
+  \ei*{align}  \\
+  \ei*{align*} \\
+  (هر دو در \pai{amsmath}.)
+}
+
+\ei{eqnarray} و \ei{eqnarray*} محیط‌های \hologo{LaTeX} هستند که اجازهٔ هم‌تراز کردن
+معادله‌ها را می‌دهند. اما فاصله‌گذاری اطراف عملگرهای دوتایی در این محیط‌ها از حالت ایده‌آل
+بسیار دور است. بنابراین توصیه می‌شود همیشه از محیط‌های \ei{align} از \pai{amsmath} یا
+\ei{IEEEeqnarray}، همان‌طور که در \autoref{sec:aligned_equations} شرح داده شد، استفاده
+کنید.
+\begin{chktexignore}
+\chto
+|\begin{eqnarray}
+  f(x) & = &  1 + 2 \\
+  g(x) & > & 52
+\end{eqnarray}|
+|\usepackage{amsmath}
+% ...
+\begin{align}
+  f(x) & = 1 + 2 \\
+  g(x) & > 52
+\end{align}|
+\end{chktexignore}
+
+\section{تغییر قلم‌ها}
+\instead{
+  \csi{bf} \\
+  \csi{rm} \\
+  \csi{sf} \\
+  \csi{tt} \\
+  \csi{it} \\
+  \csi{sc} \\
+  \csi{sl}
+}{
+  \csi{bfseries} \\
+  \csi{rmfamily} \\
+  \csi{sffamily} \\
+  \csi{ttfamily} \\
+  \csi{itshape}  \\
+  \csi{scshape}  \\
+  \csi{slshape}
+}
+
+این‌ها فرمان‌های \hologo{plainTeX} هستند. هر کدام پیش از تغییر قلم آن را به حالت عادی
+بازمی‌گرداند، پس برای مثال ایتالیک ضخیم را نمی‌توان با آن‌ها به دست آورد. از فرمان‌های
+جدیدتر همان‌طور که در \autoref{sec:fontsize} شرح داده شد استفاده کنید.
+\chto|{\bf foo}||\textbf{foo}|
+\chto|{\bf foo}||{\bfseries foo}|
+
+\section{تغییر ترازبندی متن}
+\instead{
+  \ei*{flushleft}  \\
+  \ei*{flushright} \\
+  \ei*{center}
+}{
+  \ei*{FlushLeft} \\
+  \ei*{FlushRight} \\
+  \ei*{Center} \\
+  (\pai{ragged2e})
+}
+
+محیط‌های پیش‌فرض \hologo{LaTeX2e} برای تغییر ترازبندی متن جداسازی واژه‌ها را درونشان
+تقریباً ناممکن می‌کنند. بنابراین توصیه می‌شود از معادل‌های \pai{ragged2e} که در
+\autoref{sec:ragged} شرح داده شد استفاده کنید، که متن را کمتر از آنچه باید «ژولیده»
+(ragged) می‌کنند.
+\begin{chktexignore}
+\chto|\begin{center}
+  text
+\end{center}|
+|\usepackage{ragged2e}
+% ...
+\begin{Center}
+  text
+\end{Center}|
+\end{chktexignore}
+
+\section{حروف‌چینی نقل‌قول‌ها}
+\instead{
+  \texttt{``} \\
+  \texttt{,,} \\
+  \texttt{<<} \\
+  \texttt{>>} \\
+  \texttt{''}
+}{
+  \csi{enquote} \\
+  \csi{enquote*}
+}
+
+شیوهٔ \TeX{} برای وارد کردن نقل‌قول‌ها تکیه بر لیگاتورهای علامت نقل‌قول مفروض بود. این
+روش به بافت حساس نیست و نمی‌توان آن را سفارشی کرد. استفاده از بستهٔ \pai{csquotes}
+همان‌طور که در \autoref{sec:csquotes} شرح داده شد کنترل بیشتری بر حروف‌چینی نقل‌قول‌ها
+می‌دهد.
+
+\chto|``quote''||\usepackage{csquotes}
+% ...
+\enquote{quote}|
+
+\section{چاپ عیناً (Verbatim)}
+\instead{
+  \ei{verbatim}
+}{
+  \ei{verbatim} (از بستهٔ \pai{verbatim})
+}
+
+\LaTeX{} محیط \ei{verbatim} را در هستهٔ خود دارد، اما مشکلاتی دارد. نخست، به دلیل شیوهٔ
+اداره‌شدن جداکننده‌ها نمی‌توانید میان \verb|\end| و \verb|{verbatim}| فاصله
+بگذارید. مشکل دوم و مهم‌تر این است که کل ورودی را یک‌جا می‌خواند و خطر سرریز حافظهٔ \TeX{}
+را دارد. بستهٔ \pai{verbatim} که در \autoref{sec:verbatim} شرح داده شد هر دو مشکل را حل
+می‌کند.
+\begin{chktexignore}
+\chto|\begin{verbatim}
+  code
+\end{verbatim}||\usepackage{verbatim}
+% ...
+\begin{verbatim}
+  code
+\end{verbatim}|
+\end{chktexignore}
+
+\section{افزودن کتاب‌نامه}
+\instead{
+  \ei{natbib} و \lr{\texttt{bibtex}}
+}{
+  \ei{biblatex} و \lr{\texttt{biber}}
+}
+
+همان‌طور که پیش‌تر در \autoref{chap:bibliography} ذکر شد، پیش از \lr{\texttt{biber}}
+برنامهٔ \lr{\texttt{bibtex}} وجود داشت. این برنامه از بستهٔ \ei{natbib} برای حروف‌چینی خود
+کتاب‌نامه استفاده می‌کرد. هر دو دیگر نگهداری نمی‌شوند و ورودی \lr{UTF-8} را اداره
+نمی‌کنند، پس باید از آن‌ها پرهیز کرد. با این حال سبک‌های \ei{natbib} (پرونده‌های
+\eei{.bst}) با \ei{biblatex} کار نمی‌کنند، پس اگر مجبور به استفاده از چنین سبک
+کتاب‌نامه‌ای باشید، چاره‌ای ندارید.
+\chto|\usepackage{natbib}||\usepackage{biblatex}|
+
+\section{ساختن رابطه‌ها و عملگرها}
+\instead{
+  \csi{stackrel} \\
+  \csi{stackbin}
+}{
+  \csi{overset}
+}
+
+این فرمان‌ها ابتدایی‌هایی هستند که همیشه نماد زیرین را یا رابطه یا عملگر دوتایی تعریف
+می‌کنند. \csi{overset} این را بر پایهٔ نمادی که روی آن چیزی گذاشته می‌شود تشخیص می‌دهد.
+برای نمونهٔ کاربرد \autoref{sec:math_accents} را ببینید.
+\chto|\stackrel{f}{=}||\overset{f}{=}|
+\chto|\stackbin{f}{+}||\overset{f}{+}|
+
+\section{تغییر قلم ریاضی}
+\instead{
+  \csi{mathrm}  \\
+  \csi{mathit}  \\
+  \csi{mathbf}  \\
+  \csi{mathcal} \\
+  \csi{mathscr} \\
+  \csi{mathbb}  \\
+  \csi{mathfrak}
+}{
+  \csi{symrm}   \\
+  \csi{symit}   \\
+  \csi{symbf}   \\
+  \csi{symcal}  \\
+  \csi{symscr}  \\
+  \csi{symbb}   \\
+  \csi{symfrak} \\
+  (بستهٔ \pai{unicode-math})
+}
+
+وقتی \LaTeX{} عملگرها را حروف‌چینی می‌کند، برای حروف‌چینی نامشان از فرمان‌های
+\verb|\math...| استفاده می‌کند، معمولاً \csi{mathrm}. این قلمی متفاوت با نمادهای
+به‌کاررفته در ریاضیات به کار می‌برد.
+\begin{example}
+\(\mathit{ffi}\) vs.\
+  \(\symit{ffi}\)
+\end{example}
+این فرمان‌ها نباید برای تغییر قلم نمادها به کار روند. به دلایل تاریخی برخی فرمان‌های
+\verb|\math...| در واقع فقط مترادف نسخه‌های نماد هستند. برای مثال نسخهٔ \csi{mathscr}
+برای عملگرهای ریاضی وجود ندارد، پس فقط مترادف \csi{symscr} است. برای عملگرها بهتر است از
+فرمان \csi{DeclareMathOperator} استفاده کنید.
+
+\vchto|\(\mathrm{foo}(\mathcal{F})\)||\DeclareMathOperator{\foo}{foo}
+% ...
+\(\foo(\symcal{F})\)|
+
+\section{فاصله‌گذاری}
+\instead{
+  \csi{vskip} \\
+  \csi{hskip} \\
+  \csi{mskip} \\
+  \csi{kern}  \\
+  \csi{mkern}
+}{
+  \csi{vspace} \\
+  \csi{hspace} \\
+  \csi{mspace} (بستهٔ \pai{amsmath})
+}
+
+این فرمان‌ها ابتدایی‌های \TeX{} هستند که نحو غیراستاندارد دارند و ممکن است به خطاهای
+عجیب بینجامند. بهتر است معادل‌های \LaTeX{} را که از نحو استاندارد استفاده می‌کنند به کار
+ببرید. ابتدایی \csi{kern} هنگام استفاده میان دو پاراگراف مانند فاصلهٔ عمودی و درون
+پاراگراف مانند فاصلهٔ افقی عمل می‌کند.
+\begin{chktexignore}
+\chto|\vskip 1cm||\vspace{1cm}|
+\chto|\mskip 1mu||\mspace{1mu}|
+\end{chktexignore}
+
+\endgroup

@@ -1,0 +1,2455 @@
+% Persian translation of ../src/custom.tex
+% !TEX root = ./lshort.tex
+\chapter{سفارشی‌سازی \LaTeX{}}\label{chap:custom}
+
+\begin{intro}
+  نوشتارهایی که با فرمان‌هایی که تا اینجا آموخته‌اید تولید می‌شوند برای طیف وسیعی از مخاطبان
+  قابل‌قبول به نظر می‌رسند. هرچند چشمگیر نیستند، همهٔ قاعده‌های جا‌افتادهٔ حروف‌چینی خوب را
+  رعایت می‌کنند، که خواندنشان را آسان و دیدنشان را دلپذیر می‌کند.
+
+  با این حال شرایطی هست که \LaTeX{} فرمان یا محیطی متناسب با نیاز شما ندارد، یا خروجی یک
+  فرمان موجود الزامات شما را برآورده نمی‌کند.
+
+  در این فصل می‌کوشم راهنمایی‌هایی بدهم دربارهٔ اینکه چگونه ترفندهای تازه به \LaTeX{}
+  یاد بدهید و چگونه آن را وادارید خروجی‌ای متفاوت با خروجی پیش‌فرض تولید کند.
+\end{intro}
+
+\section{فرمان‌ها، محیط‌ها و بسته‌های جدید}
+
+در آغاز این کتاب گفتیم که \LaTeX{} اجازه می‌دهد با نشانه‌گذاری منطقی، با فرمان‌هایی مانند
+\csi{emph} یا \csi{section}، نوشتار بنویسیم. با این حال ممکن است شرایطی پیش بیاید که
+\LaTeX{} فرمان مناسبی برای محتوایی که می‌خواهید بنویسید ندارد. شاید متوجه شده باشید همهٔ
+فرمان‌هایی که در این کتاب معرفی می‌کنم درون یک کادر حروف‌چینی شده‌اند و در نمایهٔ انتهای
+کتاب آمده‌اند. هیچ نشانه‌گذاری \LaTeX{} برای قالب‌بندی کد نمونه یا فرمان‌ها وجود ندارد،
+اما \LaTeX{} به من اجازه می‌دهد برای این منظور فرمان‌های خودم را تعریف کنم.
+
+\begin{example}
+\begin{lscommand}
+  \csi{dum}
+\end{lscommand}
+\end{example}
+در این مثال، محیط جدیدی به نام \ei{lscommand} دور فرمان کادر می‌کشد و فرمان جدیدی به نام
+\csi{csi} نام فرمان را حروف‌چینی می‌کند و مدخل متناظری در نمایه می‌سازد. با جست‌وجوی فرمان
+\csi{dum} در نمایهٔ انتهای این کتاب آن را بررسی کنید؛ مدخلی برای \csi{dum} خواهید یافت که به
+هر صفحه‌ای که این فرمان را ذکر کرده‌ایم اشاره می‌کند.
+
+اگر روزی تصمیم بگیرم دیگر نمی‌خواهم فرمان‌ها درون کادر حروف‌چینی شوند، فقط کافی است تعریف
+محیط \ei{lscommand} را تغییر دهم تا ظاهر تازه‌ای ساخته شود. این کار بسیار آسان‌تر از آن است
+که کل نوشتار را بگردم و همهٔ جاهایی را که از فرمان‌های عمومی \LaTeX{} برای کشیدن کادر دور
+یک واژه استفاده کرده‌ام پیدا کنم.
+
+\subsection{فرمان‌های جدید}\label{sec:new_commands}
+
+پیش‌تر در \autoref{sec:simple_commands} با ساختن ابتدایی فرمان آشنا شده‌اید. فرمان اصلی
+\begin{lscommand}
+  \csi{NewDocumentCommand}[name:M, argspec:m, definition:m]
+\end{lscommand}
+است. سه آرگومان می‌خواهد: \carg{name}، نام فرمانی که می‌خواهید بسازید؛ \carg{argspec}
+(مشخصات آرگومان‌ها)؛ و \emph{تعریف} فرمان.
+
+آرگومان \carg{argspec} تعداد و نوع آرگومان‌هایی را که فرمان دریافت می‌کند مشخص می‌کند. دو
+نوع مهم‌تر \cargv{m}، برای \emph{اجباری} (mandatory) و \cargv{o} برای \emph{اختیاری}
+(optional) هستند. برای ساختن فرمانی که دو آرگومان اختیاری، سپس دو اجباری، دوباره یک
+اختیاری و در نهایت سه اجباری می‌گیرد می‌نویسید \cargv{oommommm}. اگر آرگومان
+\carg{argspec} خالی باشد فرمان هیچ آرگومانی نمی‌گیرد، چنان‌که پیش‌تر دیده‌اید.
+
+این مثال فرمان جدیدی به نام \csi{tnss} تعریف می‌کند. این مخفف «\lr{The Not So Short
+Introduction to \LaTeX}» (مقدمه‌ای نه‌چندان کوتاه بر \LaTeX) است. اگر مجبور باشید عنوان این
+کتاب را بارها و بارها بنویسید چنین فرمانی به کارتان می‌آید.
+
+\begin{example}
+\NewDocumentCommand{\tnss}{}{%
+  The not so Short Introduction
+    to \LaTeX}
+This is \enquote{\tnss} \ldots{}
+\enquote{\tnss}
+\end{example}
+
+مثال بعدی نشان می‌دهد چگونه فرمانی تعریف کنیم که دو آرگومان می‌گیرد. برای ارجاع به
+آرگومان‌های دریافتی از \mintinline{latex}|#1| برای آرگومان اول، \mintinline{latex}|#2| برای
+دوم و الی آخر استفاده می‌کنید.
+
+\begin{example}
+\NewDocumentCommand{\txsit}{mm}
+ {This is the \emph{#1}
+  #2 Introduction to \LaTeX}
+
+% in the document body:
+\txsit{not so}{short}
+
+\txsit{very}{long}
+\end{example}
+
+اگر فرمانتان آرگومان اختیاری می‌پذیرد اما کاربر آن را نمی‌دهد، به‌جای آن نشانگر ویژهٔ
+\cargv{-NoValue-} درج می‌شود.
+\begin{example}
+\NewDocumentCommand{\txsit}{om}
+{This is the \emph{#1}
+  #2 Introduction to \LaTeX}
+
+% in the document body:
+\txsit{definitive}
+
+\txsit[very]{long}
+\end{example}
+برای آزمودن اینکه کاربر مقداری داده است یا نه، از ماکروی
+\begin{lscommand}
+  \csi{IfValueTF}[argument:m, value version:m, no value version:m]
+\end{lscommand}
+استفاده کنید.
+\begin{example}
+\NewDocumentCommand{\MyCommand}{o}{
+  \IfValueTF {#1} {
+    Optional argument: #1.
+  } {
+    No optional argument given.
+  }%
+}
+
+\MyCommand\\
+\MyCommand[hello]
+\end{example}
+
+دو گونهٔ دیگر از آن هم هست: \csi{IfValueT} و \csi{IfValueF} که وقتی فقط برای یکی از
+شاخه‌ها خروجی لازم دارید به کار می‌آیند. مثال با \cargv{-NoValue-} در خروجی را می‌توان با
+نوشتن
+\begin{example}
+\NewDocumentCommand{\txsit}{om}
+{This is the
+  \IfValueT{#1}{\emph{#1} }%
+  #2 Introduction to \LaTeX}
+
+% in the document body:
+\txsit{definitive}
+
+\txsit[very]{long}
+\end{example}
+اصلاح کرد. فرمان‌های \csi{IfNoValueTF}، \csi{IfNoValueT} و \csi{IfNoValueF} دقیقاً به همین
+شکل کار می‌کنند، اما شاخه‌های «مقدار دارد»/«مقدار ندارد» جابه‌جا شده‌اند.
+
+اغلب می‌خواهید آرگومان‌های اختیاری را وقتی هستند به کار ببرید اما وقتی کاربر آن‌ها را
+نداده است از مقدارهای پیش‌فرضی استفاده کنید. این کار با \csi{IfValueTF} شدنی است، اما با
+آرگومان \cargv{O} می‌توان مقدار پیش‌فرض را مستقیماً تعیین کرد. مانند \cargv{o} عمل
+می‌کند اما اجازه می‌دهد اگر مقداری داده نشد پیش‌فرضی تعیین شود. بنویسید
+
+\begin{example}
+\NewDocumentCommand{\txsit}{O{not so}m}
+{This is the \emph{#1}
+  #2 Introduction to \LaTeX}
+
+% in the document body:
+\txsit{definitive}
+
+\txsit[very]{long}
+\end{example}
+
+مشخصهٔ آرگومان مفید دیگر \cargv{s} است، کوتاه‌شدهٔ star (ستاره). این آرگومان اجازه می‌دهد
+بسته به اینکه کاربر نسخهٔ ستاره‌دار یا بی‌ستارهٔ فرمان را فراخوانده باشد تعریف‌های متفاوتی
+بدهید. از فرمان \csi{IfBooleanTF} (و گونه‌هایش\csih{IfBooleanT}\csih{IfBooleanF}) استفاده
+می‌کند که مانند فرمان \csi{IfValueTF} عمل می‌کند.
+
+\begin{chktexignore}
+  \begin{example}
+\NewDocumentCommand{\txsit}{sO{not so}m}
+{This is the \emph{#2}
+  #3 Introduction to \LaTeX%
+  \IfBooleanT{#1}{%
+    : Superstar Edition%
+  }%
+}
+
+% in the document body:
+\txsit{long}\\
+\txsit*{long}
+\end{example}
+\end{chktexignore}
+
+این‌ها فقط متداول‌ترین مشخصه‌های آرگومان هستند. برای شرح کامل به~\cite{usrguide3} نگاه کنید.
+
+چنان‌که در \autoref{sec:simple_commands} گفتیم، \LaTeX{} اجازه نمی‌دهد فرمانی بسازید که
+فرمان موجود را بازنویسی کند؛ برای این کار می‌توانید از \csi{RenewDocumentCommand} استفاده
+کنید. نحو مشخصهٔ آرگومان‌هایش با \csi{NewDocumentCommand} یکسان است.
+
+در برخی موارد شاید بخواهید از فرمان \csi{ProvideDocumentCommand} استفاده کنید. مانند
+\csi{NewDocumentCommand} عمل می‌کند، اما اگر فرمان از قبل تعریف شده باشد، \LaTeX{}
+بی‌صدا تعریف جدید را نادیده می‌گیرد. گونهٔ دیگری هم \csi{DeclareDocumentCommand} است. این
+یکی همیشه فرمان داده‌شده را می‌سازد و اگر تعریف قدیمی‌ای باشد آن را بازنویسی می‌کند.
+
+\subsection{محیط‌های جدید}
+فرمان \csi{NewDocumentEnvironment} اجازه می‌دهد محیط‌های خودتان را بسازید. نحوش چنین است:
+
+\begin{lscommand}
+  \small
+  \csi{NewDocumentEnvironment}[name:m, argspec:m, at begin:m, at end:m]
+\end{lscommand}
+آرگومان \carg{argspec} همان آرگومان فرمان \csi{NewDocumentCommand} است. محتوای
+آرگومان‌های \carg{at begin} و \carg{at end} به ترتیب هنگام رسیدن به فرمان‌های
+\csi{begin}[name: m] و \csi{end}[name: m] درج می‌شوند. مثالی که در \autoref{lst:kingenv}
+آمده کاربرد این فرمان را نشان می‌دهد.
+\begin{listing}
+  \begin{example}
+\NewDocumentEnvironment{king}{}{%
+  \emph{Listen! For the
+    king made a statement:}%
+  \\[1em]%
+} {%
+  \\[1em]%
+  \emph{This concludes
+    the king's statement.}%
+}
+
+\begin{king}
+My humble subjects \ldots
+\end{king}
+\end{example}
+  \caption{مثالی از استفادهٔ فرمان \csi{NewDocumentEnvironment}.}\label{lst:kingenv}
+\end{listing}
+
+توجه کنید که آرگومان‌های محیط \emph{بعد از} فرمان \csi{begin}[name: m] خوانده می‌شوند. این
+به‌ویژه وقتی مشخصهٔ \cargv{s} را در نظر بگیریم می‌تواند خلاف شهود باشد.
+\autoref{lst:kingsenv} این را نشان می‌دهد.
+\begin{listing}
+  \begin{example}
+\NewDocumentEnvironment{king}{s}{%
+  \IfBooleanTF{#1}{
+    \begin{center}
+      \emph{Thus spoke Charles I:}
+      \\[1em]%
+    \end{center}%
+  } {
+    \emph{Listen! For the
+      king made a statement:}%
+      \\[1em]%
+  }%
+} {%
+  \\[1em]%
+  \emph{This concludes
+    the king's statement.}%
+}
+
+\begin{king}*
+My humble subjects \ldots
+\end{king}
+\end{example}
+  \caption{مثالی از استفاده از مشخصهٔ \cargv{s} هنگام تعریف محیط جدید.}\label{lst:kingsenv}
+\end{listing}
+اگر می‌خواهید نسخهٔ ستاره‌دار یک محیط را بسازید (مشابه محیط‌های \hologo{AmSLaTeX}) باید آن
+را جداگانه تعریف کنید.
+\begin{minted}{latex}
+\NewDocumentEnvironment{king}{moo} { ... } { ... }
+\NewDocumentEnvironment{king*}{moo} { ... } { ... }
+\end{minted}
+بدیهی است می‌توانید برای تعریف هر دو از فرمان‌های درونی یکسانی استفاده کنید؛ برای مثال
+پیاده‌سازی قبلی را به \cargv{kinginternal} تغییر نام دهید و \cargv{king} و \cargv{king*}
+را پوششی نازک دور آن قرار دهید.
+
+فرمان \csi{NewDocumentEnvironment} مشخصهٔ آرگومان ویژه‌ای هم معرفی می‌کند: \cargv{+b}،
+کوتاه‌شدهٔ body (بدنه).\footnote{علامت \cargv{+} نشان می‌دهد ممکن است چند پاراگراف داشته
+  باشد.} فقط به‌عنوان آخرین آرگومان در \carg{argspec} مجاز است و به شما اجازه می‌دهد بدنهٔ
+محیط را به‌عنوان آرگومان دریافت کنید.
+\begin{example}
+\NewDocumentEnvironment{twice}{+b} {%
+  First time:\\ #1
+
+  Second time:\\ #1
+} {}
+
+\begin{twice}
+This will be printed twice!
+\end{twice}
+\end{example}
+هرچند این یکی از آرگومان‌های \carg{at begin} و \carg{at end} را زائد می‌کند، آن‌ها همچنان
+لازم‌اند. (در مثال بالا \carg{at end} را خالی دادیم.)
+
+از \cargv{+b} زیاد استفاده نکنید، چون هم محدودیت‌هایی برای محیط‌ها ایجاد می‌کند (مثلاً
+\csi{verb} درون آن مجاز نیست) و هم حروف‌چینی را کند می‌کند.
+
+مانند \csi{NewDocumentCommand}، \LaTeX{} مطمئن می‌شود محیطی را که از قبل وجود دارد دوباره
+تعریف نمی‌کنید. اگر روزی خواستید محیط موجودی را تغییر دهید، از فرمان
+\csi{RenewDocumentEnvironment} استفاده کنید. آرگومان‌هایش با \csi{NewDocumentEnvironment}
+یکسان است.
+
+\subsection{کپی‌کردن فرمان‌ها}\label{sec:copyingcommands}
+
+هنگام بازتعریف فرمان‌ها شاید بخواهید از نسخهٔ اصلی فرمان استفاده کنید. کد اولیه‌تان ممکن
+است چنین باشد
+\begin{minted}{latex}
+\RenewDocumentCommand{\emph}{m}{%
+  \emph{#1}~(\enquote{#1} is emphasised)%
+}
+\end{minted}
+اما وقتی می‌کوشید نوشتار را کامپایل کنید پیام خطای زیر را می‌گیرید
+\begin{verbatim}
+! TeX capacity exceeded, sorry [input stack size=5000].
+\end{verbatim}
+
+برای فهمیدن اینکه چرا این رخ می‌دهد، بررسی اینکه \TeX{} چگونه فرمان‌های تعریف‌شده را بسط
+می‌دهد آموزنده است. \csi{RenewDocumentCommand} بالا به موتور \TeX{} می‌گوید هرگاه
+\csi{emph}[foo:vm] را دید باید آن را با \mintinline{latex}|\emph{foo}~(\enquote{foo} is emphasised)|
+جایگزین کند. شاید مشکل را همین حالا ببینید. در مرحلهٔ بعد دوباره \csi{emph}[foo:vm] را
+جایگزین می‌کند و به این می‌رسد
+\begin{minted}[breaklines]{latex}
+\emph{foo}~(\enquote{foo} is emphasised)~(\enquote{foo} is emphasised)
+\end{minted}
+این فرایند هرگز پایان نمی‌یابد و در نقطه‌ای \TeX{} تسلیم می‌شود.
+
+توجه کنید که
+\begin{minted}{latex}
+\NewDocumentCommand{\oldemph}{m}{\emph{#1}}
+\RenewDocumentCommand{\emph}{m}{%
+  \oldemph{#1}~(\enquote{#1} is emphasised)%
+}
+\end{minted}
+هم همین سرنوشت را دارد، چون \TeX{} عبارت \mintinline{latex}|\oldemph{...}| %chktex 11
+را با \mintinline{latex}|\emph{...}| %chktex 11
+جایگزین می‌کند و چرخه تکرار می‌شود.
+
+برای پرهیز از این مشکل فرمان ویژه‌ای وجود دارد
+\begin{lscommand}
+  \csi{NewCommandCopy}[name:M, command:M]
+\end{lscommand}
+این فرمان \carg{name} را کپی دقیق \carg{command} می‌کند. مثال زیر نشان می‌دهد این چگونه کار
+می‌کند
+\begin{example}[examplewidth=0.35\linewidth]
+\NewDocumentCommand{\foo}{}{Batman!}
+
+\NewDocumentCommand{\newfoo}{}{\foo}
+\NewCommandCopy{\copiedfoo}{\foo}
+
+\RenewDocumentCommand{\foo}{}{Na Na Na}
+
+\foo{} \newfoo{} \copiedfoo{}
+\end{example}
+
+این دقیقاً رفتاری است که برای بازتعریف فرمان \csi{emph}، چنان‌که پیش‌تر کوشیدیم، لازم داریم.
+\begin{example}[examplewidth=0.35\linewidth]
+\NewCommandCopy{\oldemph}{\emph}
+\RenewDocumentCommand{\emph}{m}{%
+  \oldemph{#1}~(\enquote{#1}
+  is emphasised)%
+}
+
+And here it \emph{comes}.
+\end{example}
+
+\subsection{\LaTeX{} خط فرمان}
+
+اگر روی سیستم‌عامل شبیه یونیکس کار می‌کنید، شاید برای ساختن پروژه‌های \LaTeX{} از
+Makefile استفاده کنید. در این رابطه ممکن است جالب باشد نسخه‌های مختلفی از یک نوشتار را با
+فراخوانی \LaTeX{} با پارامترهای خط فرمان تولید کنید. اگر ساختار زیر را به نوشتارتان اضافه
+کنید:
+
+\begin{minted}{latex}
+\IfBooleanTF{\blackandwhite} {
+  % "black and white" mode; do something...
+} {
+  % "color" mode; do something different...
+}
+\end{minted}
+
+اکنون نوشتار را این‌گونه کامپایل کنید:
+\begin{verbatim}
+xelatex '\NewCommandCopy{\blackandwhite}{\BooleanTrue}
+    \input{test.tex}'
+\end{verbatim}
+ابتدا فرمان \verb|\blackandwhite| به‌عنوان ماکروی \csi{BooleanTrue} تعریف می‌شود که
+مقدار ویژه‌ای را که در بررسی‌های \csi{IfBooleanTF} به کار می‌رود نگه می‌دارد. سپس پروندهٔ
+اصلی با input خوانده می‌شود. با تنظیم \verb|\blackandwhite| به \csi{BooleanFalse} نسخهٔ
+رنگی نوشتار تولید می‌شد.
+
+\subsection{بستهٔ خودتان}
+
+اگر محیط‌ها و فرمان‌های جدید فراوانی تعریف کنید، مقدمهٔ نوشتارتان بسیار بلند می‌شود. در
+این وضعیت ایدهٔ خوبی است بستهٔ \LaTeX{}ای بسازید که همهٔ تعریف‌های فرمان‌ها و محیط‌هایتان
+را شامل شود. از فرمان \csi{usepackage} برای در دسترس قرار دادن بسته در نوشتارتان استفاده
+کنید.
+
+\begin{listing}
+  \begin{lined}{\textwidth}
+    \begin{minted}{latex}
+\ProvidesExplPackage{demopack}{2022-05-05}{0.1}{%
+  Package by Tobias Oetiker
+}
+
+\NewDocumentCommand{\tnss}{} {
+  The~not~so~Short~Introduction~to~\LaTeX
+}
+\NewDocumentCommand{\txsit}{O{not~so}} {
+  The~\emph{#1}~Short~Introduction~to~\LaTeX
+}
+
+\NewDocumentEnvironment{king}{} {
+  \begin{quote}
+} {
+  \end{quote}
+}
+\end{minted}
+  \end{lined}
+  \caption{نمونه بسته.}\label{package}
+\end{listing}
+
+نوشتن یک بسته اساساً عبارت است از کپی‌کردن محتوای مقدمهٔ نوشتارتان (با تنظیمات جزئی) در
+پروندهٔ جدایی با نامی که به \texttt{.sty} ختم می‌شود. یک فرمان ویژه،
+\begin{lscommand}
+  \csi{ProvidesExplPackage}[name:m, date:m, version:m, description:m]
+\end{lscommand}
+برای استفاده در همان آغاز پروندهٔ بسته هست. این فرمان به \LaTeX{} می‌گوید پرونده را در
+\emph{حالت expl} پردازش کند. آشکارترین اثر این است که همهٔ فاصله‌ها نادیده گرفته می‌شوند.
+شاید متوجه شده باشید در بسیاری از مثال‌های بالا مجبور بودیم بیشتر خط‌ها را با \ai{\%}
+تمام کنیم تا فاصله‌گذاری خروجی درست شود. در \emph{حالت expl} در صورت نیاز باید فاصله‌ها را
+صریحاً اضافه کرد. هنگام نوشتن بسته معمولاً به‌ندرت لازم می‌شوند. برای درج فاصله از نویسهٔ
+\ai{\~} استفاده کنید که به‌طور معمول فاصلهٔ شکست‌ناپذیر را نشان می‌دهد.\footnote{اگر
+  می‌خواهید در \emph{حالت expl} فاصلهٔ شکست‌ناپذیر درج کنید، از \csi{nobreakspace}
+  استفاده کنید.} پاراگراف‌ها را می‌توان با فرمان \csi{par} آغاز کرد.
+
+آرگومان‌ها برای فراهم‌کردن اطلاعات دربارهٔ بسته در پروندهٔ گزارش (log) به کار می‌روند. اگر
+از این بسته استفاده کنید و به پروندهٔ گزارش نگاه کنید در پروندهٔ \eei{.log}
+\begin{verbatim}
+Package: demopack 2022-05-05 v0.1 Package by Tobias Oetiker
+\end{verbatim}
+را خواهید یافت.
+
+\csi{ProvidesExplPackage} هنگامی که بکوشید بسته‌ای را دو بار درج کنید هم پیام خطای
+معناداری صادر می‌کند. \autoref{package} بستهٔ کوچکی را نشان می‌دهد که فرمان‌های تعریف‌شده
+در مثال‌های بالا را دارد.
+
+\section{قلم‌ها و اندازه‌ها}\label{sec:fontsize}
+
+\subsection{فرمان‌های تغییر قلم}\index{قلم}\index{اندازهٔ قلم}
+
+قلم‌های \LaTeX{} تحت تأثیر چهار پارامتر هستند
+\begin{description}
+  \item[خانواده (family)] مجموعهٔ قلم‌ها. برای مثال «\lr{Latin Modern Roman}» یا
+    «\lr{Source Code Pro}».
+  \item[سری (series)] وزن قلم. برای مثال «ضخیم» (bold) یا «متوسط» (medium).
+  \item[شکل (shape)] شکل نشانه‌ها درون خانوادهٔ قلم. برای مثال «کوچک‌بزرگ»
+    (small caps) یا «ایتالیک» (italics).
+  \item[اندازه (size)] اندازهٔ نشانه‌ها. برای مثال «\lr{\qty{10}{pt}}» یا «\lr{\qty{12}{pt}}».
+\end{description}
+\LaTeX{} به‌طور خودکار خانواده، سری، شکل و اندازهٔ مناسب را بر پایهٔ ساختار منطقی نوشتار
+(بخش‌ها، پانوشت‌ها، تأکید، \ldots) انتخاب می‌کند. با این حال می‌توان دستی هم به \LaTeX{}
+گفت از کدام قلم استفاده کند. مهم است بدانید هر ترکیبی از خانواده/سری/شکل به‌عنوان قلم
+واقعی وجود ندارد. اگر چیزی بخواهید که وجود ندارد، \LaTeX{} شکایت می‌کند.
+
+\LaTeX{} سه خانوادهٔ قلم را برای استفاده در سراسر نوشتار از پیش تعریف کرده است: خانوادهٔ
+ایستا یا رومی که با \csi{textrm} در دسترس است، {\sffamily\persiansffamily خانوادهٔ بدون
+  سریف} که با \csi{textsf} در دسترس است، و خانوادهٔ هم‌عرض یا ماشین‌تحریر که با
+\csi{texttt} در دسترس است.
+\begin{example}
+\textrm{Roman is the default
+  in articles.} \\
+\textsf{Sans serif is used in
+  presentations.} \\
+\texttt{Monospace is used in
+  verbatim code blocks.}
+\end{example}
+
+فقط دو سری از پیش تعریف‌شده در \LaTeX{} هست: متوسط (\csi{textmd}) و ضخیم (\csi{textbf}).
+\begin{example}
+\textmd{The default.} \\
+\textbf{Bold font.}
+\end{example}
+
+شکل‌ها کمی پیچیده‌ترند. سه شکل پایه عبارت‌اند از: ایتالیک (\csi{textit})، مایل یا
+اِسلنتد\footnote{شکل مایل (oblique) با ایتالیک در این تفاوت دارد که ایتالیک از نشانه‌های
+  متفاوتی استفاده می‌کند در حالی که شکل مایل همان نشانه‌ها را کج‌شده به کار می‌برد.
+  وقتی به قلم ایتالیک ایستا {\fontspec{cmunui.otf}\lr{upright italic}} نگاه کنید تفاوت واقعاً آشکار است.}
+(\csi{textsl}) و حروف کوچک‌بزرگ (\csi{textsc}).
+\begin{example}
+\textit{Italic shape.} \\
+\textsl{Slanted shape.} \\
+\textsc{Small Capitals.}
+\end{example}
+با این حال دو شکل اضافه هم هست که قلم‌های پیش‌فرض \LaTeX{} ندارند: swash (\csi{textsw})
+برای قلم‌های تزئینی، و حروف باز و کوچک‌بزرگ باز (\csi{textssc}). به‌ندرت استفاده می‌شوند
+اما هنگام استفاده از قلم‌های سفارشی، چنان‌که در \autoref{sec:fontspec} شرح داده شده، به
+کار می‌آیند.
+\begin{lstltr}
+\setmainfont{EB Garamond}
+Question vs. \textsw{Question}
+\end{lstltr}
+افزون بر این دو شکل مجازی هم فراهم شده است: ایستا (\csi{textup}) و حروف بزرگ‌وکوچک
+(\csi{textulc}). این‌ها در واقع شکل نیستند بلکه فرمان‌های کمکی‌اند. اولی به قلم ایستا
+بازمی‌گردد و دومی حروف کوچک‌بزرگ را غیرفعال می‌کند. فرمان \csi{textnormal} فقط ترکیب این
+دو است.
+\begin{example}
+\textsl{\textsc{Back to
+  \textup{upright.}}} \\
+\textsl{\textsc{Back to
+  \textulc{lowercase.}}} \\
+\textsl{\textsc{Back to
+  \textnormal{normal.}}}
+\end{example}
+
+همهٔ فرمان‌های شرح‌داده‌شده در بالا نسخهٔ سوئیچی هم دارند. به جای دریافت متن از طریق
+آرگومان، قلم را به‌طور دائم تغییر می‌دهند تا زمانی که دوباره عوض شود. برای مثال نسخهٔ
+سوئیچی \csi{textit} و \csi{textrm} به ترتیب \csi{itshape} و \csi{rmfamily} هستند. در حالی
+که نسخه‌های آرگومانی برای تعریف فرمان‌ها مفیدند، نسخه‌های سوئیچی به‌ویژه هنگام تعریف
+محیط‌های خودتان به کار می‌آیند.
+\begin{example}
+Only \textit{argument} is
+affected. After \itshape
+everything is in italics
+until \upshape is encountered.
+\end{example}
+هر دو نسخهٔ آرگومانی و سوئیچی فرمان‌های شرح‌داده‌شده در \autoref{tbl:fonts} آمده‌اند.
+\begin{table}
+  \caption{فرمان‌های پیش‌فرض تغییر قلم در \LaTeX{}.}\label{tbl:fonts}
+  \begin{latin}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Argument Command         & Switch           & Example                      \\
+    \midrule
+    \csi{textrm}[text:m]     & \csi{rmfamily}   & \textrm{\wi{roman}}          \\
+    \csi{textsf}[text:m]     & \csi{sffamily}   & \textsf{\wi{sans serif}}     \\
+    \csi{texttt}[text:m]     & \csi{ttfamily}   & \texttt{typewriter}          \\[6pt]
+    \csi{textmd}[text:m]     & \csi{mdseries}   & \textmd{medium}              \\
+    \csi{textbf}[text:m]     & \csi{bfseries}   & \textbf{\wi{bold face}}      \\[6pt]
+    \csi{textup}[text:m]     & \csi{upshape}    & \textup{\wi{upright}}        \\
+    \csi{textit}[text:m]     & \csi{itshape}    & \textit{\wi{italic}}         \\
+    \csi{textsl}[text:m]     & \csi{slshape}    & \textsl{\wi{slanted}}        \\
+    \csi{textsc}[text:m]     & \csi{scshape}    & \textsc{\wi{Small Caps}}     \\
+    \csi{textsw}[text:m]     & \csi{swshape}    & \textsw{\wi{Queen of Swash}} \\[6pt]
+    \csi{textnormal}[text:m] & \csi{normalfont} & \textnormal{document} font   \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+هنگام کار با نسخه‌های سوئیچی قلم‌هایی که به راست کج می‌شوند مهم است \wi{تصحیح ایتالیک}
+(italic correction) را به یاد داشته باشید. این فاصلهٔ کوچکی است پس از پایان متن راست‌کج
+که گاهی برای پرهیز از هم‌پوشانی حروف لازم است. با فرمان \csi{/} درج می‌شود.
+\begin{chktexignore}
+\begin{example}
+Without: {\itshape oof}bar \\
+With: {\itshape oof\/}bar
+\end{example}
+\end{chktexignore}
+تصحیح ایتالیک در نسخه‌های آرگومانی فرمان‌ها خودکار انجام می‌شود.
+
+برخلاف فرمان‌های تغییر قلم قبلی، اندازهٔ قلم را فقط با نسخه‌های سوئیچی می‌توان کنترل کرد.
+\LaTeX{} چند سوئیچ برای تغییر اندازهٔ قلم از پیش تعریف کرده است؛ برای شرحشان
+\autoref{sizes} و \autoref{tab:pointsizes} را ببینید.
+\begin{table}
+  \caption{فرمان‌های تغییر اندازهٔ قلم.}\label{sizes}\index{اندازهٔ قلم}
+  \begin{latin}
+  \begin{tabular}{@{}ll@{\qquad}ll@{}}
+    \toprule
+    Command                     & Size                             &
+    Command                     & Size                               \\
+    \midrule
+    \csi{tiny}                  & \tiny tiny                       &
+    \csi{Large}                 & \Large larger                      \\
+    \csi{scriptsize}            & \scriptsize very small           &
+    \csi{LARGE}                 & \LARGE very large                  \\
+    \csi{footnotesize}          & \footnotesize  quite small       &
+    \multirow{2}{*}{\csi{huge}} & \multirow{2}{*}{\huge huge}        \\
+    \csi{small}                 & \small small                     &
+                                &                                    \\
+    \csi{normalsize}            & \normalsize  normal              &
+    \multirow{2}{*}{\csi{Huge}} & \multirow{2.2}{*}{\Huge largest}   \\
+    \csi{large}                 & \large large                     &
+                                &                                    \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+\begin{table}
+  \caption[اندازه‌های مطلق پوینت در کلاس‌های استاندارد.]{اندازه‌های مطلق پوینت در
+    کلاس‌های استاندارد بسته به گزینهٔ کلاس. گزینهٔ پیش‌فرض کلاس \cargv{10pt} است.}\label{tab:pointsizes}\label{tab:sizes}
+  \begin{latin}
+  \sisetup{table-format=2.2}
+  \begin{tabular}{@{}lSSS@{}}
+    \toprule
+                       & \multicolumn{3}{c}{Size (\unit{pt})}                                   \\
+    \cmidrule(l){2-4}
+    Command            & {\cargv{10pt}}                       & {\cargv{11pt}} & {\cargv{12pt}} \\
+    \midrule
+    \csi{tiny}         & 5                                    & 6              & 6              \\
+    \csi{scriptsize}   & 7                                    & 8              & 8              \\
+    \csi{footnotesize} & 8                                    & 9              & 10             \\
+    \csi{small}        & 9                                    & 10             & 10.95          \\
+    \csi{normalsize}   & 10                                   & 10.95          & 12             \\
+    \csi{large}        & 12                                   & 12             & 14.4           \\
+    \csi{Large}        & 14.4                                 & 14.4           & 17.28          \\
+    \csi{LARGE}        & 17.28                                & 17.28          & 20.74          \\
+    \csi{huge}         & 20.74                                & 20.74          & 24.88          \\
+    \csi{Huge}         & 24.88                                & 24.88          & 24.88          \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+هنگام استفاده از این فرمان‌ها مهم است به یاد داشته باشید فاصلهٔ خطوط فقط پس از پایان
+پاراگراف به‌روز می‌شود. برای پرهیز از گذاشتن خط‌های خالی پیش از آکولاد بستن می‌توانید از
+فرمان \csi{par} استفاده کنید.
+\begin{example}
+{\Large Here the line spacing
+  is not updated. A bit tight!}
+
+{\Large Much better! I can
+  breathe freely again!\par}
+\end{example}
+
+می‌توان اندازهٔ قلم دلخواه را با ترکیب فرمان
+\begin{lscommand}
+  \csi{fontsize}[size: m, line skip: m]\csi{selectfont}
+\end{lscommand}
+مشخص کرد. آرگومان \carg{line skip} ارتفاع خط متن را تعیین می‌کند و معمولاً باید حدود
+\(1.2\) برابر \carg{size} باشد.
+\begin{example}[vertical_mode, examplewidth=0.7\linewidth]
+\fontsize{2cm}{2.4cm}\selectfont A big one!
+\end{example}
+
+نکتهٔ جالب: قلم پیش‌فرض \LaTeX{} کمی غیرمعمول است چون بسته به اندازه‌اش کمی متفاوت به نظر
+می‌رسد. تفاوت در جدول زیر نشان داده شده که در آن متن نوشته‌شده با اندازه‌های متفاوت به یک
+ارتفاع مقیاس شده است.
+\begin{center}
+  \begin{latin}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \csi{tiny}                           &
+    \csi{normalsize}                     &
+    \csi{Huge}                             \\
+    \midrule
+    \resizebox{!}{2em}{\tiny Text}       &
+    \resizebox{!}{2em}{\normalsize Text} &
+    \resizebox{!}{2em}{\Huge Text}         \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{center}
+
+اگر به گونه‌ها و شکل‌های قلم حتی بیشتری نیاز دارید\footnote{برای مثال شکل ایتالیک ایستای
+  پیش‌گفته {\fontspec{cmunui.otf}\lr{(Computer Modern upright italic)}}.} به \citetitle{fntguide}~\cite{fntguide} نگاه کنید.
+
+\subsection{خطر، ویل رابینسون، خطر}
+
+توجه! استفاده از فرمان‌های صریح تنظیم قلم با ایدهٔ پایه‌ای \LaTeX{} که در
+\autoref{sec:logical_structure} شرح داده شد، یعنی جداکردن نشانه‌گذاری منطقی و دیداری،
+مخالف است. قلم‌ها باید خودکار بر پایهٔ الزامات بافت جابه‌جا شوند. یک قاعدهٔ سرانگشتی ساده:
+اگر در چند جا برای حروف‌چینی نوع خاصی از اطلاعات از فرمان تغییر قلم یکسانی استفاده
+می‌کنید، باید با \csi{NewDocumentCommand} یک «فرمان پوششی منطقی» برای آن فرمان تغییر قلم
+تعریف کنید.
+
+\begin{example}
+\NewDocumentCommand{\oops}{m}{%
+ \textbf{#1}}
+Do not \oops{enter} this room,
+it's occupied by \oops{machines}
+of unknown origin and purpose.
+\end{example}
+
+مزیت این رویکرد آن است که می‌توانید در مرحلهٔ بعدی تصمیم بگیرید برای نمایش خطر به‌جای
+\csi{textbf} از شیوهٔ دیداری دیگری استفاده کنید، بدون اینکه مجبور باشید در نوشتارتان بگردید،
+همهٔ رخدادهای \csi{textbf} را پیدا کنید و برای هر کدام بفهمید برای نشان‌دادن خطر به کار
+رفته بود یا به دلیل دیگری.
+
+\subsection{یک توصیه}
+
+برای پایان‌دادن به این سفر در سرزمین قلم‌ها و اندازهٔ قلم‌ها، یک توصیهٔ کوچک اینجا است:\nopagebreak
+
+\begin{quote}
+  \begin{latin}
+  \underline{\textbf{Reme\(\mathfrak{mber}\)\Huge!}} \textit{The}
+  \textsf{M\textbf{\LARGE O} \(\mathcal{R}\)\textsl{E}} fonts \Huge you
+  \tiny use \footnotesize \textbf{in} a \small \texttt{document},
+  \large \textit{the} \normalsize more \textsc{readable} and
+  \textsl{\textsf{beautiful} it bec\large o\Large m\LARGE e\huge s}.
+  \end{latin}
+\end{quote}
+
+\section{قلم‌های سفارشی با \pai{fontspec}}\label{sec:fontspec}
+
+در مثال‌های زیر از قلم‌های Source شرکت ادوبی~\cites{sourceserif, sourcesans, sourcecodepro}
+استفاده می‌کنیم. این قلم‌ها همراه توزیع‌های \TeXLive{} \LaTeX{} هستند و باید در شاخهٔ
+\begin{code}
+  \nolinkurl{.../texmf-dist/fonts/opentype/adobe}
+\end{code}
+در دسترس باشند، که \cargv{...} مسیر نصب \TeXLive{} را نشان می‌دهد. \hologo{LuaTeX} این شاخه
+را خودکار بررسی می‌کند و باید بدون مشکل کار کند، اما اگر از \hologo{XeTeX} استفاده
+می‌کنید باید نخست این قلم‌ها را در سیستمتان نصب کنید. می‌توانید آن‌ها را از پیوندهای
+کتاب‌نامه هم دانلود و دستی نصب کنید. به‌طور جایگزین نام آن‌ها را با قلم‌های دیگری که روی
+سیستمتان نصب است عوض کنید. (در نمونه‌های چاپ‌شدهٔ این ترجمه به‌جای قلم‌های Source از قلم‌های
+TeX~Gyre استفاده شده است، چون همراه \TeXLive{} هستند و روی همهٔ سیستم‌ها در دسترس‌اند.)
+
+قلم‌های OpenType آزاد فراوانی در نشانی \url{https://fontlibrary.org/} هست.
+
+\subsection{قلم‌های اصلی نوشتار}
+
+اگر از قلم پیش‌فرض Latin Modern راضی نیستید، می‌توانید با بستهٔ \pai*{fontspec} آن را به هر
+قلمی که روی سیستمتان نصب است تغییر دهید. این بسته سه فرمان اصلی برای تغییر قلم‌های نوشتار
+فراهم می‌کند:
+\begin{lscommand}
+  \csi{setmainfont}[options: o, font: m] \\
+  \csi{setsansfont}[options: o, font: m] \\
+  \csi{setmonofont}[options: o, font: m]
+\end{lscommand}
+این فرمان‌ها به ترتیب قلم اصلی نوشتار، {\sffamily\persiansffamily قلم بدون سریف نوشتار} و
+\lr{\texttt{the monospace font}} (قلم هم‌عرض نوشتار) را تغییر می‌دهند.
+\begin{example}[standalone, paperwidth=5cm, paperheight=8.9cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+Normal text.
+  \emph{Emphasised.} \\
+\textsf{Sans serif text.
+  \emph{Emphasised}.} \\
+\texttt{Monospace text.
+  \emph{Emphasised}.} \\
+
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+Normal text.
+  \emph{Emphasised.} \\
+\textsf{Sans serif text.
+  \emph{Emphasised}.} \\
+\texttt{Monospace text.
+  \emph{Emphasised}.}
+\end{document}%!hide
+\end{example}
+توجه کنید بهتر است این فرمان‌ها را در مقدمهٔ نوشتار بگذارید، چون برخی قلم‌ها با آغاز
+بدنه منجمد می‌شوند.
+
+آرگومان اختیاری \carg{options} فهرست‌های کلید-مقدار می‌پذیرد که اجازه می‌دهند ویژگی‌های قلم
+را سفارشی کنید. برای مثال بسیاری از قلم‌ها ارقام قدیمی (old style) دارند که به‌طور
+پیش‌فرض استفاده نمی‌شوند. اگر می‌خواهید در نوشتارتان از آن‌ها استفاده کنید می‌توانید
+\cargv{Number=OldStyle} را بدهید.
+\begin{example}[standalone, paperwidth=5cm, paperheight=4.4cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+\setmainfont{TeX Gyre Termes}
+0123456789
+
+\setmainfont[
+  Numbers=OldStyle,
+]{TeX Gyre Termes}
+0123456789
+\end{document}%!hide
+\end{example}
+
+برخی قلم‌ها برای زبان مشخصی نشانه‌های ویژه هم دارند. برای مثال قلم Latin Modern لیگاتور
+ویژه‌ای برای زبان لهستانی دارد. می‌توانید کلید \cargv{Language} را روی زبانی مفروض بگذارید تا
+این ویژگی‌ها فعال شوند.
+\begin{example}[standalone, paperwidth=5cm, paperheight=3.9cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+agrafka
+
+\setmainfont[
+  Language=Polish,
+]{Latin Modern Roman}
+agrafka
+\end{document}%!hide
+\end{example}
+بستهٔ \pai{polyglossia} این ویژگی‌ها را خودکار فعال می‌کند، پس اگر از آن استفاده می‌کنید
+لازم نیست نگرانشان باشید.
+
+اگر قلمتان پشتیبانی کند، شاید بخواهید درج خودکار کسرها را با کلید \cargv{Fractions=On}
+فعال کنید.
+\begin{example}[standalone, paperwidth=5cm, paperheight=6.4cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+1/2 3/4 123/456
+
+\setmainfont[
+  Fractions=On,
+]{Latin Modern Roman}
+1/2 3/4 123/456
+
+\setmainfont[
+  Fractions=On,
+]{TeX Gyre Termes}
+1/2 3/4 123/456
+\end{document}%!hide
+\end{example}
+
+قالب قلم OpenType ویژگی‌های قلمی بسیار دیگری هم تعریف می‌کند که ممکن است قلم انتخابی شما
+پشتیبانی کند یا نکند. برای شرحی جامع و مثال‌ها به مستندات بستهٔ \pai*{fontspec} مراجعه کنید.
+
+\subsection{مشخص‌کردن قلم‌ها با نام پرونده}\label{ssec:fonts_filename}
+
+اگر نمی‌خواهید قلم‌ها را روی سیستم نصب کنید یا روی پروژه‌ای مشارکتی کار می‌کنید که همه
+قلم‌های لازم را روی سیستمشان ندارند، می‌توانید پرونده‌های قلم را به پروژه‌تان اضافه کنید و
+قلم‌ها را مستقیماً با نام پرونده‌شان مشخص کنید. در این حالت باید گونه‌های قلم را دستی
+مشخص کنید. چون نام پرونده‌ها معمولاً بسیار شبیه هم‌اند، می‌توان آن‌ها را با الگوهای
+\cargv{*} وارد کرد، که \cargv{*} با نام اصلی تعریف‌شده جایگزین می‌شود. پسوند را هم می‌توان
+با کلید \cargv{Extension} داد تا تکرار نشود. برای مقایسهٔ شیوه‌های بارگذاری قلم
+\autoref{lst:fontloading} را ببینید. اگر پرونده‌های قلم در همان شاخهٔ نوشتار نیستند ممکن
+است لازم شود با کلید \cargv{Path} مسیر را مستقیماً مشخص کنید.
+\begin{listing}
+\begin{example}[standalone, paperwidth=0.8\linewidth, paperheight=13.4cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+\setmainfont{TeX Gyre Termes}
+Normal text. \textit{Italics.} \textbf{Bold.}
+\textit{\textbf{Bold italics.}} \\
+
+\setmainfont{texgyretermes-regular.otf}
+Normal text. \textit{Italics.} \textbf{Bold.}
+\textit{\textbf{Bold italics.}} \\
+
+\setmainfont[
+  ItalicFont=texgyretermes-italic.otf,
+  BoldFont=texgyretermes-bold.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf,
+]{texgyretermes-regular.otf}
+Normal text. \textit{Italics.} \textbf{Bold.}
+\textit{\textbf{Bold italics.}} \\
+
+\setmainfont[
+  Extension=.otf,
+  UprightFont=*-regular,
+  ItalicFont=*-italic,
+  BoldFont=*-bold,
+  BoldItalicFont=*-bolditalic,
+]{texgyretermes}
+Normal text. \textit{Italics.} \textbf{Bold.}
+\textit{\textbf{Bold italics.}}
+\end{document}%!hide
+\end{example}
+  \caption{مقایسهٔ بارگذاری قلم با بستهٔ \pai{fontspec}.}\label{lst:fontloading}
+\end{listing}
+
+قلم‌های پیش‌فرض \LaTeX{} نسبتاً غیرمعمول‌اند چون میان \textit{ایتالیک} و \textsl{مایل}
+تمایز می‌گذارند. بیشتر قلم‌ها چنین نمی‌کنند، پس \pai{fontspec} قلم مایل را همان ایتالیک
+تعریف می‌کند. این را می‌توان با تنظیم صریح کلید \cargv{SlantedFont} اصلاح کرد.
+\begin{example}[standalone, paperwidth=5cm, paperheight=4.4cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+\setmainfont{Latin Modern Roman}
+\textit{italics} vs. \textsl{slanted}
+
+\setmainfont[
+  SlantedFont=Latin Modern Roman Slanted,
+]{Latin Modern Roman}
+\textit{italics} vs. \textsl{slanted}
+\end{document}%!hide
+\end{example}
+
+\subsection{تعریف قلم‌های جدید}
+
+تاکنون فقط دربارهٔ تغییر قلم‌ها برای کل نوشتار صحبت کرده‌ایم. اما می‌توان قلم‌های جدیدی
+تعریف کرد که فقط گاه‌گاه در نوشتار، برای تأکید یا اهداف تزئینی، به کار روند. این کار با
+\begin{lscommand}
+  \csi{newfontfamily}[command: M, options: o, font: m]
+\end{lscommand}
+شدنی است. این فرمان \carg{command} جدیدی تعریف می‌کند که مانند فرمان‌های \csi{rmfamily} یا
+\csi{sffamily} عمل می‌کند.
+\begin{example}[standalone, paperwidth=5cm, paperheight=4.4cm]
+\usepackage{fontspec}%!hide
+\begin{document}%!hide
+\noindent %!hide
+\newfontfamily{\sourcefamily}[
+  Numbers=OldStyle,
+]{TeX Gyre Termes}
+
+Normal text when suddenly
+\ldots{} \sourcefamily
+a different font! 0123456789
+\end{document}%!hide
+\end{example}
+این به‌ویژه هنگام کار با زبان‌های چندگانه مفید است، چنان‌که پیش‌تر در
+\autoref{sec:polyglossia} دیده‌اید.
+
+فرمان \csi{newfontfamily} بررسی می‌کند آیا خانوادهٔ قلم از قبل تعریف شده است و اگر شده
+باشد خطا می‌دهد. مانند \autoref{sec:new_commands}، اگر بخواهید خانواده‌های قلم موجود را
+بازتعریف کنید، \csi{renewfontfamily} و \csi{providefontfamily} هم در دسترس‌اند.
+
+\subsection{قلم‌های ریاضی}\label{sec:math_fonts}
+
+بستهٔ \pai{unicode-math} که در \autoref{chap:math} معرفی شد در پشت صحنه از \pai{fontspec}
+استفاده می‌کند و از قبل به شما اجازه می‌دهد هر قلم ریاضی OpenType را در نوشتارتان به کار
+ببرید. فرمان اصلی برای این کار \csi{setmathfont} نام دارد. هم نام قلم و هم نام پرونده را
+می‌پذیرد. برخلاف قلم‌های متن که اغلب از چند پرونده تشکیل می‌شوند، قلم‌های ریاضی معمولاً
+یک پرونده دارند، پس مشخص‌کردنشان با نام پرونده به پیچیدگی آنچه در
+\autoref{ssec:fonts_filename} آمد نیست.
+\begin{code}
+  \begin{minted}{latex}
+\setmathfont{STIX Two Math}
+  \end{minted}
+\end{code}
+معادل است با
+\begin{code}
+  \begin{minted}{latex}
+\setmathfont{STIXTwoMath-Regular.otf}
+  \end{minted}
+\end{code}
+و دومی هم در \hologo{LuaLaTeX} و هم در \hologo{XeLaTeX} کار می‌کند. هرچند تغییر قلم‌های
+ریاضی در طول نوشتار شدنی است، ممکن است به مشکلاتی بینجامد؛ ترجیح دهید آن‌ها را در مقدمه
+برای کل نوشتار تنظیم کنید.
+\begin{example}[standalone, paperheight=2.5cm, paperwidth=6cm]
+\usepackage{unicode-math}%!hide
+\setmainfont{TeX Gyre Pagella}
+\setmathfont{TeX Gyre Pagella Math}
+% ...
+
+\begin{document} %!hide
+\noindent %!hide
+Now we are using Garamond fonts.
+\[
+  \symrm{e}^{\symrm{\pi}
+    \symrm{i}} + 1 = 0 \quad
+  \sum_{i=0}^\infty \iint_a^b
+  \lim_{h\to0}\frac{\sqrt[3]{
+    \symbb{A}}}{2^h}\,\symrm{d}x
+\]
+\end{document}%!hide
+\end{example}
+
+همهٔ قلم‌های ریاضی پوشش نویسه‌ای یکسانی ندارند. برای مثال قلم پیش‌فرض حروف اسکریپت کوچک
+ندارد. اگر نمی‌خواهید قلم‌ها را کاملاً عوض کنید و فقط می‌خواهید از برخی نویسه‌ها از قلم
+دیگری استفاده کنید، می‌توانید از کلید \cargv{range} در گزینه‌های فرمان \csi{setmathfont}
+استفاده کنید.
+\begin{example}[standalone, paperheight=1cm, paperwidth=6cm]
+\usepackage{unicode-math}%!hide
+\begin{document} %!hide
+\noindent %!hide
+\(xyz = \symscr{Hello}\) vs.\
+\setmathfont[
+  range=scr,
+]{STIX Two Math}
+\(xyz = \symscr{Hello}\)
+\end{document}%!hide
+\end{example}
+اگر کنترل بیشتری بر نمادهای جایگزین‌شده لازم دارید می‌توانید آن را روی بازه‌های دقیق یونیکد
+هم بگذارید.
+
+برخی قلم‌ها دو نوع قلم اسکریپت تعریف می‌کنند: \emph{roundhand} و \emph{chancery}. این‌ها
+معمولاً به‌عنوان ویژگی مجموعهٔ سبکی اول قلم در دسترس‌اند. می‌توانید \csi{symcal}، که
+معمولاً مترادف \csi{symscr} است، را طوری نگاشت کنید که حروف اسکریپت جایگزین را تولید کند.
+\begin{example}[standalone, paperheight=1cm, paperwidth=6cm]
+\usepackage{unicode-math}%!hide
+\begin{document} %!hide
+% TODO: Waiting for unicode-math fix
+\setmathfont{STIX Two Math}
+\setmathfont[
+  range={cal, bfcal},
+  StylisticSet=1,
+]{STIX Two Math}
+
+\noindent %!hide
+\(\symscr{ABCDabcd}\) vs.\
+\(\symcal{ABCDabcd}\)
+\end{document}%!hide
+\end{example}
+
+رفتار پیش‌فرض فرمان \csi{not} ترکیب نشانهٔ نفی با نماد بعدی است. این معمولاً نتایج
+رضایت‌بخشی می‌دهد. اگر قلم نماد نفی‌شدهٔ اختصاصی تعریف کرده باشد، احتمالاً در چنین
+موقعیت‌هایی بهتر است از آن استفاده کنید. فرمان \csi{not} می‌تواند از یک نگاشت از پیش
+تعریف‌شده برای استفاده از چنین نشانه‌هایی بر پایهٔ نماد نفی‌شده بهره ببرد. اگر نگاشت
+پیش‌فرض آن ترکیب را نداشته باشد، یا نفی دیگری را ترجیح دهید، می‌توانید با
+\csi{NewNegationCommand} نگاشت جدیدی بسازید.
+\begin{example}
+\(\not\cong\) vs.\
+\NewNegationCommand{%
+    \cong}{\simneqq}%
+\(\not\cong\)
+\end{example}
+
+\section{رنگ‌ها}\label{sec:colors}\index{رنگ‌ها}
+
+\subsection{متن رنگی}
+در \autoref{sec:logical_structure} برای نشان‌دادن یک مثال از رنگ‌های مختلف متن استفاده
+کردیم. این‌ها را می‌توان با بستهٔ \pai*{xcolor} به دست آورد. این بسته سه فرمان برای تغییر
+رنگ متن فراهم می‌کند:
+\begin{lscommand}
+  \csi{color}[model: o, color: m] \\
+  \csi{textcolor}[model: o, color: m, text: m]
+  \csi{mathcolor}[model: o, color: m, text: m]
+\end{lscommand}
+فرمان \csi{color} نسخهٔ سوئیچی است و \csi{textcolor} و \csi{mathcolor} فقط روی آرگومانشان
+اثر می‌گذارند. اگر \carg{model} مشخص نشود، \carg{color} به‌عنوان عبارت رنگ مشخص می‌شود.
+ساده‌ترین عبارت رنگ فقط نام رنگ است، برای مثال \cargv{yellow} یا \cargv{red}.
+\begin{example}
+\textcolor{yellow}{foo} \\
+\color{red} baz
+\[
+  \mathcolor{blue}{
+    \sum_{k=0}
+  }^{10} i
+\]
+\end{example}
+فهرست رنگ‌های از پیش تعریف‌شده در \autoref{tbl:basecolors} آمده است. می‌توانید
+\cargv{dvipsnames}، \cargv{svgnames} یا \cargv{x11names} را هم به‌عنوان گزینه‌های بسته بدهید
+تا رنگ‌های از پیش تعریف‌شده گسترش یابند. برای فهرست کامل به مستندات بسته نگاه کنید.
+\begin{table}
+  \ExplSyntaxOn
+  \NewDocumentCommand{\DemoColor}{m}{
+    \raisebox{0.15cm}{\cargv{#1}} &
+    \fcolorbox{black}{#1}{\phantom{\rule{0.5cm}{0.5cm}}}
+  }
+  \ExplSyntaxOff
+  \caption{رنگ‌های پایهٔ از پیش تعریف‌شده در بستهٔ \pai{xcolor}.}\label{tbl:basecolors}
+  \begin{latin}
+  \begin{tabular}{@{}lc*2{@{\qquad}lc}@{}}
+    \toprule
+    Name                 & Demo                  &
+    Name                 & Demo                  &
+    Name                 & Demo                                       \\
+    \midrule
+    \DemoColor{black}    & \DemoColor{lightgray} & \DemoColor{purple} \\
+    \DemoColor{blue}     & \DemoColor{lime}      & \DemoColor{red}    \\
+    \DemoColor{brown}    & \DemoColor{magenta}   & \DemoColor{teal}   \\
+    \DemoColor{cyan}     & \DemoColor{olive}     & \DemoColor{violet} \\
+    \DemoColor{darkgray} & \DemoColor{orange}    & \DemoColor{white}  \\
+    \DemoColor{gray}     & \DemoColor{pink}      & \DemoColor{yellow} \\
+    \DemoColor{green}    &                       &                    \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+نوع دیگر عبارت رنگ ترکیب دو رنگ است. نحوش چنین است
+\begin{code}
+  \cargv{\carg{first color}!\carg{percentage}!\carg{second color}}.
+\end{code}
+رنگ حاصل از ترکیب \lr{\carg{percentage}\,\%} از
+\carg{first color} و \lr{(100-\carg{percentage})\,\%} از
+\carg{second color} به دست می‌آید. اگر \carg{second color} را حذف کنید پیش‌فرضش سفید است.
+\begin{example}
+\textcolor{green!100!red}{C}%
+\textcolor{green!80!red}{o}%
+\textcolor{green!60!red}{l}%
+\textcolor{green!40!red}{o}%
+\textcolor{green!20!red}{r}%
+\textcolor{green!0!red}{s} \\
+\textcolor{blue!100}{B}%
+\textcolor{blue!75}{l}%
+\textcolor{blue!50}{u}%
+\textcolor{blue!25}{e}
+\end{example}
+ترکیب رنگ‌ها چپ‌شرکت‌پذیر است، پس
+\begin{code}
+  \cargv{\carg{A}!\carg{n}!\carg{B}!\carg{m}!\carg{C}}
+\end{code}
+یعنی نخست ترکیب \carg{A} و \carg{B} را حساب کن و سپس ترکیب نتیجه و \carg{C} را. همچنین
+می‌توانید پیش از عبارت علامت منفی بگذارید تا رنگ مکمل را بگیرید.
+\begin{example}
+\color{green!20!red!60!blue}
+\LaTeX{} \\
+\color{-green!20!red!60!blue}
+\LaTeX{}
+\end{example}
+
+\subsection{مدل‌ها}
+
+هرچند ترکیب رنگ با عبارت برای مشخص‌کردن ساده رنگ مفید است، اغلب می‌خواهیم رنگی را بر
+حسب مقدارهای RGB یا HSB آن به کار ببریم. روش‌های ورودی متفاوت رنگ‌ها را می‌توان با
+آرگومان اختیاری \carg{model} مشخص کرد. توجه کنید به بزرگی و کوچکی حروف حساس است.
+
+ساده‌ترین مدل \cargv{Gray} است. یک عدد از \(0\) تا \(15\) می‌پذیرد و رنگ خاکستری با
+روشنایی داده‌شده تولید می‌کند.
+\begin{example}
+\textcolor[Gray]{0}{Zero}    \\
+\textcolor[Gray]{3}{Three}   \\
+\textcolor[Gray]{7}{Seven}   \\
+\textcolor[Gray]{11}{Eleven} \\
+\textcolor[Gray]{15}{Fifteen}
+\end{example}
+
+مقدارهای RGB را می‌توان به سه شیوه وارد کرد: مدل‌های \cargv{rgb}، \cargv{RGB} و
+\cargv{HTML}. مدل \cargv{HTML} کد رنگ شانزده‌دهی می‌پذیرد. کد می‌تواند با حروف بزرگ یا
+کوچک باشد.
+\begin{example}
+\textcolor[HTML]{e63946}{e63946}
+\textcolor[HTML]{06D6A0}{06D6A0}
+\end{example}
+مدل \cargv{rgb} سه عدد اعشاری می‌پذیرد که هر کدام بین \(0\) و \(1\) است، در حالی که مدل
+\cargv{RGB} سه عدد صحیح از \(0\) تا \(255\) می‌پذیرد.
+\begin{example}
+\textcolor[RGB]{255, 204, 102}{
+  255, 204, 102
+} \\
+\textcolor[rgb]{0.4, 0.4, 1.0}{
+  0.4, 0.4, 1.0
+}
+\end{example}
+
+اگر مدل رنگ تفریقی را ترجیح می‌دهید، هر دو \cargv{cmy} و \cargv{cmyk} در دسترس‌اند.
+اعداد اعشاری بین \(0\) و \(1\) برای مشخص‌کردن مقدار هر رنگ می‌پذیرند.
+\begin{example}
+\textcolor[cmy]{0.7, 0.4, 0.3}{
+  0.7, 0.4, 0.3
+} \\
+\textcolor[cmyk]{
+  0.7, 0.4, 0.3, 0.5
+}{
+  0.7, 0.4, 0.3, 0.5
+}
+\end{example}
+
+سه مدل برای تعریف رنگ‌ها با HSB هست: \cargv{hsb}، \cargv{Hsb} و \cargv{HSB}. دو مدل اول
+برای هر مقدار سه عدد اعشاری می‌پذیرند، با این تفاوت که \cargv{Hsb} رنگمایه (hue) را به‌صورت
+زاویه بر حسب درجه، یعنی عددی بین \(0\) و \(360\)، می‌پذیرد. مدل \cargv{hsb} آن را به‌صورت
+عددی بین \(0\) و \(1\) می‌پذیرد، در حالی که اشباع و روشنایی در هر دو مدل یکسان داده
+می‌شوند---به‌صورت عددی بین \(0\) و \(1\).
+\begin{example}
+\textcolor[hsb]{
+  0.4, 0.8, 0.75
+}{
+  0.4, 0.8, 0.75
+}\\
+\textcolor[Hsb]{
+  144, 0.8, 0.75
+}{
+  144, 0.8, 0.75
+}
+\end{example}
+مدل \cargv{HSB} هر سه را به‌صورت عدد صحیح می‌پذیرد---هر کدام بین \(0\) و \(240\).
+\begin{example}
+\textcolor[HSB]{
+  144, 200, 120
+}{
+  144, 200, 120
+}
+\end{example}
+
+اگر دربارهٔ نور مقاله می‌نویسید ممکن است مدل \cargv{wave} هم به کارتان بیاید. این مدل
+اجازه می‌دهد رنگ را با طول موجش مشخص کنید. یک عدد اعشاری می‌پذیرد که طول موج در طیف مرئی
+بر حسب نانومتر را نشان می‌دهد.
+\begin{example}
+\textcolor[wave]{452}{
+  If a light has wavelength
+  \qty{452}{\nm} it looks
+  like this.
+} \\
+\textcolor[wave]{700}{
+  Light with wavelength above
+  \qty{814}{\nm} is called
+  infrared.
+}
+\end{example}
+
+\subsection{تعریف رنگ‌های خودتان}
+
+اگر می‌خواهید از رنگی مفروض بیش از یک بار استفاده کنید، منطقی است آن را به‌صورت ماکرو
+تعریف کنید. هرچند می‌توانید از \csi{NewDocumentCommand} برای تعریفش استفاده کنید، بستهٔ
+\pai{xcolor} راه بهتری از طریق فرمان
+\begin{lscommand}
+  \csi{definecolor}[name: m, model: m, value: m].
+\end{lscommand}
+فراهم می‌کند. با استفاده از آن می‌توان رنگ تازه‌تعریف‌شده را در ترکیب رنگ‌ها و مانند آن به
+کار برد.
+\begin{example}
+\definecolor{MyRed}{wave}{712}
+\textcolor{MyRed}{MyRed is
+  the perfect colour for you!}
+\textcolor{MyRed!60}{Tints
+  are also available!}
+\end{example}
+البته احتیاط کنید، چون از بازتعریف جلوگیری نمی‌کند. اگر می‌خواهید بررسی کنید رنگی را
+بازتعریف نکرده‌اید، \csi{tracingcolors} را در مقدمه‌تان بگذارید. این هنگام بازتعریف
+هشدار تولید می‌کند.
+
+اگر می‌خواهید مطمئن شوید رنگی وجود دارد اما اگر از قبل وجود دارد بازتعریفش نکنید،
+\csi{providecolor} دقیقاً همین کار را می‌کند. فرمان \csi{colorlet} هم هست که فقط نسخه‌ای
+از رنگی مفروض می‌سازد، مشابه فرمان \csi{NewCommandCopy}.
+
+رنگ‌هایی که در مدل‌های متفاوت تعریف شده‌اند ممکن است هنگام ترکیب لازم باشد تبدیل شوند.
+این ممکن است به وضعیتی بینجامد که \mintinline{latex}|\color{a!75!b}| رنگی متفاوت با
+\mintinline{latex}|\color{b!25!a}| بدهد. هنگام ترکیب رنگ‌های خودتان این را در نظر
+داشته باشید.
+
+\subsection{صفحه‌ها و جعبه‌های رنگی}
+
+تاکنون فقط تغییر رنگ متن را بررسی کرده‌ایم. اما می‌توان رنگ پس‌زمینهٔ صفحهٔ نوشتار را هم
+تغییر داد. برای این کار از فرمان
+\begin{lscommand}
+  \csi{pagecolor}[model: o, color: m]
+\end{lscommand}
+استفاده کنید که همان آرگومان‌های فرمان \csi{color} را می‌پذیرد. اگر می‌خواهید به
+پس‌زمینهٔ شفاف پیش‌فرض برگردید می‌توانید با فرمان \csi{nopagecolor} این کار را بکنید.
+\begin{example}[standalone, paperheight=1cm]
+\usepackage{xcolor} %!hide
+\begin{document} %!hide
+\pagecolor{orange} \color{-orange}
+Small is colourful \ldots?
+\end{document} %!hide
+\end{example}
+
+اگر فقط می‌خواهید پس‌زمینهٔ بخشی از متن را، نه کل صفحه، مشخص کنید می‌توانید از فرمان‌های
+\begin{lscommand}
+  \csi{colorbox}[model: o, color: m, text: m] \\
+  \csi{fcolorbox}[model: o, color: m, model: o, color: m, text: m]
+\end{lscommand}
+استفاده کنید. اولی فقط پس‌زمینه را رنگ می‌کند، در حالی که دومی اجازهٔ کشیدن قاب هم می‌دهد
+(حرف \enquote*{f} مخفف \lr{framed} است).
+\begin{example}
+It is \colorbox{gray}{curious}
+how much a document can be
+enhanced or ruined by
+\fcolorbox{blue}{red}{
+  colours.
+}
+\end{example}
+جعبه‌ها بیشتر در \autoref{sec:boxes} بررسی شده‌اند.
+
+\section{طول‌ها و فاصله‌گذاری}
+
+\subsection{یکاهای \LaTeX{}}\index{یکاها (\TeX)}\index{ابعاد}%
+\label{sec:dimensions}
+\begingroup
+\DeclareSIUnit{\in}{in}
+\DeclareSIUnit{\pt}{pt}
+\DeclareSIUnit{\bp}{bp}
+\DeclareSIUnit{\sp}{sp}
+\DeclareSIUnit{\dd}{dd}
+\ExplSyntaxOn
+\NewDocumentCommand{\DimVal}{m}{
+  \num{\dim_to_decimal_in_sp:n {#1}}
+}
+\NewDocumentCommand{\fnum}{mm}{
+  \num[
+    number-mode=text,
+    parse-numbers=false,
+  ]{
+  \text{
+      \sfrac{
+        \num[number-mode=math,parse-numbers=true]{#1}
+      }{
+        \num[number-mode=math,parse-numbers=true]{#2}
+      }
+    }
+  }
+}
+
+\NewDocumentCommand{\fqty}{mmm}{
+  \qty[
+    number-mode=text,
+    parse-numbers=false,
+  ]{\text{
+      \sfrac{
+        \num[number-mode=math,parse-numbers=true]{#1}
+      }{
+        \num[number-mode=math,parse-numbers=true]{#2}
+      }
+    }
+  }{#3}
+}
+\ExplSyntaxOff
+
+در سراسر این جزوه فرمان‌های فراوانی را معرفی کرده‌ایم که طول را به‌عنوان یکی از پارامترهایشان
+می‌پذیرند، مانند \csi{\bs} یا \csi{fontsize}. هنگام معرفی‌شان از \lr{\unit{\cm}} و \lr{\unit{\pt}}
+که برای سانتی‌متر و پوینت‌اند استفاده کردیم، اما این‌ها تنها یکاهای موجود در \LaTeX{} نیستند.
+
+بنیادی‌ترین یکا در \LaTeX{} \lr{\unit{\sp}} است که مخفف \emph{scaled point} (پوینت
+مقیاس‌شده) است. پهنایش برابر \lr{\fqty{1}{65536}{\pt}} است، که در آن \lr{\qty{1}{\pt}} برابر
+\lr{\fnum{1}{72.27}} اینچ بین‌المللی است، که خود دقیقاً برابر \lr{\qty{25.4}{\mm}} تعریف
+می‌شود. همهٔ یکاها در \TeX{} در نهایت به‌صورت عدد صحیحی از \lr{\unit{sp}} نمایش داده
+می‌شوند. برای مقدارهای دقیق \autoref{units} را ببینید.
+\begin{table}
+  \caption{یکاهای \LaTeX{}.}\label{units}\index{یکاها}
+  \begin{latin}
+  \begin{tabular}{@{}clrrl@{}}
+    \toprule
+    Unit     & Meaning                                                                                                 & Definition            & {Value (\unit{\sp})} & Demo            \\
+    \midrule
+    \ltx|cm| & centimetre                                                                                              & \qty{0.01}{\m}        & \DimVal{1cm}         & \demowidth{1cm} \\
+    \ltx|mm| & millimetre                                                                                              & \qty{0.001}{\m}       & \DimVal{1mm}         & \demowidth{1mm} \\
+    \ltx|in| & inch                                                                                                    & \qty{25.4}{\mm}       & \DimVal{1in}         & \demowidth{1in} \\
+    \ltx|pt| & point                                                                                                   & \fqty{1}{72.27}{\in}  & \DimVal{1pt}         & \demowidth{1pt} \\
+    \ltx|sp| & scaled point                                                                                            & \fqty{1}{65536}{\pt}  & \DimVal{1sp}         & \demowidth{1sp} \\
+    \ltx|pc| & pica                                                                                                    & \qty{12}{\pt}         & \DimVal{1pc}         & \demowidth{1pc} \\
+    \ltx|dd| & didot                                                                                                   & \qty{0.376065}{\mm}   & \DimVal{1dd}         & \demowidth{1dd} \\
+    \ltx|cc| & cicero                                                                                                  & \qty{12}{\dd}         & \DimVal{1cc}         & \demowidth{1cc} \\
+    \ltx|bp| & big point                                                                                               & \fqty{1}{72}{\in}     & \DimVal{1bp}         & \demowidth{1bp} \\[6pt]
+    \ltx|em| & \multicolumn{3}{m{7cm}}{roughly width of an \enquote*{M} in the current font}                           & \demowidth{1em}                                                \\
+    \ltx|ex| & \multicolumn{3}{m{7cm}}{roughly height of an \enquote*{x} in the current font}                          & \demowidth{1ex}                                                \\
+    \ltx|mu| & \multicolumn{3}{m{7cm}}{equal to \fqty{1}{18}{em}, where \unit{em} is taken from the current math font} & \demowidth{0.05556em}                                          \\
+    \bottomrule
+  \end{tabular}
+  \end{latin}
+\end{table}
+
+سه یکای آخر جدول نسبت به قلم جاری هستند. از نظر تاریخی به نشانه‌های «M» و «x» در قلم
+مفروض مربوط بودند، اما امروزه اختیاری توسط قلم‌ها تنظیم می‌شوند. این یکاها وقتی مفیدند که
+بخواهیم طول با اندازه‌های مختلف قلم متناسب مقیاس شود. یکای \mintinline{latex}|em|
+معمولاً برای طول‌های افقی و \mintinline{latex}|ex| برای طول‌های عمودی به کار می‌رود.
+یکای \mintinline{latex}|mu| را فقط در حالت ریاضی برای فاصله‌گذاری ریاضی می‌توان به
+کار برد (\autoref{sec:math-spacing} را ببینید).
+\begin{example}
+\begin{minipage}[b]{0.5\linewidth} %!hide
+foo\\[1ex] bar
+\end{minipage}\begin{minipage}[b]{0.5\linewidth}%!hide
+
+\tiny foo\\[1ex] bar
+\end{minipage}%!hide
+\end{example}
+
+پوینت نشر رومیزی (DTP point) استاندارد \emph{de facto} پوینت در بیشتر برنامه‌ها است و برابر
+\lr{\fqty{1}{72}{\in}} تعریف می‌شود. به دلایل تاریخی پوینت‌های پیش‌فرض \TeX{} کمی کوچک‌ترند
+و پوینت‌های DTP «بیگ‌پوینت» (big point) نام دارند. هرچند در شرایط عادی این نباید محسوس
+باشد، اگر مقدار پوینت دقیقی از شما خواسته شد به یاد داشته باشید از
+\mintinline{latex}|bp| استفاده کنید.
+\begin{example}
+\fontsize{12pt}{15pt}\selectfont
+Text in 12 \TeX{} points.
+
+\fontsize{12bp}{15bp}\selectfont
+Text in 12 DTP points.
+\end{example}
+\endgroup
+
+\subsection{فاصلهٔ افقی}\label{sec:hspace}
+
+\LaTeX{} فاصله‌های میان واژه‌ها و جمله‌ها را خودکار تعیین می‌کند. با این حال، مشابه
+فرمان‌های شرح‌داده‌شده در \autoref{sec:math_spacing}، راه‌هایی برای اثرگذاری بر فاصله‌ها در
+متن عادی هم هست. برای مثال برای افزودن فاصلهٔ افقی می‌توانید از این استفاده کنید:\index{فاصله!افقی}
+\begin{lscommand}
+  \csi{hspace}[length: m]
+\end{lscommand}
+آرگومان \carg{length} را می‌توان با یکاهای شرح‌داده‌شده در بخش قبل به شیوهٔ معمول مشخص
+کرد. می‌توانید اعداد اعشاری و حتی منفی هم به‌عنوان مقدار به کار ببرید.
+\begin{example}
+This\hspace{1.5cm}is a space
+of \qty{1.5}{\cm}. A bit too
+cramped\hspace{-5pt}here.
+\end{example}
+فاصله‌ای که به این شیوه افزوده می‌شود اگر در انتهای خط قرار بگیرد، مشابه فاصلهٔ میان واژه‌ها،
+ناپدید می‌شود. اگر می‌خواهید فاصلهٔ اضافه حفظ شود، از نسخهٔ ستاره‌دار فرمان استفاده کنید.
+\begin{example}
+The gap here is\hspace{1cm}%
+\linebreak missing.
+
+Here the gap is\hspace*{1cm}%
+\linebreak not missing.
+\end{example}
+
+تاکنون همهٔ طول‌هایی که دیده‌ایم \emph{سخت}\index{طول سخت}\index{طول!سخت} بوده‌اند، یعنی طول
+دقیقاً همان است که مشخص شده. اما احتمالاً متوجه شده‌اید فاصله‌های میان واژه‌ها سخت نیستند---
+می‌توانند کشیده و فشرده شوند تا \TeX{} بتواند حاشیهٔ راست را یکسان کند. طول‌هایی که
+می‌توانند چنین کنند طول‌های \emph{لاستیکی} (rubber)\index{طول لاستیکی}\index{طول!لاستیکی}
+نام دارند.
+
+چنین طول‌هایی را می‌توان با نحو ویژهٔ \ltx{plus} و \ltx{minus} مشخص کرد. برای مثال برای
+اینکه مشخص کنید فاصله‌ای در صورت نیاز می‌تواند کشیده شود، می‌توانید \ltx{plus} را به همراه
+بیشینهٔ کشش مجاز بنویسید.
+\begin{example}
+This small\hspace{1em plus 2cm}%
+space may grow if a need arises.
+
+Here\hspace{1em plus 2cm}the
+need\linebreak very much arises.
+\end{example}
+فاصلهٔ اضافی حتی می‌تواند فراتر از بیشینهٔ مشخص‌شده برود، اما در چنین مواردی \LaTeX{}
+هشداری چاپ می‌کند.
+
+فشردگی را هم می‌توان به شیوه‌ای مشابه با نحو \ltx{minus} مشخص کرد.
+\begin{example}
+This\hspace{1em minus 2em}%
+space may disappear if it gets
+too crampy.
+\end{example}
+
+وقتی چند فاصلهٔ لاستیکی در متن هست، \TeX{} مقدار «کشش» را متناسب با بیشینهٔ مشخص‌شده
+حساب می‌کند. بنابراین اگر \TeX{} به \lr{\qty{2}{\cm}} فاصلهٔ سفید اضافه نیاز داشته باشد و
+یک طول \ltx{plus 1cm} و دیگری \ltx{plus 3cm} داشته باشد، نتیجه این می‌شود که اولی به
+اندازهٔ \lr{\(\left(\frac{1}{1+3}\right) \times \qty{2}{\cm}\)} و دومی به اندازهٔ
+\lr{\(\left(\frac{3}{1+3}\right) \times \qty{2}{\cm}\)} بزرگ می‌شود.
+\begin{example}
+This\hspace{0pt plus 3cm}is
+stretched\hspace{0pt plus 1cm}%
+three\linebreak times as much.
+\end{example}
+
+با این اطلاعات می‌توانید با تنظیم کشش مجاز روی عددی بزرگ از فاصله‌ها برای وسط‌چین‌کردن
+خودکار متن در صفحه استفاده کنید.
+\begin{example}
+\hspace*{0pt plus 100cm}Hello
+\hspace*{0pt plus 100cm}
+\linebreak
+\end{example}
+با این حال این رویکرد با فاصله‌گذاری درون عبارت وسط‌چین‌شده تداخل می‌کند، چون فاصله‌ها
+همچنان متناسب توزیع می‌شوند. اگر کشش مجاز را روی عدد بزرگ‌تری بگذارید اثر کمتر می‌شود اما
+باز هم هست. برای چنین شرایطی \TeX{} در واقع مفهوم فاصلهٔ بی‌نهایت کشش‌پذیر را پشتیبانی
+می‌کند---با استفاده از یکای ویژهٔ \cargv{fill}، که فقط به‌عنوان مقدار کشش و فشردگی مجاز
+است، می‌توانیم مطمئن شویم همهٔ طول‌های لاستیکی دیگر کشیده نمی‌شوند.\footnote{\TeX{} در واقع
+  سه مرتبهٔ بی‌نهایت را می‌شناسد: \cargv{fil}، \cargv{fill} و \cargv{filll}، اما به‌عنوان
+  نویسندهٔ نوشتار باید فقط از دومی استفاده کنید. بی‌نهایت مرتبهٔ اول---\cargv{fil}---توسط
+  برخی بخش‌های درونی \LaTeX{} مانند \cs{\bs} یا \cs{newpage} به کار می‌رود. مرتبهٔ سوم را
+  می‌توان در شرایط بسیار نادری که لازم است از کشیده‌شدن بی‌نهایت مرتبهٔ دوم جلوگیری شود
+  به کار برد.}
+\begin{example}
+\hspace*{0pt plus 1fill}%
+No\hspace{0pt plus 100cm}
+stretching allowed.%
+\hspace*{0pt plus 1fill}%
+\linebreak
+\end{example}
+
+چون مقدار \cargv{fill} اغلب همراه فاصلهٔ با پهنای صفر به کار می‌رود، \LaTeX{} ماکرویی
+تعریف می‌کند که واردکردنش را ساده می‌کند---فرمان
+\begin{lscommand}
+  \csi{stretch}[n: m]
+\end{lscommand}
+\begin{example}
+\hspace*{\stretch{1}}
+is equivalent to
+\hspace*{0pt plus 1fill}
+\linebreak
+\end{example}
+آرگومان \carg{n} ضریبی است که \cargv{fill} در آن ضرب می‌شود. به یاد داشته باشید فاصله‌ها
+متناسب توزیع می‌شوند و وقتی بی‌نهایت‌ها در کارند هم همین‌طور است.
+\begin{example}
+x\hspace{\stretch{1}}%
+x\hspace{\stretch{3}}x
+\end{example}
+
+با این حال متداول‌ترین مقدار \ltx|\hspace{0pt plus 1fill}| است و به همین دلیل \LaTeX{}
+فرمان \csi{hfill} را که با آن معادل است تعریف کرده است. اغلب وقتی می‌خواهید باقی خط را
+به راست بچسبانید استفاده می‌شود.
+\begin{example}
+Peter Pan\hfill Neverland
+
+Dear Wendy, \ldots
+\end{example}
+
+\subsection{فاصلهٔ عمودی}
+
+پیش‌تر دیده‌اید که فاصلهٔ عمودی میان خط‌ها را می‌توان با فرمان \csi{\bs} درج کرد. اما این
+برای فاصله‌گذاری میان پاراگراف‌ها مناسب نیست---دلیلش آن است که همیشه خط جدیدی شروع
+می‌کند، پس اگر در انتهای پاراگراف به کار رود به یک خط خالی می‌انجامد.
+\begin{example}
+Paragraph.\\
+
+There's an empty line above.
+\end{example}
+\LaTeX{} فرمان اختصاصی برای تنظیم فاصلهٔ میان پاراگراف‌ها دارد،
+\begin{lscommand}
+  \csi{vspace}[length: m]
+\end{lscommand}
+این فرمان مشابه فرمان \cs{hspace} کار می‌کند، اما وقتی درون یک خط به کار رود فاصله را فقط
+پس از پایان خط تولید می‌کند.
+\begin{example}
+Some\vspace{1em} text that
+spans multiple lines.
+\end{example}
+چون هنگام کاربرد خط خالی تولید نمی‌کند، برای درج فاصله میان پاراگراف‌ها عالی است. مشابه
+فرمان \cs{hspace}، فاصله اگر به انتهای صفحه برسد دور ریخته می‌شود---اگر این مطلوب نیست از
+نسخهٔ ستاره‌دار استفاده کنید.
+
+طول‌های لاستیکی، \csi{stretch} و \csi{vfill}، برای فاصلهٔ عمودی هم کار می‌کنند. با این
+حال، چون فاصله‌گذاری عمودی دستی بسیار متداول‌تر از فاصله‌گذاری افقی دستی است، \LaTeX{}
+سه فرمان معنایی هم برای درجشان تعریف کرده است:
+\begin{lscommand}
+  \csi{bigskip} \\
+  \csi{medskip} \\
+  \csi{smallskip}
+\end{lscommand}
+اندازهٔ دقیق این پرش‌ها به کلاس به‌کاررفته بستگی دارد. می‌توانید با افزودن
+«amount» به نامشان به آن‌ها به‌عنوان طول دسترسی پیدا کنید، برای مثال
+\csi{medskipamount}. این‌ها هنگام ساختن محیط‌های خودتان یا برای نشان‌دادن گسست فکری میان
+پاراگراف‌ها مفیدند.\index{فاصلهٔ عمودی}
+
+فرمان \csi{addvspace} هم هست که مشابه فرمان \cs{vspace} کار می‌کند، اما وقتی چند چنین
+فرمانی پشت سر هم وارد شود، فقط آنکه بزرگ‌ترین طول را دارد به کار می‌رود. توجه کنید اگر
+میان پاراگراف‌ها به کار نرود به خطا می‌انجامد.
+\begin{example}
+Hello.
+
+\addvspace{1pt}
+\addvspace{1em}
+\addvspace{1cm}
+There is \qty{1}{\cm} space
+above me.
+\end{example}
+این فرمان وقتی مفید است که می‌خواهید مطمئن شوید فاصلهٔ عمودی هست اما از واردکردن تصادفی
+چندتای آن پرهیز کنید.
+
+\subsection{متغیرهای طول}
+
+مانند بسیاری چیزها در \LaTeX{}، طول‌ها را می‌توان درون فرمان‌ها ذخیره کرد تا دوباره به کار
+روند.
+\begin{example}
+\NewDocumentCommand{%
+  \mylength}{}{2em}
+foo\hspace{\mylength}bar
+\end{example}
+اما \LaTeX{} متغیرهای طول اختصاصی دارد که برای این منظور بسیار مناسب‌ترند. این‌ها با
+\begin{lscommand}
+  \csi{newlength}[variable: M]
+\end{lscommand}
+ساخته و با
+\begin{lscommand}
+  \csi{setlength}[variable: M, length: m]
+\end{lscommand}
+مقداردهی می‌شوند. مهم است توجه کنید \csi{newlength} طول را سراسری اعلام می‌کند، اما
+\csi{setlength} فقط روی گروه جاری اثر می‌گذارد. اگر متغیر طولی را اعلام کنید و مقدار
+ندهید، مقدار پیش‌فرضش صفر است.
+
+برخلاف رویکرد فرمان، متغیرهای طول به‌صورت عدد ذخیره می‌شوند نه متن. این به شما اجازه
+می‌دهد عمل‌های حسابی ساده انجام دهید، برای مثال با قراردادن عددی پیش از آن‌ها مقیاسشان
+کنید.
+\begin{example}
+\newlength{\mylength}
+\setlength{\mylength}{2em}
+foo\hspace{0.5\mylength}bar%
+\hspace{2\mylength}baz
+\end{example}
+برای افزایش متغیر طول موجود می‌توانید از \csi{addtolength} استفاده کنید.
+\begin{example}
+\setlength{\mylength}{2em} %!hide
+foo\hspace{\mylength}bar\\
+\addtolength{\mylength}{2em}
+foo\hspace{\mylength}bar
+\end{example}
+
+چون متغیرهای طول به‌صورت ماکروهای متنی ذخیره نمی‌شوند بلکه به‌صورت اعداد درونی \TeX{}
+هستند، تلاش برای حروف‌چینی‌شان در نوشتار به خطا می‌انجامد. برای برگرداندنشان به نمایش
+متنی از فرمان \csi{the} استفاده کنید. توجه کنید مقدارشان همیشه با پوینت به‌عنوان یکا چاپ
+می‌شود.
+\begin{chktexignore}
+\begin{example}
+\setlength{\mylength}{1cm}
+\the\mylength
+\end{example}
+\end{chktexignore}
+
+طول‌ها را می‌توان به‌صورت پویا از محتوا هم تعیین کرد. فرمان‌های زیر به شما اجازه می‌دهند
+عرض، ارتفاع و عمق متن \LaTeX{} را تعیین کنید و آن را به متغیر طول نسبت دهید.
+\begin{lscommand}
+  \csi{settoheight}[variable: M, element: m]\\
+  \csi{settodepth}[variable: M, element: m] \\
+  \csi{settowidth}[variable: M, element: m]
+\end{lscommand}
+ارتفاع عنصر با درنظرگرفتن بخشی از عنصر که بالای خط پایه می‌رود محاسبه می‌شود، در حالی که
+عمق بخشی را که زیر خط پایه می‌رود در نظر می‌گیرد.
+\begin{example}[vertical_mode, examplewidth=0.85\linewidth]
+\newlength{\myheight} \settoheight{\myheight}{Major}
+\newlength{\mydepth} \settodepth{\mydepth}{Major}
+\newlength{\mywidth} \settowidth{\mywidth}{Major}
+The word Major has width of \the\mywidth, height of
+\the\myheight{} and depth of \the\mydepth.
+\end{example}
+
+این فرمان‌ها به‌ویژه هنگام ساختن محیط‌های خودتان که به ترازبندی یا فاصله‌گذاری پیچیده نیاز
+دارند مفیدند. نمونهٔ استفاده از آن‌ها در \autoref{lst:fun_with_lengths} آمده است.
+
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.85\linewidth]
+\newlength{\vardescindent}
+\NewDocumentEnvironment{vardesc}{m}{%
+  \settowidth{\vardescindent}{#1:\ }%
+  \RenewDocumentCommand{\item}{so}{%
+    \IfBooleanTF{##1}{#1: }{\\\hspace*{\vardescindent}}%
+    \IfValueT{##2}{##2 ---}%
+  }%
+  \ignorespaces
+}{}
+
+\[  a^2+b^2=c^2 \]
+\begin{vardesc}{Where}
+  \item*[\(a\), \(b\)] are adjacent to the right angle
+    of a right-angled triangle.
+  \item[\(c\)] is the hypotenuse of the triangle and
+    feels lonely.
+  \item[\(d\)] finally does not show up here at all.
+    Isn't that puzzling?
+\end{vardesc}
+\end{example}
+  \caption{مثالی از استفادهٔ \cs{settowidth} برای هم‌تراز کردن همهٔ تعریف‌ها با عبارتی که
+    پیش از آن‌ها آمده است.}\label{lst:fun_with_lengths}
+\end{listing}
+
+چنان‌که خواهید دید \LaTeX{} متغیرهای طول را برای چیزهای فراوانی به کار می‌برد. هنگام
+حروف‌چینی نوشتار می‌توانید هنگام تعیین طول‌ها از برخی از آن‌ها برای نسبی‌کردنشان استفاده
+کنید. برای مثال طول \csi{linewidth} طول خط جاری را نگه می‌دارد. هنگام درج تصویر می‌توانید
+از آن استفاده کنید تا تصویر صفحه را پر کند یا نصف فضای موجود را بگیرد.
+\begin{example}
+\includegraphics[
+  width=0.5\linewidth,
+]{example-image}
+\end{example}
+
+\section{طرح‌بندی نوشتار}
+
+\subsection{گزینه‌های کلاس نوشتار}\label{sec:documentclassoptions}
+
+ساده‌ترین راه اثرگذاری بر طرح‌بندی نوشتار دادن گزینه‌ها به فرمان
+\begin{lscommand}
+  \csi{documentclass}[options: o, class: m]
+\end{lscommand}
+در آغاز پرونده است. کلاس‌های موجود پیش‌تر در \autoref{documentclasses} در
+\autopageref{documentclasses} شرح داده شده‌اند. \carg{options} باید با ویرگول جدا شوند.
+متداول‌ترین گزینه‌های کلاس‌های استاندارد نوشتار در \autoref{options} آمده‌اند.
+
+\begin{table}
+  \RenewDocumentCommand{\arraystretch}{}{1.2}
+  \caption{گزینه‌های کلاس نوشتار.}\label{options}
+  \begin{tabular}{@{}>{\RaggedLeft}p{3cm}p{9cm}@{}}
+    \toprule
+    گزینه‌ها                                  & توضیح                   \\
+    \midrule
+    \lr{\cargv{10pt}}, \lr{\cargv{11pt}}, \lr{\cargv{12pt}} & اندازهٔ قلم اصلی نوشتار را
+    تعیین می‌کند. اگر گزینه‌ای مشخص نشود، \lr{\cargv{10pt}} فرض می‌شود.\index{اندازهٔ قلم نوشتار}\index{اندازهٔ قلم پایه}                                                               \\
+    \lr{\cargv{a4paper}}, \lr{\cargv{letterpaper}}     & اندازهٔ کاغذ را تعریف می‌کند.
+    اندازهٔ پیش‌فرض را می‌توان هنگام نصب \LaTeX{} پیکربندی کرد. افزون بر این‌ها،
+    \lr{\cargv{a5paper}}، \lr{\cargv{b5paper}}، \lr{\cargv{executivepaper}} و
+    \lr{\cargv{legalpaper}} را هم می‌توان مشخص کرد. توجه کنید فقط طرح‌بندی
+    حاشیه‌ها را تحت تأثیر قرار می‌دهد، نه اندازهٔ کاغذ \lr{PDF} را؛ برای جزئیات
+    بیشتر \autoref{sec:page_layout} را ببینید.\index{کاغذ حقوقی}\index{اندازهٔ کاغذ}\index{کاغذ A4}\index{کاغذ letter}\index{کاغذ A5}\index{کاغذ B5}\index{کاغذ executive}                                            \\
+    \lr{\cargv{fleqn}}                            & فرمول‌های نمایشی را به‌جای وسط‌چین،
+    چپ‌چین حروف‌چینی می‌کند.                      \\
+    \lr{\cargv{leqno}}                            & شماره‌گذاری فرمول‌ها را
+    به‌جای سمت راست در سمت چپ قرار می‌دهد.    \\
+    \lr{\cargv{titlepage}}, \lr{\cargv{notitlepage}}   & مشخص می‌کند آیا پس از
+    \wi{عنوان نوشتار} باید صفحهٔ جدیدی آغاز شود یا نه. کلاس \cli{article} به‌طور
+    پیش‌فرض صفحهٔ جدید آغاز نمی‌کند، در حالی که کلاس‌های \cli{report} و \cli{book} می‌کنند.\index{عنوان}  \\
+    \lr{\cargv{onecolumn}}, \lr{\cargv{twocolumn}}     & به \LaTeX{} می‌گوید نوشتار را
+    در \wi{یک ستون} یا \wi{دو ستون} حروف‌چینی کند. \\
+    \lr{\cargv{twoside, oneside}}                 & مشخص می‌کند خروجی دورو یا یک‌رو
+    تولید شود. کلاس‌های \cli{article} و \cli{report} به‌طور پیش‌فرض \wi{یک‌رو}اند، در حالی که
+    کلاس \cli{book} \wi{دورو} است. توجه کنید این گزینه فقط به سبک نوشتار مربوط است.
+    \lr{\cargv{twoside}} به چاپگر \emph{نمی‌گوید} چاپ دورو بگیرد.           \\
+    \lr{\cargv{landscape}}                        & طرح‌بندی نوشتار را برای چاپ افقی
+    تغییر می‌دهد.                       \\
+    \lr{\cargv{openright, openany}}               & باعث می‌شود فصل‌ها فقط در صفحه‌های
+    راست یا در صفحهٔ بعدی موجود آغاز شوند. با کلاس \cli{article} کار نمی‌کند، چون فصل
+    نمی‌شناسد. کلاس \cli{report} به‌طور پیش‌فرض فصل‌ها را در صفحهٔ بعدی موجود آغاز
+    می‌کند، در حالی که کلاس \cli{book} آن‌ها را در صفحه‌های راست آغاز می‌کند.                                                            \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+برای مثال، اگر پروندهٔ ورودی یک نوشتار \LaTeX{} با خط
+\begin{code}
+\csi{documentclass}[{11pt, twoside, a4paper}: vo, article: vm]
+\end{code}
+آغاز شود، به \LaTeX{} می‌گوید نوشتار را به‌صورت مقاله با اندازهٔ قلم پایهٔ یازده پوینت
+حروف‌چینی کند و طرحی مناسب برای چاپ دورو\footnote{توجه کنید این فقط ظاهر نوشتار را برای
+  چاپ دورو مناسب می‌کند---همچنان باید دستورهای مناسب را به چاپگر بدهید تا دورو چاپ کند.}
+روی کاغذ A4 تولید کند.
+
+اگر ظاهر کلاس‌های استاندارد \LaTeX{} را دوست ندارید، ساده‌ترین راه تغییر آن استفاده از
+جایگزین‌هاست. برای مثال بستهٔ \pai*{koma-script} جایگزین‌هایی فراهم می‌کند که نوشتارهایی با
+در نظر داشتن سنت‌های حروف‌نگاری اروپایی تولید می‌کنند. بستهٔ محبوب دیگر \pai*{memoir} است که
+کلاس \cli{memoir} تکی با گزینه‌های سفارشی‌سازی گسترده فراهم می‌کند. در
+\href{https://www.ctan.org/}{CTAN} کلاس‌های تخصصی‌تر فراوان دیگری می‌توانید بیابید که اجازه
+می‌دهند نوشتارهایی مطابق دستور دانشگاه‌ها یا سنت‌های حروف‌نگاری مختلف تولید کنید.
+
+\subsection{سبک‌های صفحه}
+
+\LaTeX{} سه ترکیب \wi{سرصفحه}\slash\wi{پاصفحه} از پیش تعریف‌شده را که \wi{سبک صفحه}
+نامیده می‌شوند پشتیبانی می‌کند. پارامتر \carg{style} فرمان\index{page style!plain@\texttt{plain}}\index{plain@\texttt{plain}}\index{page
+  style!headings@\texttt{headings}}\index{headings@\texttt{headings}}\index{page
+  style!empty@\texttt{empty}}\index{empty@\texttt{empty}}
+\begin{lscommand}
+  \csi{pagestyle}[style: m]
+\end{lscommand}
+تعیین می‌کند کدام‌یک به کار رود. \autoref{pagestyle} سبک‌های صفحهٔ از پیش تعریف‌شده را
+فهرست می‌کند.
+
+\begin{table}
+  \caption{سبک‌های صفحهٔ از پیش تعریف‌شدهٔ \LaTeX{}.}\label{pagestyle}
+  \begin{tabular}{lp{8cm}}
+    \toprule
+    سبک              & توضیح                                      \\
+    \midrule
+    \lr{\cargv{plain}}      & شمارهٔ صفحه‌ها را در پایین صفحه، در وسط پاصفحه، چاپ می‌کند.
+    این سبک پیش‌فرض صفحه است.                                                                \\
+    \lr{\cargv{headings}}   & عنوان فصل جاری و شمارهٔ صفحه را در سرصفحهٔ هر صفحه چاپ
+    می‌کند و پاصفحه خالی می‌ماند. (این سبکی است که در این نوشتار به کار رفته است.)            \\
+    \lr{\cargv{empty}}      & هم سرصفحه و هم پاصفحه را خالی می‌کند.                                                          \\
+    \lr{\cargv{myheadings}} & مشابه سبک \lr{\cargv{headings}} است اما سرصفحه و پاصفحه را
+    خالی می‌گذارد تا نویسنده تعریفشان کند. شرح چگونگی این کار در
+    \autoref{sec:fancy} آمده است.                                                  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+می‌توان سبک صفحهٔ جاری را با فرمان
+\begin{lscommand}
+  \csi{thispagestyle}[style: m]
+\end{lscommand}
+تغییر داد.
+
+می‌توانید سبک شمارهٔ صفحه‌های نمایش‌یافته را هم کنترل کنید. برای تغییر آن از فرمان
+\begin{lscommand}
+  \csi{pagenumbering}[style: m]
+\end{lscommand}
+استفاده کنید، که \carg{style} یکی از سبک‌های ارائه‌شده در \autoref{tb:numberings} است.
+
+\begin{table}
+  \caption{آرگومان‌های ممکن فرمان \csi{pagenumbering}.}\label{tb:numberings}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    سبک          & توضیح                                   \\
+    \midrule
+    \lr{\cargv{arabic}} & اعداد عربی (\lr{1, 2, 3, \ldots})             \\
+    \lr{\cargv{roman}}  & اعداد رومی کوچک (\lr{i, ii, iii, \ldots}) \\
+    \lr{\cargv{Roman}}  & اعداد رومی بزرگ (\lr{I, II, III, \ldots}) \\
+    \lr{\cargv{alph}}   & حروف لاتین کوچک (\lr{a, b, c, \ldots})     \\
+    \lr{\cargv{Alph}}   & حروف لاتین بزرگ (\lr{A, B, C, \ldots})     \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+اگر کنترل بیشتری بر ظاهر سرصفحه‌ها و پاصفحه‌هایتان می‌خواهید به \autoref{sec:fancy} در
+\autopageref{sec:fancy} مراجعه کنید.
+
+\subsection{فاصلهٔ خطوط}\index{فاصلهٔ خطوط}
+
+هنگام استفاده از قلم‌های سفارشی ممکن است ببینید فاصلهٔ پیش‌فرض خطوط به سلیقه‌تان نمی‌خورد.
+می‌توانید آن را با فرمان‌های \csi{fontsize} بازتعریف کنید، اما با استفاده از فرمان‌های
+تغییر اندازه‌ای که در \autoref{sizes} شرح داده شد بازنویسی می‌شود.
+
+برای آسان‌کردن چنین تنظیم‌هایی \LaTeX{} فرمان
+\begin{lscommand}
+  \csi{linespread}[factor: m]
+\end{lscommand}
+را تعریف می‌کند. پس از استفاده، هر پرش خط در \carg{factor} ضرب می‌شود. توجه کنید خارج از
+مقدمه باید پس از آن \csi{selectfont} بیاید تا تغییرها دیده شوند.
+\begin{example}
+\linespread{0.9}\selectfont
+If you want to save paper, set
+the linespread to a value
+below 1 to sacrifice a bit of
+space between lines.
+
+\linespread{1.1}\selectfont
+On the other hand, if your
+assignment is short a few
+pages, setting it to a value
+above 1 might just save you
+some typing.
+\end{example}
+
+با استفاده از فرمان \csi{linespread} می‌توان اثر فاصلهٔ خطوط «یک‌ونیم» یا «دوبرابر» را هم
+ساخت. به یاد داشته باشید فاصلهٔ پیش‌فرض خطوط حدود \lr{\qty{1.2}{em}} است. بنابراین اگر
+می‌خواهید نوشتار فاصلهٔ خطوط دوبرابر داشته باشد باید \carg{factor} را روی
+\lr{\(\sfrac{2}{1.2} \approx 1.667\)} بگذارید.
+
+توجه کنید تنظیم \csi{linespread} فاصلهٔ خطوط را \emph{در همه جا}---از جمله پانوشت‌ها،
+فهرست مطالب و شناورها---تغییر می‌دهد. این همیشه مطلوب نیست، پس رویکرد دیگر تنظیم طول
+\csi{baselineskip} است. این فقط فاصلهٔ خطوط متن اصلی نوشتار را تحت تأثیر قرار می‌دهد.
+مشابه فرمان‌های تغییر اندازه، کل پاراگراف را تحت تأثیر قرار می‌دهد.
+\begin{example}
+{\setlength{\baselineskip}{%
+  1.5\baselineskip}
+This paragraph is typeset with
+the baseline skip set to 1.5 of
+what it was before. Note the
+par command at the end of the
+paragraph.\par}
+
+Here the line spacing returns
+to normal, because line skip
+changes are local to a group.
+\end{example}
+
+رویکرد دیگر استفاده از بسته‌ای اختصاصی مانند \pai*{setspace} است که \csi{doublespacing} و
+فرمان‌های مشابه را تعریف می‌کند. توجه کنید در حالت کلی باید از فاصلهٔ خطوط بیش از حد پرهیز
+کنید، مگر اینکه ظاهر نوشتاری قدیمی را شبیه‌سازی می‌کنید.
+
+\subsection{قالب‌بندی پاراگراف}\label{parsp}
+
+در \LaTeX{} دو طول بر چیدمان پاراگراف اثر می‌گذارند: \csi{parindent} تعیین می‌کند
+پاراگراف چقدر تو‌رفتگی داشته باشد، در حالی که \csi{parskip} مقدار فاصله‌ای است که میان
+پاراگراف‌ها درج می‌شود.
+\begin{example}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{%
+  \medskipamount}
+
+On the web it is common to
+separate paragraphs by some
+space instead of indenting.
+
+Like this.
+\end{example}
+مراقب باشید این طول‌ها فهرست مطالب را هم تحت تأثیر قرار می‌دهند---خطوطش گشادتر فاصله‌گذاری
+می‌شوند. برای پرهیز از این، شاید بخواهید این دو فرمان را پس از فرمان \cs{tableofcontents}
+بگذارید یا اصلاً به کار نبرید، چون متوجه می‌شوید بیشتر کتاب‌های حرفه‌ای برای جداکردن
+پاراگراف‌ها از تورفتگی استفاده می‌کنند نه فاصله.
+
+اگر می‌خواهید پاراگرافی را که تورفتگی ندارد تو‌رفته کنید، از \csi{indent} در آغاز پاراگراف
+استفاده کنید. بدیهی است این فقط وقتی اثر دارد که \csi{parindent} صفر نباشد. در اروپای
+قاره‌ای گاهی لازم است هر پاراگراف، حتی بعد از بخش‌ها، تورفتگی داشته باشد. برای پرهیز از
+استفادهٔ همه‌جایی از فرمان \csi{indent}، کافی است بستهٔ \pai*{indentfirst} را در مقدمه‌تان
+بیاورید.
+\begin{example}[standalone, paperheight=2.5cm, paperwidth=0.5\linewidth]
+\usepackage{indentfirst}
+% ...
+
+\begin{document} %!hide
+\section{Title}
+
+The first paragraph is now
+indented.
+\end{document} %!hide
+\end{example}
+
+برای ساختن پاراگراف بدون تورفتگی، \csi{noindent} را به‌عنوان اولین فرمان پاراگراف به کار
+ببرید. این وقتی که نوشتار را با متن بدنه شروع می‌کنید و نه با فرمان بخش‌بندی ممکن است به
+کارتان بیاید.
+
+\subsection{طرح‌بندی صفحه}\label{sec:page_layout}
+\begingroup
+\LshortExampleSetup{
+  standalone,
+  template=empty,
+  paperwidth=6cm,
+}
+چنان‌که دیده‌اید، \LaTeX{} اجازه می‌دهد \wi{اندازهٔ کاغذ} را از طریق گزینه‌ها در فرمان
+\cs{documentclass} مشخص کنید. سپس به‌طور خودکار \wi{حاشیه}‌های متن مناسب را انتخاب می‌کند،
+اما گاهی ممکن است از مقدارهای از پیش تعریف‌شده راضی نباشید. طبیعتاً می‌توانید آن‌ها را به
+دلخواه سفارشی کنید. اما پیش از آنکه حاشیه‌ها را تا جای ممکن باریک کنید تا متن را در آن
+فشرده کنید، چند ثانیه فکر کنید. مثل بیشتر چیزها در \LaTeX{}، دلایل خوبی برای چنین بودن
+طرح‌بندی صفحه هست.
+
+مسلماً در مقایسه با صفحهٔ آمادهٔ ویرایشگر WYSIWYG محبوب شما، حاشیه‌ها بسیار پهن به نظر
+می‌رسند. اما به کتاب چاپی حرفه‌ای محبوبتان نگاه کنید و تعداد نویسه‌های یک خط متن استاندارد
+را بشمارید. خواهید دید بیشتر خطوط بین ۴۵ تا ۸۰ نویسه دارند. حالا همین کار را روی صفحهٔ
+\LaTeX{}تان انجام دهید. خواهید دید همان رابطه برقرار است. مطالعات تجربی نشان می‌دهد میانگین
+حدود ۶۶ نویسه در هر خط بهترین تجربهٔ خواندن را برای خوانندگان می‌آفریند. اگر می‌خواهید هنگام
+چاپ نوشتارتان فضا صرفه‌جویی کنید گزینهٔ \cargv{twocolumn} یا اندازه‌های کاغذ کوچک‌تر را در
+نظر بگیرید.
+
+با این هشدار، اجازه دهید به معرفی درست بستهٔ \pai*{geometry} بپردازیم که به شما اجازه
+می‌دهد ابعاد صفحهٔ نوشتارتان را به‌آسانی سفارشی کنید. شایان ذکر است صرفاً درج این بسته در
+مقدمه حاشیه‌ها را به‌طور قابل‌توجهی باریک می‌کند (همان چیزی که از آن هشدار دادیم)، پس فقط
+اگر قصد دارید حاشیه‌ها را دستی تنظیم کنید یا گزینهٔ \cargv{pass} را که بیشتر عملکردهای
+بسته را غیرفعال می‌کند اما تنظیم اندازهٔ کاغذ را حفظ می‌کند به کار ببرید، از بسته استفاده
+کنید.
+
+چنان‌که در \autoref{options} ذکر کردیم، صرفاً تنظیم گزینهٔ \cargv{a5paper} (یا مشابه) فقط
+حاشیه‌های نوشتار را تنظیم می‌کند بدون اینکه ابعاد کاغذ را تغییر دهد. ساده‌ترین راه اصلاح
+این افزودن بستهٔ \pai{geometry} به مقدمه است. این بسته گزینهٔ اندازهٔ صفحه را می‌خواند و
+بر اساس آن تنظیم می‌کند. خود بسته اندازه‌های صفحهٔ بسیار بیشتری هم پشتیبانی می‌کند، مانند
+\cargv{a0paper} یا \cargv{a6paper}.
+\begin{example}
+\documentclass{article}
+
+\usepackage[
+  a6paper,
+  landscape,
+]{geometry}
+
+\begin{document}
+This document is typeset on
+A6 paper in landscape mode.
+\end{document}
+\end{example}
+
+اگر ابعاد از پیش تعریف‌شده کافی نیستند همیشه می‌توانید با کلیدهای \cargv{paperheight} و
+\cargv{paperwidth} مستقیماً تنظیمشان کنید.
+\begin{example}
+\documentclass{article} %!hide
+\usepackage[
+  paperwidth=6cm,
+  paperheight=3cm
+]{geometry}
+% ...
+
+\begin{document} %!hide
+This page has dimensions of
+6 by 3 centimetres.
+\end{document} %!hide
+\end{example}
+
+چنان‌که اشاره کردیم، بسته قادر به تنظیم حاشیه‌ها هم هست. ساده‌ترین راه برای این کار
+استفاده از گزینه‌های \cargv{left}، \cargv{right}، \cargv{top} و \cargv{bottom} است که هر
+کدام اندازهٔ حاشیهٔ متناظر را تعیین می‌کند.
+\begin{example}[paperheight=4cm]
+\documentclass{article} %!hide
+\usepackage[
+  paperheight=\height, %!hide
+  paperwidth=\width, %!hide
+  top=0.5cm,
+  bottom=1cm,
+  left=1.5cm,
+  right=2cm,
+]{geometry}
+% ...
+%!hidebegin
+\usepackage{blindtext}
+\sloppy
+\begin{document}
+\blindtext
+\end{document}
+\end{example}
+توجه کنید به‌طور پیش‌فرض سرصفحه و پاصفحه بخشی از بدنهٔ صفحه به حساب نمی‌آیند، پس اگر
+حاشیه‌ها بیش از حد باریک باشند (مانند مثال بالا) ممکن است در صفحه جا نشوند. اگر می‌خواهید
+هنگام درنظرگرفتن حاشیه‌ها آن‌ها را هم در نظر بگیرید از گزینه‌های \cargv{includefoot} و/یا
+\cargv{includehead} استفاده کنید.
+
+یکی از ویژگی‌های بسیار مهم بستهٔ \pai{geometry} توانایی محاسبهٔ اندازهٔ درست حاشیه‌ها بر
+پایهٔ معیارهای دیگر است. برای مثال می‌توانیم اعلام کنیم می‌خواهیم متن عرض مفروضی داشته
+باشد، با گزینهٔ \cargv{textwidth}، و هر صفحه تعداد مفروضی خط داشته باشد، با گزینهٔ
+\cargv{lines}، و اندازهٔ مناسب حاشیه‌ها خودکار محاسبه می‌شود.
+\begin{example}[paperheight=4cm]
+\documentclass{article} %!hide
+\usepackage[
+  paperheight=\height, %!hide
+  paperwidth=\width, %!hide
+  textwidth=5cm,
+  lines=3
+]{geometry}
+% ...
+%!hidebegin
+\usepackage{blindtext}
+\sloppy
+\begin{document}
+\blindtext
+\end{document}
+\end{example}
+گزینه‌های بسیار دیگری هم برای اثرگذاری بر حاشیه‌ها هست: مشخص‌کردن نسبت‌هایشان
+(\cargv{ratio})، تعریف اینکه چند درصد از اندازهٔ کاغذ موجود را بگیرند (\cargv{scale})، یا
+درج جابه‌جایی صحافی (\cargv{bindingoffset}). برای فهرست کامل به‌همراه مثال‌ها به مستندات
+بسته~\cite{pack:geometry} نگاه کنید.
+
+گزینهٔ مفید برای نمونه‌سازی طرح‌بندی‌تان \cargv{showframe} است که دور بدنهٔ نوشتار و
+حاشیه‌ها قاب می‌کشد تا ارزیابی طرح‌بندی انتخاب‌شده آسان‌تر شود.
+\endgroup
+\section{سرصفحه‌های آراسته}\label{sec:fancy}
+
+\subsection{فرمان‌های پایه}
+
+بستهٔ \pai*{fancyhdr} چند فرمان ساده فراهم می‌کند که اجازه می‌دهند خطوط سرصفحه و پاصفحهٔ
+نوشتارتان را سفارشی کنید. سبک صفحهٔ اضافی \cargv{fancy} و مجموعه‌ای از فرمان‌ها برای
+سفارشی‌کردن آن به دلخواه را تعریف می‌کند. به‌طور پیش‌فرض فقط خطی برای جداکردن سرصفحه از
+بدنهٔ صفحه می‌افزاید.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includefoot, includehead, headsep=.5em, footskip=1em} %!hide
+%!showbegin %!hide
+\documentclass{article}
+
+%!showend %!hide
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+\begin{document}
+\noindent %!hide
+This statement is false.
+\end{document}
+\end{example}
+
+فرمان اصلی بسته
+\begin{lscommand}
+  \csi{fancyhf}[places: o, field: m]
+\end{lscommand}
+است. \carg{places} فهرستی از جاهاست که با ویرگول جدا شده و \carg{field} باید در آن‌ها
+نمایش داده شود. در مجموع ۱۲ جای متفاوت هست و هر کدام با ترکیبی از سه حرف شناخته می‌شود:
+\begin{itemize}
+  \item حرف اول مشخص می‌کند محل در سرصفحه (\cargv{H}) است یا در پاصفحه (\cargv{F}).
+  \item حرف دوم محل درون سرصفحه یا پاصفحه را مشخص می‌کند: \cargv{L} برای چپ، \cargv{C}
+        برای مرکز و \cargv{R} برای راست.
+  \item حرف سوم تعیین می‌کند فیلد باید در صفحه‌های زوج (\cargv{E}) چاپ شود یا فرد
+        (\cargv{O}). اگر نوشتار دورو نباشد، همهٔ صفحه‌ها فرد در نظر گرفته می‌شوند.
+\end{itemize}
+برای مثال ترکیب \cargv{FCE} بخش مرکز پاصفحه را در صفحه‌های زوج مشخص می‌کند. اگر هر کدام از
+حروف حذف شود، شناسه به همهٔ موقعیت‌هایی که با حرف حذف‌شده قابل مشخص‌شدن‌اند اشاره می‌کند.
+برای مثال \cargv{HR} سمت راست سرصفحه در هر دو صفحهٔ فرد و زوج است.
+\begin{example}[template=empty, standalone, paperheight=2.3cm, paperwidth=6cm, to_page=2,vertical_pages]
+\documentclass[twoside]{article}
+
+%!hidebegin
+\usepackage[paperheight=\height,
+    paperwidth=\width,
+    margin=0.3cm,
+    includefoot,
+    includehead,
+    headsep=.5em,
+    footskip=1em
+]{geometry}
+%!hideend
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+\fancyhf[HCE]{A}
+\fancyhf[L]{\emph{B}}
+\fancyhf[FR]{\textbf{C}}
+\fancyhf[HCO, HRE]{\textsl{D}}
+
+\begin{document}
+\noindent %!hide
+The next statement is false.
+The previous statement is true.
+\end{document}
+\end{example}
+
+دو فرمان اضافه هم هست، \csi{fancyhead} و \csi{fancyfoot}، که به همان شکل کار می‌کنند اما
+به ترتیب در آرگومان \carg{places} خود \cargv{H} و \cargv{F} را فرض می‌کنند، مگر اینکه
+خلاف آن مشخص شود.
+\begin{example}[standalone, paperheight=3.5cm]
+\geometry{includefoot, includehead, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{csquotes} %!hide
+\usepackage{fancyhdr}%!hide
+\pagestyle{fancy}%!hide
+
+\fancyhead[L]{A}
+\fancyfoot[R]{B}
+
+\begin{document}%!hide
+\noindent %!hide
+\enquote{Yields a falsehood when
+appended to its own quotation}
+yields a falsehood when appended
+to its own quotation.
+\end{document}%!hide
+\end{example}
+
+خطوطی که بستهٔ \pai{fancyhdr} می‌کشد را هم می‌توان سفارشی کرد. برای تغییر ضخامتشان
+ماکروهای
+\begin{lscommand}
+  \csi{headrulewidth} \\
+  \csi{footrulewidth}
+\end{lscommand}
+را به اندازهٔ دلخواه بازتعریف کنید.
+\begin{example}[standalone, paperheight=3cm, paperwidth=3cm]
+\geometry{includefoot, includehead, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr} %!hide
+\pagestyle{fancy} %!hide
+\RenewDocumentCommand{\headrulewidth}{}{.2cm}
+\RenewDocumentCommand{\footrulewidth}{}{.5cm}
+
+\begin{document}%!hide
+\noindent %!hide
+Do not read this sentence.
+\end{document}%!hide
+\end{example}
+
+به‌طور پیش‌فرض سرصفحه‌ها و پاصفحه‌ها به اندازهٔ متن صفحه طول دارند. اگر می‌خواهید آن‌ها را
+بلند یا کوتاه کنید از فرمان
+\begin{lscommand}
+  \csi{fancyhfoffset}[places: o, offset: m]
+\end{lscommand}
+استفاده کنید. آرگومان \carg{places} همان آرگومان \csi{fancyhf} است، با این تفاوت که
+نمی‌تواند \cargv{C} داشته باشد.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\pagestyle{fancy}%!hide
+\fancyhfoffset[L]{-1cm}
+\fancyhfoffset[R]{.2cm}
+
+\begin{document}%!hide
+\noindent %!hide
+If this sentence is true,
+then \(2 + 2 = 5\).
+\end{document}%!hide
+\end{example}
+فرمان‌های \csi{fancyheadoffset} و \csi{fancyfootoffset} همان‌طور که \csi{fancyhfoffset} به
+کار می‌رود استفاده می‌شوند، اما فقط به ترتیب سرصفحه یا پاصفحه را تغییر می‌دهند.
+
+\subsection{محتوای سرصفحه‌ها}
+
+پاصفحهٔ پیش‌فرض کلاس article شمارهٔ صفحهٔ جاری را دارد. برای استفاده از آن درون سرصفحهٔ
+آراسته فقط از فرمان \csi{thepage} استفاده کنید.
+\begin{example}[standalone, paperheight=2.5cm, to_page=2, vertical_pages]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\pagestyle{fancy}%!hide
+\fancyhf{Page~\thepage}
+
+\begin{document}%!hide
+\noindent %!hide
+This statement is dedicated to
+all statements that are not
+dedicated to themselves.
+\end{document}%!hide
+\end{example}
+
+اغلب مفید است سرصفحه و پاصفحه اطلاعاتی بر پایهٔ محتوای صفحه داشته باشند. این‌ها در اصطلاح
+\LaTeX{} «نشانه» (mark) نامیده می‌شوند. پیش از آنکه دربارهٔ نشانه‌های پیش‌فرض صحبت کنیم،
+ببینیم چگونه می‌توانید با بستهٔ \pai{extramarks}\footnote{\pai{extramarks} بخشی از
+  \pai*{fancyhdr} است.} نشانه‌های خودتان را تعریف کنید.
+\begin{lscommand}
+  \csi{extramarks}[left:m, right:m] \\
+  \csi{firstleftxmark} \\
+  \csi{firstrightxmark} \\
+  \csi{lastleftxmark} \\
+  \csi{lastrightxmark}
+\end{lscommand}
+فرمان \csi{extramarks} محتوای نشانه‌های \carg{left} و \carg{right} را تنظیم می‌کند. سپس
+می‌توانید با فرمان مناسب درون سرصفحه‌ها به این نشانه‌ها دسترسی پیدا کنید. فرمان‌های
+\texttt{first}- به اولین نشانهٔ رخ‌داده در صفحه اشاره می‌کنند، در حالی که \texttt{last}- به
+آخرین.
+\begin{example}[standalone, paperheight=4cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}
+\pagestyle{fancy}%!hide
+
+\fancyhead[L]{\firstleftxmark}
+\fancyhead[R]{\lastleftxmark}
+\fancyfoot[L]{\firstrightxmark}
+\fancyfoot[R]{\lastrightxmark}
+
+\begin{document} %!hide
+\noindent %!hide
+The second statement is false.
+\extramarks{One}{2 is false}
+The third statement is false.
+\extramarks{Two}{3 is false}
+The first statement is false.
+\extramarks{Three}{1 is false}
+\end{document} %!hide
+\end{example}
+
+حال به نشانه‌های پیش‌فرض تعریف‌شده در \LaTeX{} نگاه کنیم. پس از بارگذاری \pai{extramarks}
+می‌توان آن‌ها را مشابه تنظیم و دسترسی کرد:
+\begin{lscommand}
+  \csi{markboth}[left:m, right:m] \\
+  \csi{firstleftmark} \\
+  \csi{firstrightmark} \\
+  \csi{lastleftmark} \\
+  \csi{lastrightmark}
+\end{lscommand}
+تنها تفاوت میان این‌ها و نشانه‌های اضافه این است که کلاس‌های \LaTeX{} آن‌ها را خودکار پر
+می‌کنند. بنابراین اگر احتیاط نکنید ممکن است محتوایتان را از دست بدهید.\footnote{می‌توانید
+  با تنظیم سبک صفحه روی \cargv{myheadings} و سپس بازتعریف آن برای استفاده با
+  \pai{fancyhdr}، چنان‌که بعداً شرح داده شده، از این جلوگیری کنید.}
+برای مثال در کلاس article، \carg{left} با فرمان \csi{section} و \carg{right} با فرمان
+\csi{subsection} تنظیم می‌شود.
+\begin{example}[standalone, paperheight=5cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\fancyhead[L]{\firstleftmark}
+\fancyhead[R]{\lastleftmark}
+\fancyfoot[L]{\firstrightmark}
+\fancyfoot[R]{\lastrightmark}
+
+\begin{document}%!hide
+\section{First}
+\subsection{Sub}
+\section{Second}
+\subsection{Sub}
+\end{document}%!hide
+\end{example}
+توجه کنید \csi{firstrightmark} در مثال بالا خالی است. دلیلش این است که فرمان‌های
+\csi{section} هر دو نشانه را تنظیم می‌کنند و نشانهٔ راست را خالی می‌گذارند.
+
+شاید متوجه شده باشید عنوان بخش‌ها وقتی از فرمان‌های \texttt{mark}- می‌آیند با حروف بزرگ
+حروف‌چینی می‌شوند. برای غیرفعال‌کردن آن از فرمان \csi{nouppercase} درون فرمان
+\csi{fancyhf} استفاده کنید.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\fancyhead[R]{%
+  \nouppercase{\firstleftmark}%
+}
+
+\begin{document}%!hide
+\section{Today}
+is opposite day.
+\end{document}%!hide
+\end{example}
+
+\subsection{فرمان‌های پیشرفته}
+
+اگر کنترل بیشتری بر عنوان بخش‌ها می‌خواهید، می‌توانید \csi{sectionmark} را
+بازتعریف کنید.\footnote{یا \csi{chaptermark}، \csi{subsectionmark} \ldots} این فرمان
+عنوان بخش را به‌عنوان آرگومان اول دریافت می‌کند، در حالی که شمارهٔ بخش به‌صورت
+\csi{thesection} در دسترس است.
+\begin{example}[standalone, paperheight=4.5cm, paperwidth=4cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\fancyhead[R]{\firstleftmark}
+\RenewDocumentCommand{\sectionmark}{m}{%
+  \markboth{%
+    Section no.\,\thesection: #1}{}%
+}
+
+\begin{document}%!hide
+\section{Person}
+There exists a person such that
+if they are reading this then
+everybody is reading this.
+\end{document}%!hide
+\end{example}
+اگر فقط می‌خواهید نشانهٔ راست را تغییر دهید از فرمان \csi{markright} استفاده کنید.
+
+به‌طور پیش‌فرض فیلد مرکز سرصفحه یا پاصفحه به‌طور مساوی به چپ و راست گسترش می‌یابد. این
+معمولاً رفتار مطلوب است، اما در برخی موارد ممکن است با متن چپ یا راست هم‌پوشانی کند، در
+حالی که در سمت دیگر هنوز فضا هست.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\fancyhead[L]{\thepage}
+\fancyhead[C]{\firstleftmark}
+\fancyhead[R]{Jane Doe}
+
+\begin{document}%!hide
+\section{Section}
+Section by Jane Doe
+\end{document}%!hide
+\end{example}
+در این وضعیت شاید بخواهید از فرمان
+\begin{lscommand}
+  \csi{fancycenter}[distance:o, stretch:o, left:m, centre:m, right:m]
+\end{lscommand}
+استفاده کنید که مرکز را خودکار به سمت متن کوتاه‌تر جابه‌جا می‌کند. \carg{distance}
+کمینه فاصله‌ای است که همیشه دور عناصر هست (به‌طور پیش‌فرض \cargv{1em}). \carg{stretch}
+ترجیح جابه‌جایی \carg{centre} را کنترل می‌کند؛ \cargv{1} یعنی فقط هنگام نیاز و به اندازهٔ
+نیاز جابه‌جا کن. عددهای بزرگ‌تر جابه‌جایی را زودتر و تهاجمی‌تر آغاز می‌کنند. پیش‌فرض
+\cargv{3} است. این فرمان روی کل فضای سرصفحه\slash{}پاصفحه می‌نویسد، پس باید فقط در یک
+جا (معمولاً \cargv{C}) به کار رود و جاهای دیگر (\cargv{L,R}) باید خالی باشند.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\fancyhead[L,R]{}
+\fancyhead[C]{%
+  \fancycenter%
+    {\thepage}%
+    {\firstleftmark}%
+    {Jane Doe}%
+}
+
+\begin{document}%!hide
+\section{Section}
+Section by Jane Doe
+\end{document}%!hide
+\end{example}
+
+شاید بخواهید وقتی صفحهٔ متناظر با شناور آغاز می‌شود یا با پانوشت پایان می‌یابد سرصفحه یا
+پاصفحهٔ متفاوتی نشان دهید. بستهٔ \pai{fancyhdr} چهار فرمان تعریف می‌کند که به شما اجازهٔ
+این کار را می‌دهند.
+\begin{lscommand}
+  \csi{iftopfloat}[true branch:m, false branch:m] \\
+  \csi{ifbotfloat}[true branch:m, false branch:m] \\
+  \csi{iffloatpage}[true branch:m, false branch:m] \\
+  \csi{iffootnote}[true branch:m, false branch:m]
+\end{lscommand}
+فرمان‌های \csi{iftopfloat} و \csi{ifbotfloat} اگر شناوری به ترتیب در بالا یا پایین صفحه
+باشد \carg{true branch} (شاخهٔ درست) را اجرا می‌کنند.
+
+به‌طور مشابه \csi{iffloatpage} بررسی می‌کند آیا صفحه صفحهٔ ویژهٔ فقط‌شناور است، در حالی که
+\csi{iffootnote} وجود پانوشت را در پایین صفحه بررسی می‌کند.
+\begin{example}[standalone, paperheight=4cm, to_page=2, vertical_pages]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+
+\fancyhead[C]{%
+  \iftopfloat{%
+    A float is below me%
+  } {}
+}
+\fancyfoot[C]{%
+  \iffootnote{%
+    A footnote is above me%
+  } {%
+    \thepage%
+  }%
+}
+
+\begin{document}%!hide
+\noindent %!hide
+Ignore this footnote.%
+\footnote{Read this.}
+\begin{figure}[t]
+  \centering
+  A floating float.
+  \caption{Hmm}
+\end{figure}
+\end{document}%!hide
+\end{example}
+
+خط‌های جداکننده در سرصفحه‌ها و پاصفحه‌ها با فراخوانی فرمان‌های \csi{headrule} و
+\csi{footrule} ساخته می‌شوند. اگر کنترل دقیق‌تری بر خط‌ها می‌خواهید، بازتعریف این ماکروها را
+در نظر بگیرید. در صورت نیاز از \csi{headruleskip} و \csi{footruleskip} برای بالا یا پایین
+بردنشان استفاده کنید.
+\begin{example}[standalone, paperheight=4cm, paperwidth=3.2cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\pagestyle{fancy}%!hide
+\RenewDocumentCommand{\headrule}{}{
+  \rule{0.05\headwidth}{0.2cm}%
+  \rule[0.1cm]{0.9\headwidth}{\headrulewidth}%
+  \rule{0.05\headwidth}{0.2cm}%
+}
+
+\RenewDocumentCommand{\headruleskip}{}{-0.2cm}
+
+\begin{document}%!hide
+\noindent %!hide
+My age is the first number not
+nameable in under twenty words.
+\end{document} %!hide
+\end{example}
+
+هنگام کار روی نوشتار بلندتر، ممکن است بخواهید چند سبک صفحه برای موقعیت‌های مختلف داشته
+باشید. ممکن است متوجه شده باشید برخی فرمان‌ها (مثلاً \csi{chapter} و \csi{maketitle}) سبک
+صفحه را به \cargv{plain} تغییر می‌دهند. راه‌حل هر دو مشکل فرمان
+\begin{lscommand}
+  \csi{fancypagestyle}[name:m, code:m]
+\end{lscommand}
+است. \carg{name} نام سبک صفحه‌ای است که (دوباره) تعریف می‌شود، در حالی که \carg{code}
+کد تنظیم‌کنندهٔ سبک صفحه است. همهٔ سبک‌های صفحه‌ای که به این شیوه اعلام شوند سبک صفحهٔ
+\cargv{fancy} را اساس خود قرار می‌دهند، پس اگر \carg{code} خالی داده شود دقیقاً با
+\cargv{fancy} یکسان خواهند بود.
+\begin{example}[standalone, paperheight=3cm]
+\geometry{includehead, includefoot, headsep=.5em, footskip=1em} %!hide
+\sloppy %!hide
+\usepackage{fancyhdr}%!hide
+\usepackage{extramarks}%!hide
+\fancypagestyle{mine}{
+  \fancyhead[L]{My style}
+}
+\pagestyle{mine}
+
+\begin{document}%!hide
+%!showbegin %!hide
+Were you expecting a paradox here?
+%!showend !hidebegin
+\noindent
+You may be disappointed.
+\end{document}
+\end{example}
+
+\section{جعبه‌ها}\label{sec:boxes}
+\LaTeX{} صفحه‌هایش را با هل‌دادن جعبه‌ها می‌سازد. در آغاز هر حرف جعبهٔ کوچکی است که به
+حروف دیگر چسبانده می‌شود تا واژه‌ها را بسازد. این‌ها دوباره به واژه‌های دیگر چسبانده
+می‌شوند، اما با چسب ویژه‌ای که کشسان است تا رشته‌ای از واژه‌ها را بتوان فشرده یا کشید و
+دقیقاً خط صفحه را پر کرد.
+
+می‌پذیرم این نسخه‌ای بسیار ساده‌شده از آنچه واقعاً رخ می‌دهد است، اما نکته این است که
+\TeX{} با چسب و جعبه کار می‌کند. حروف تنها چیزهایی نیستند که می‌توانند جعبه باشند.
+می‌توانید تقریباً هر چیزی را، از جمله جعبه‌های دیگر، درون جعبه بگذارید. هر جعبه سپس
+توسط \LaTeX{} طوری اداره می‌شود که گویی یک حرف تکی است.
+
+در فصل‌های پیشین با چند جعبه روبه‌رو شدید، هرچند به شما نگفتم. محیط \ei{tabular} و
+\csi{includegraphics}، برای مثال، هر دو یک جعبه تولید می‌کنند. یعنی می‌توانید به‌آسانی دو
+جدول یا تصویر را کنار هم بچینید. فقط باید مطمئن شوید مجموع پهنایشان از پهنای متن بیشتر
+نیست.
+
+همچنین می‌توانید با فرمان
+
+\begin{lscommand}
+  \csi{parbox}\verb|[|\emph{pos}\verb|]{|\emph{width}\verb|}{|\emph{text}\verb|}|
+\end{lscommand}
+
+\noindent یا محیط
+
+\begin{lscommand}
+  \verb|\begin{|\ei{minipage}\verb|}[|\emph{pos}\verb|]{|\emph{width}\verb|}| text
+  \verb|\end{|\ei{minipage}\verb|}|
+\end{lscommand}
+
+\noindent پاراگرافی را به انتخاب خودتان درون جعبه بگذارید. پارامتر \texttt{pos} می‌تواند
+یکی از حروف \texttt{c, t} یا \texttt{b} باشد تا ترازبندی عمودی جعبه نسبت به خط پایهٔ متن
+اطرافش را کنترل کند. \texttt{width} آرگومان طولی می‌گیرد که پهنای جعبه را مشخص می‌کند.
+تفاوت اصلی میان \ei{minipage} و \csi{parbox} این است که درون \ei{parbox} نمی‌توانید از همهٔ
+فرمان‌ها و محیط‌ها استفاده کنید، در حالی که در \ei{minipage} تقریباً هر چیزی ممکن است.
+
+در حالی که \csi{parbox} کل پاراگراف را بسته‌بندی می‌کند و خط‌شکنی و همه‌چیز را انجام
+می‌دهد، رده‌ای از فرمان‌های جعبه‌ساز هم هست که فقط روی مواد افقی‌چین عمل می‌کند. یکی از
+آن‌ها را از قبل می‌شناسیم؛ \csi{mbox} نام دارد. فقط رشته‌ای از جعبه‌ها را درون جعبهٔ دیگری
+بسته‌بندی می‌کند و می‌توان از آن برای جلوگیری از شکستن دو واژه توسط \LaTeX{} استفاده کرد.
+چون جعبه‌ها را می‌توان درون جعبه‌ها گذاشت، این جعبه‌سازهای افقی نهایت انعطاف را به شما
+می‌دهند.
+
+\begin{lscommand}
+  \csi{makebox}\verb|[|\emph{width}\verb|][|\emph{pos}\verb|]{|\emph{text}\verb|}|
+\end{lscommand}
+
+\noindent \texttt{width} پهنای جعبهٔ حاصل را آن‌گونه که از بیرون دیده می‌شود تعریف
+می‌کند.\footnote{یعنی می‌تواند کوچک‌تر از موادی باشد که درون جعبه است. حتی می‌توانید پهنا
+  را روی 0pt بگذارید تا متن درون جعبه بدون تأثیر بر جعبه‌های اطراف حروف‌چینی شود.}
+افزون بر عبارت‌های طول، می‌توانید \csi{width}، \csi{height}، \csi{depth} و
+\csi{totalheight} را هم در پارامتر پهنا به کار ببرید. این‌ها از مقدارهایی که با اندازه‌گیری
+\emph{متن} حروف‌چینی‌شده به دست می‌آیند تنظیم می‌شوند. پارامتر \emph{pos} مقدار یک‌حرفی
+می‌گیرد: \textbf{c}enter (وسط)، flush\textbf{l}eft (چپ‌چین)، flush\textbf{r}ight
+(راست‌چین)، یا \textbf{s}pread (پخش‌کردن متن برای پرکردن جعبه).
+
+فرمان \csi{framebox} دقیقاً مانند \csi{makebox} کار می‌کند اما دور متن قاب می‌کشد.
+
+مثال زیر چند کار را که می‌توانید با فرمان‌های \csi{makebox} و \csi{framebox} انجام دهید
+نشان می‌دهد.
+
+\begin{example}
+\makebox[\textwidth]{%
+    c e n t r a l}\par
+\makebox[\textwidth][s]{%
+    s p r e a d}\par
+\framebox[1.1\width]{Guess I'm
+    framed now!} \par
+\hspace{1cm} %!hide
+\framebox[0.8\width][r]{Bummer,
+    I am too wide} \par
+\framebox[1cm][l]{never
+    mind, so am I}
+Can you read this?
+\end{example}
+
+حال که افق را کنترل می‌کنیم، گام بدیهی بعدی رفتن سراغ عمود است.\footnote{کنترل کامل فقط با
+  کنترل هم افقی و هم عمودی به دست می‌آید \ldots} برای \LaTeX{} مشکلی نیست. فرمان
+
+\begin{lscommand}
+  \csi{raisebox}\verb|{|\emph{lift}\verb|}[|\emph{extend-above-baseline}\verb|][|\emph{extend-below-baseline}\verb|]{|\emph{text}\verb|}|
+\end{lscommand}
+
+\noindent به شما اجازه می‌دهد ویژگی‌های عمودی جعبه را تعریف کنید. می‌توانید
+\csi{width}، \csi{height}، \csi{depth} و \csi{totalheight} را در سه پارامتر اول به کار
+ببرید تا بر اندازهٔ جعبهٔ درون آرگومان \emph{text} اثر بگذارید.
+
+\begin{example}[examplewidth=0.45\linewidth]
+\raisebox{0pt}[0pt][0pt]{\Large%
+\textbf{Aaaa\raisebox{-0.3ex}{a}%
+\raisebox{-0.7ex}{aa}%
+\raisebox{-1.2ex}{r}%
+\raisebox{-2.2ex}{g}%
+\raisebox{-4.5ex}{h}}}
+she shouted, but not even the next
+one in line noticed that something
+terrible had happened to her.
+\end{example}
+
+\section{خط‌ها}\label{sec:rule}
+
+چند صفحه قبل شاید متوجه فرمان
+
+\begin{lscommand}
+  \csi{rule}\verb|[|\emph{lift}\verb|]{|\emph{width}\verb|}{|\emph{height}\verb|}|
+\end{lscommand}
+
+\noindent شده باشید. در کاربرد عادی یک جعبهٔ سادهٔ سیاه تولید می‌کند.
+
+\begin{example}
+\rule{3mm}{.1pt}%
+\rule[-1mm]{5mm}{1cm}%
+\rule{3mm}{.1pt}%
+\rule[1mm]{1cm}{5mm}%
+\rule{3mm}{.1pt}
+\end{example}
+
+\noindent این برای کشیدن خط‌های عمودی و افقی مفید است. خط روی صفحهٔ عنوان، برای مثال، با
+فرمان \csi{rule} ساخته شده است.
+
+\bigskip
+\begin{FlushRight}
+  پایان.
+\end{FlushRight}

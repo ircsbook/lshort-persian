@@ -1,0 +1,684 @@
+% Persian translation of ../src/graphic.tex
+% !TEX root = ./lshort.tex
+%chktex-file 36
+%chktex-file 8
+\chapter{گرافیک در نوشتار شما}\label{chap:graphics}
+
+\begin{intro}
+  امروزه بیشتر نوشتارها در کنار متن مقداری گرافیک دارند. هرچند افزودن عکس و نقاشی آسان
+  است، یکپارچه‌کردن نمودارها و طرح‌واره‌ها با نوشتار ممکن است دشوار باشد. قلم‌ها، رنگ‌ها و
+  خط‌ها باید طوری تنظیم شوند که نامتناسب به نظر نرسند. افزون بر این، تغییرهای بعدی در
+  طرح‌بندی نوشتار ممکن است مجبورتان کنند این کار را دوباره انجام دهید. خوشبختانه می‌توان
+  گرافیک‌ها را مستقیماً در \LaTeX{} ساخت، که تنظیمات یادشده را خودکار انجام می‌دهد و آن‌ها
+  را با خود نوشتار هماهنگ نگه می‌دارد.
+\end{intro}
+
+\section{نگاه کلی}
+
+نخست، کمی پیش‌زمینه دربارهٔ اینکه چگونه دربارهٔ گرافیک‌ها فکر کنیم. تقریباً سه نوع تصویر
+هست که ممکن است با آن‌ها سروکار داشته باشید:
+\begin{description}
+  \item[عکس‌ها] تصاویری هستند که سایه‌زنی واقع‌گرایانه و جزئیات فراوان دارند. این شامل
+    عکس‌های واقعی، رندرهای شبه‌واقعی و تصویر صفحهٔ بازی‌های ویدئویی است. در عکس‌ها رنگ دقیق
+    پیکسل واقعاً اهمیتی ندارد و می‌توان بی‌افت دیداری از فشرده‌سازی با اتلاف استفاده
+    کرد. بهتر است عکس‌ها را در قالب \lr{JPEG} ذخیره کنید.
+  \item[نقاشی‌ها] تصاویری با رنگ‌های تخت و جزئیات نسبتاً کم هستند. این رده شامل هنر پیکسلی
+    و تصویر صفحهٔ رابط برنامه‌ها است. اینجا فشرده‌سازی با اتلاف به افت دیداری می‌انجامد و
+    به هر حال چندان کارآمد هم نخواهد بود. بهتر است از قالب فشرده‌سازی بی‌اتلاف مانند
+    \lr{PNG} استفاده کنید. این کار تضمین می‌کند هر تصویر با وفاداری پیکسل‌به‌پیکسل بازتولید
+    شود و در عین حال اندازهٔ پرونده‌ها کوچک بماند.
+  \item[نمودارها یا چارت‌ها] گرافیک‌های سادهٔ شامل متن، خط و دیگر اشیای هندسی‌اند.
+    آرم‌ها و طرح‌واره‌ها نمونه‌های اصلی آن‌ها هستند. در حالت ایده‌آل باید به‌صورت دستورهای
+    ترسیم در قالب گرافیک برداری، مانند \lr{EPS}، \lr{SVG} یا \lr{PDF}، ذخیره شوند.
+    گرافیک برداری را می‌توان بی‌افت کیفیت به هر اندازه‌ای مقیاس‌بندی کرد.
+\end{description}
+
+\noindent
+پیش‌تر در \autoref{sec:images} دربارهٔ درج عکس‌ها و نقاشی‌ها آموخته‌اید. می‌توانید از همین
+تکنیک‌ها برای درج نمودارها هم استفاده کنید، و این کاملاً مشکلی ندارد. برخی برنامه‌ها، مانند
+Inkscape~\cite{inkscape}، حتی راه‌هایی برای درج آسان گرافیک‌های تولیدشده در نوشتارهای
+\LaTeX{} پشتیبانی می‌کنند. با این حال این فصل بر ترسیم نمودارها مستقیماً در \LaTeX{} تمرکز
+می‌کند. این کار مزایای فراوانی مانند ساختاردهی منطقی، قالب‌بندی متن ساده و یکپارچگی بی‌درز
+با طرح‌بندی نوشتار دارد.
+
+ساختن خروجی گرافیکی با \LaTeX{} سنت دیرینه‌ای دارد. با محیط \ei{picture} آغاز شد که به شما
+اجازه می‌دهد با قراردادن هوشمندانهٔ عناصر از پیش تعریف‌شده روی بوم گرافیک بسازید. متأسفانه
+این محیط چندان مقاوم نیست و به همین دلیل جایگزین‌های فراوانی در طول سال‌ها توسعه یافته‌اند،
+مانند \pai*{metapost}، \pai*{asymptote} یا \pai*{xypic}. امروزه پرکاربردترین بسته
+\pai*{pgf} (مخفف «\lr{Portable Graphics Format}») و رابط کاربری آن \TikZ{} است (یک مخفف
+بازگشتی---«\lr{\TikZ{} ist \textit{kein} Zeichenprogramm}»---به آلمانی یعنی «\TikZ{}
+یک برنامهٔ نقاشی \textit{نیست}»). این فصل مفاهیم پایهٔ نوشتن گرافیک در \TikZ{} را معرفی
+می‌کند. آموزش‌های مفصل‌تر را در مستندات \pai{pgf} می‌توان یافت.
+
+هرچند \TikZ{} زبانی قدرتمند و همه‌کاره است، استفاده از آن برای گرافیک‌های پیچیده همیشه
+آسان نیست. بسته‌ها و کتابخانه‌های فراوانی بر بنیاد \pai{pgf} ساخته شده‌اند تا ساختن
+نمودارهای تخصصی را ساده کنند. از جمله \pai*{pgfplots} برای رسم تابع‌ها و ارائهٔ داده‌ها و
+\pai*{commutative-diagrams} برای ساختن نمودارهای جابه‌جایی. معمولاً ایدهٔ خوبی است پیش از
+نوشتن کد \TikZ{} تازه از صفر، در CTAN دنبال بسته‌ای بگردید که از قبل مشکل شما را حل کرده
+است.
+
+\section{کاربرد پایه}
+
+برای استفاده از \pai{pgf} و \TikZ{} ساده خط زیر را در مقدمه بگذارید:
+\begin{minted}{latex}
+  \usepackage{tikz}
+\end{minted}
+این کار محیط \ei{tikzpicture} و فرمان \csi{tikz} را فراهم می‌کند که درون آن‌ها می‌توانید
+فرمان‌های \TikZ{} را اجرا کنید. هر فرمان \TikZ{} با نقطه‌ویرگول (\verb|;|) پایان می‌یابد.
+ساده‌ترین فرمان \csi{draw} است که نقطه‌های متصل‌شده با یک مسیر را رسم می‌کند. نقطه‌ها را
+می‌توان یا در مختصات دکارتی \lr{\((x, y)\)} یا در مختصات قطبی
+\lr{\((\theta\mathpunct{:} r)\)} داد، که در آن \(\theta\) بر حسب درجه مشخص می‌شود و فاصله‌ها
+به‌طور پیش‌فرض بر حسب سانتی‌متر. مسیر میان نقطه‌ها را می‌توان به شیوه‌های فراوانی مشخص کرد؛
+ساده‌ترین آن \ltx|--| است که خط راست می‌کشد.
+\begin{example}
+\begin{tikzpicture}
+  \draw (0, 0) % bottom left
+    -- (15:4)  % angle:length
+    -- (1, 2); % x,y
+\end{tikzpicture}
+\tikz{\draw (0, 0) -- (1,1);}
+\end{example}
+اگر می‌خواهید شکلی را که می‌کشید ببندید، به جای تکرار نقطهٔ اول از \cargv{cycle} استفاده
+کنید. افزون بر آنکه در بیان قصد روشن‌تر است، اتصال خط بهتری هم می‌دهد (اتصال گوشهٔ درست،
+چنان‌که می‌گویند).
+\begin{example}[vertical_mode, examplewidth=0.75\linewidth]
+\begin{tikzpicture}
+\begin{scope}[spy using outlines={circle, magnification=15, size=1.2cm, connect spies}] %!hide
+  \draw (0, 0) -- (2, 0) -- (60: 2) -- (0, 0);
+  \spy on (0,0) in node [left] at (-0.1, 0.9); %!hide
+\end{scope} %!hide
+\end{tikzpicture}
+vs.\
+\begin{tikzpicture}
+\begin{scope}[spy using outlines={circle, magnification=15, size=1.2cm, connect spies}] %!hide
+  \draw (0, 0) -- (2, 0) -- (60: 2) -- cycle;
+  \spy on (0,0) in node [left] at (-0.1, 0.9); %!hide
+\end{scope} %!hide
+\end{tikzpicture}
+\end{example}
+
+فرمان \csi{draw} فقط میان‌بری برای فرمان عمومی‌تر \csi{path} است. دومی مسیر را به همین شیوه
+می‌پذیرد، اما باید یک کنش درون کروشه مشخص شود. فرمان \csi{draw} ساده کنش \cargv{draw} را
+فراهم می‌کند. کنش \cargv{fill} ناحیهٔ زیر مسیر مشخص‌شده را پر می‌کند. می‌توان چند کنش داد.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\begin{tikzpicture}
+  \path[draw]
+    (0, 0) -- (0, 2) -- (2, 2) -- (2, 0) -- cycle;
+\end{tikzpicture}
+\begin{tikzpicture}
+  \path[fill]
+    (0, 0) -- (0, 2) -- (2, 2) -- (2, 0) -- cycle;
+\end{tikzpicture}
+\end{example}
+
+تصاویر \TikZ{} به‌طور پیش‌فرض اندازهٔ خود را با کوچک‌ترین مستطیل محیطی تنظیم می‌کنند. اگر
+می‌خواهید خودتان جعبهٔ مرزی را مشخص کنید، از کنش \cargv{use as bounding box} یا فرمان
+هم‌ارز \csi{useasboundingbox} استفاده کنید.
+\begin{chktexignore}
+\begin{example}[vertical_mode, examplewidth=0.6\linewidth]
+\tikz{\draw (0, 0) -- (1, 0);}
+vs.\
+\tikz{\draw (0, 1) -- (1, 1);}
+vs.\
+\tikz{
+  \useasboundingbox (0, 0) -- (0, 1)
+    -- (1, 1) -- (1, 0) -- cycle;
+  \draw (0, 1) -- (1, 1);
+}
+\end{example}
+\end{chktexignore}
+
+ورودی عادی \LaTeX{} را می‌توان درون گره‌ها (nodes) نمایش داد. برای ساختن یک گره از فرمان
+\begin{lscommand}
+  \csi{node}[(\carg{name}) at \carg{coordinate} \{\carg{input}\};: c]
+\end{lscommand}
+استفاده کنید. آرگومان \carg{name} اختیاری است و به شما امکان می‌دهد از \carg{name}
+به‌عنوان نشانهٔ کوتاه مختصات گره استفاده کنید.
+
+\begin{example}
+\begin{tikzpicture}
+  \node (text) at (0,0) {%
+    Some \LaTeX{} text};
+  \node (A) at (3, 1) {\(A\)};
+  \node (B) at (0, 2) {\(B\)};
+  \draw (A) -- (text) -- (B);
+\end{tikzpicture}
+\end{example}
+\TikZ{} می‌کوشد در شیوهٔ قرار دادن خط‌ها میان گره‌ها هوشمند باشد. اگر می‌خواهید بر این اثر
+بگذارید، می‌توانید نقطهٔ اتصال دقیق روی گره را بعد از یک نقطه مشخص کنید. نقطه‌های موجود،
+برای مثال، \cargv{north}، \cargv{west}، \cargv{south east} و غیره هستند. می‌توانید عددی هم
+بگذارید که به‌عنوان زاویه (بر حسب درجه) تفسیر می‌شود.
+\begin{example}
+\begin{tikzpicture}
+  \node (T) at (1,1) {%
+    Some \LaTeX{} text};
+  \node (A) at (0, 0) {\(A\)};
+  \node (B) at (2, 0) {\(B\)};
+  \draw (A.north) -- (B.south);
+  \draw (T.0) -- (T.145)
+    -- (T.265) -- cycle;
+\end{tikzpicture}
+\end{example}
+
+گره‌ها را می‌توان درون مسیرها با تایپ \ltx{node} پس از مختصات یا خط مشخصی ساخت. گرهی که پس
+از یک خط افزوده شود در نقطهٔ میانی آن قرار می‌گیرد.
+\begin{example}
+\begin{tikzpicture}
+  \draw (0, 0) node {Start}
+    -- node {Midpoint}
+    (3, 1) node {End};
+\end{tikzpicture}
+\end{example}
+
+اگر می‌خواهید برای نام‌گذاری نقطه‌ای مشخص گره‌ای خالی بسازید، بهتر است از فرمان
+\csi{coordinate} استفاده کنید. این کار تضمین می‌کند گره واقعاً خالی است، در حالی که گره‌های
+ساخته‌شده با \csi{node} به‌طور پیش‌فرض مقداری جا می‌گیرند، حتی وقتی محتوا ندارند.
+\begin{example}
+\begin{tikzpicture}
+  \draw [help lines] (0, 0) grid (2, 1); % !hide
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (1, 1);
+  \node (C) at (2, 0) {};
+  \draw (A) -- (B) -- (C);
+\end{tikzpicture}
+\end{example}
+
+\section{منحنی‌ها و شکل‌ها}
+
+تاکنون همیشه از \ltx|--| برای اتصال نقطه‌ها استفاده کرده‌ایم. اما این تنها راه نیست. برای
+مثال اگر می‌خواستید فقط از خط‌های افقی و عمودی استفاده کنید، می‌توانستید \ltx/-|/ یا
+\ltx/|-/ (بر پایهٔ ترتیب مورد نظر) را به‌عنوان اتصال میان نقطه‌ها مشخص کنید.
+\begin{example}
+\tikz{\draw (0, 0) |- (2, 1);}
+\tikz{\draw (0, 0) -| (2, 1);}
+\end{example}
+
+اگر می‌خواهید خط‌های منحنی بسازید، ساده‌ترین راه استفاده از \ltx{to} میان نقطه‌ها است.
+مانند \ltx{--} کار می‌کند، اما می‌توانید یک آرگومان اختیاری با کلیدهای \cargv{in} و
+\cargv{out} بدهید تا زاویه‌های انتهایی اتصال را تعریف کنید.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\tikzset{baseline} \vspace{-0.3cm} %!hide
+\tikz{\draw (0, 0) to[out=90, in=-90] (2, 0);}
+\tikz{\draw (0, 0) to[out=45] (2, 0);}
+\vspace{-0.5cm} %!hide
+\end{example}
+کلید \cargv{looseness} را می‌توان برای تعریف اینکه منحنی چقدر کشیده شود به کار برد.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\tikzset{baseline} \vspace{-1cm} %!hide
+\tikz{\draw (0, 0)
+  to[out=90, in=-90, looseness=0.5] (2, 0);}
+\tikz{\draw (0, 0)
+  to[out=90, in=-90, looseness=2] (2, 0);}
+\vspace{-1cm} %!hide
+\end{example}
+اغلب مشخص‌کردن زاویه‌های نسبی با کلیدهای \cargv{bend left} و \cargv{bend right} آسان‌تر
+است. اگر زاویه‌ای داده نشود، مقدار پیش‌فرضی به کار می‌رود.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\tikz{\draw (0, 0) to[bend left] (2, 0);}
+\tikz{\draw (0, 0) to[bend right=90] (2, 0);}
+\end{example}
+
+اگر کنترل حتی دقیق‌تری بر منحنی‌ها نیاز دارید، می‌توانید از اتصال \ltx{.. controls ..}
+برای مشخص‌کردن منحنی بزیه با یک یا دو نقطهٔ کنترل استفاده کنید.
+\begin{chktexignore}
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\vspace{-0.5cm} %!hide
+\tikz{\draw (0, 0) .. controls (1, 1) .. (2, 0);}
+\tikz{\draw (0, 0) .. controls (.5, 2) and (3, 1)
+  .. (2, 0);}
+\end{example}
+\end{chktexignore}
+
+افزون بر منحنی‌ها، نقطه‌ها را می‌توان با شکل‌های گوناگون هم وصل کرد. برای مثال \ltx{grid}
+میان نقطه‌ها شبکه می‌کشد، در حالی که \ltx{rectangle} مستطیل می‌کشد.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\tikz{\draw (0, 0) grid (2, 2);}
+\tikz{\draw (0, 0) rectangle (3, 1);}
+\end{example}
+برای مشخص‌کردن اینکه شبکه چقدر ریز باشد از کلید \cargv{step} استفاده کنید.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\tikz{\draw (0, 0) grid[step=0.5] (2, 2);}
+\tikz{\draw (0, 0) grid[step=1.5] (2, 2);}
+\end{example}
+
+شکل‌های دیگر را هم می‌توان به این شیوه کشید، که گاهی نحو ویژه‌ای می‌خواهند. برای مثال
+\ltx{circle} مختصات چپ را مرکز در نظر می‌گیرد و شعاعش را از کلید \cargv{radius} دریافت
+می‌کند. می‌توانید \cargv{x radius} و \cargv{y radius} را هم جداگانه مشخص کنید و بدین ترتیب
+بیضی بکشید.\footnote{اگر نام‌گذاری شما را ناراحت می‌کند، شکل \cargv{ellipse} را هم می‌توان
+  به همین ترتیب به کار برد \smiley.}
+\begin{example}[vertical_mode, examplewidth=0.9\linewidth]
+\tikz{\draw (0, 0) circle[radius=1];}
+\tikz{\draw (0, 0) circle[x radius=2, y radius=0.5];}
+\end{example}
+شکل‌های بسیار دیگری هم در دسترس‌اند، مانند \ltx{arc}، \ltx{parabola} یا \ltx{sin}.
+حتماً برای جزئیات کاربردشان مستندات\cite{pack:pgf} را ببینید.
+
+\section{سفارشی‌سازی مسیرها و گره‌ها}
+
+به‌طور پیش‌فرض همهٔ مسیرها با خط سیاه پیوسته کشیده می‌شوند. می‌توانید با دادن گزینه‌ها به
+فرمان \csi{draw} آن‌ها را تغییر دهید. برای مثال دادن نام یک رنگ، رنگ خط را تغییر می‌دهد.
+\begin{example}
+\tikz{\draw[red]
+  (0, 0) -- (1, 1);}
+\tikz{\draw[blue]
+  (0, 0) -- (1, 1);}
+\end{example}
+
+ضخامت خط را می‌توان با دادن کلید \cargv{line width} (به‌طور پیش‌فرض بر حسب پوینت) یا با
+استفاده از یکی از مقدارهای از پیش تعریف‌شده، مانند \cargv{semithick}، \cargv{very thin} یا
+\cargv{ultra thick}، کنترل کرد.
+\begin{example}
+\tikz{\draw[line width=2]
+  (0, 0) -- (1, 1);}
+\tikz{\draw[very thin]
+  (0, 0) -- (1, 1);}
+\end{example}
+
+انتهای خط‌ها را هم می‌توان سفارشی کرد. برای مثال \cargv{line cap} به شما اجازه می‌دهد
+انتهای گرد مشخص کنید.
+\begin{example}
+\tikz{\draw[line width=10]
+  (0, 0) -- (1, 1);}
+\tikz{\draw[line width=10,
+  line cap=round]
+  (0, 0) -- (1, 1);}
+\end{example}
+می‌توانید با مشخص‌کردن کلید \cargv{arrows} خط را به پیکان تبدیل کنید.
+\begin{example}
+\tikz{\draw[arrows=->]
+  (0, 0) -- (1, 1);}
+\tikz{\draw[arrows=<<->]
+  (0, 0) -- (1, 1);}
+\end{example}
+
+خط‌ها هم لازم نیست پیوسته باشند. می‌توانید \cargv{dash pattern} مشخص کنید یا از یکی از
+الگوهای از پیش تعریف‌شده استفاده کنید.
+\begin{example}
+\tikz{\draw[dash pattern=
+  on 4 off 1 on 2 off 1]
+  (0, 0) -- (1, 1);}
+\tikz{\draw[dotted]
+  (0, 0) -- (1, 1);}
+\end{example}
+
+نحوهٔ اتصال خط‌ها را با \cargv{line join} تنظیم کنید. آن را روی \cargv{round}،
+\cargv{bevel} یا \cargv{miter} بگذارید.
+\begin{example}
+\tikzset{every picture/.style={line width=6pt}} %!hide
+\tikz{\draw[line join=round]
+  (0, 0) -- (0.5, 1) -- (1, 0);}
+\tikz{\draw[line join=bevel]
+  (0, 0) -- (0.5, 1) -- (1, 0);}
+\end{example}
+اگر می‌خواهید اتصال خط‌ها گرد باشد، می‌توانید کلید \cargv{rounded corners} را هم با مقدار
+شعاع کمان بدهید.
+\begin{example}
+\tikz{\draw[rounded corners]
+  (0, 0) -- (0.5, 1) -- (1, 0);}
+\tikz{\draw[rounded corners=25]
+  (0, 0) -- (0.5, 1) -- (1, 0);}
+\end{example}
+
+اکنون به گره‌ها بپردازیم. به‌طور پیش‌فرض مرز گره رسم نمی‌شود، اما می‌توانید \cargv{draw} و
+\cargv{fill} را، که اختیاری می‌توان آن‌ها را روی رنگی تنظیم کرد، بدهید تا آن را نمایان
+کنید.
+\begin{example}
+\tikz{\node[draw] (0, 0)
+  {Some Text};}
+\tikz{\node[fill=red] (0, 0)
+  {Some Text};}
+\end{example}
+به‌طور پیش‌فرض همهٔ گره‌ها مستطیل‌اند، اما می‌توان با دادن کلید \cargv{circle} به گزینه‌هایشان
+آن‌ها را به دایره تغییر داد.
+\begin{example}
+\tikz{\node[draw, circle]
+  (0, 0) {Some text};}
+\end{example}
+
+اگر می‌خواهید متن چندخطی درون گره بگذارید، باید کلید \cargv{align} را مشخص کنید؛ بدون آن
+خط‌های جدید نادیده گرفته می‌شوند. مقدارهای ممکن \cargv{left}، \cargv{center} و
+\cargv{right} هستند.
+\begin{example}
+\tikz{\node[draw, align=left]
+  (0, 0) {Some more\\ text};}
+\tikz{\node[draw, align=center]
+  (0, 0) {Even more \\ text};}
+\end{example}
+
+وقتی گره‌ها در امتداد مسیر قرار می‌گیرند، می‌توان موقعیتشان را با کلید \cargv{anchor}
+تنظیم کرد. مقدار آن نقطه‌ای روی مرز گره است که باید روی نقطهٔ مفروض در مسیر لنگر شود.
+\begin{example}
+\tikz{\draw
+  (0, 0) node[anchor=south] {A}
+  -- node[anchor=north west] {B}
+  (1, 1) node[anchor=135] {C};
+}
+\end{example}
+استفاده از فرمان‌های نسبی، مانند \cargv{left} یا \cargv{above right}، برای این منظور
+معمولاً به کد خواناتری می‌انجامد، هرچند چندان قدرتمند نیستند.
+\begin{example}
+\tikz{\draw
+  (0, 0) node[above] {A}
+  -- node[below right] {B}
+  (1, 1) node[right] {C};
+}
+\end{example}
+
+همهٔ این گزینه‌ها را می‌توان آزادانه با هم ترکیب کرد، اما مشخصات سبک حاصل ممکن است بلند
+شود. برای پرهیز از تایپ دوبارهٔ آن برای گره‌ها یا مسیرهای فراوان می‌توانید سبک‌های جدید
+تعریف کنید. برخی سبک‌های از پیش تعریف‌شده هم از قبل هست. برای مثال سبک \cargv{help lines}
+رنگ خط‌ها را خاکستری و کمی نازک‌تر می‌کند، که برای کشیدن شبکه‌های هم‌ترازی هنگام ساختن
+تصاویر خودتان مفید است.
+\begin{example}
+\begin{tikzpicture}
+  \draw[help lines]
+    (0, 0) grid (3,3);
+  \draw (1, 1) -- (3,2);
+  \draw (1.5, 2.5)
+    circle[radius=0.5];
+\end{tikzpicture}
+\end{example}
+برای تعریف سبک خودتان، کلیدی به شکل \cargv{\carg{name}/.style=\carg{options}} را به
+گزینه‌های محیط یا فرمان \TikZ{} بدهید.
+\begin{example}[vertical_mode, examplewidth=0.7\linewidth]
+\begin{tikzpicture}[
+  my line/.style={dotted, ultra thick},
+  my node/.style={draw, circle},
+]
+  \draw[my line] (0, 0) -- (3, 1);
+  \node[my node] at (4, 0.5) {A};
+\end{tikzpicture}
+\end{example}
+اگر می‌خواهید برخی سبک‌ها را سراسری تنظیم کنید، می‌توانید از فرمان \csi{tikzset} هم استفاده
+کنید.
+\begin{example}
+\tikzset{
+  red style/.style={draw=red},
+}
+\tikz{\draw[red style]
+  (0, 0) -- (1, 1) -- (2, 0);}
+\tikz{\node[red style]
+  at (0, 0) {Red node};}
+\end{example}
+اگر می‌خواهید از مشخص‌کردن سبک برای هر گره یا مسیر درون یک تصویر \TikZ{} پرهیز کنید،
+می‌توانید سبک‌های ویژهٔ \cargv{every node} و \cargv{every path} را تنظیم کنید تا همه را
+یک‌جا تغییر دهند.
+\begin{example}
+\begin{tikzpicture}[
+  every path/.style={
+    ultra thick, dotted},
+  every node/.style={
+    circle, draw=red},
+]
+  \draw (0, 0) -- (3, 1);
+  \node at (4, 0.5) {A};
+\end{tikzpicture}
+\end{example}
+
+\section{مختصات}
+
+تاکنون همیشه از یکای پیش‌فرض سانتی‌متر برای مشخص‌کردن مختصات استفاده کرده‌ایم. اما می‌توان
+از هر بُعد \LaTeX{} (برای جزئیات \autoref{sec:dimensions} را ببینید) استفاده کرد.
+\begin{example}
+\tikz{\draw (0, 0)
+  -- (1in, 1pt);}
+\tikz{\draw (0, 0)
+  -- (1dd, 1em);}
+\end{example}
+
+همچنین می‌توان با کلید \cargv{scale} مقیاس اندازه‌گیری فاصله‌ها را تغییر داد. این وقتی مفید
+است که ببینید تصویرتان پس از کشیدن بیش از حد بزرگ یا کوچک است، یا وقتی دستگاه مختصات
+شهودی‌ای وجود دارد (مثلاً هنگام رسم نمودار تابع).
+\begin{example}
+\tikz[scale=2]{\draw
+  (0, 0) -- (1, 1);}
+\tikz{\draw (0, 0) -- (2, 2);}
+\end{example}
+می‌توانید \cargv{xscale} و \cargv{yscale} را هم جداگانه مشخص کنید.
+
+هنگام مشخص‌کردن مقیاس می‌توانید از عمل‌های حسابی ساده استفاده کنید. برای مثال برای
+تغییر مقدارهای بی‌بُعد به اینچ می‌توانید \ltx{scale=1in/1cm} بدهید.
+\begin{example}
+\tikz[scale=1in/1cm]{\draw
+  (0, 0) -- (1, 0.5);}
+\tikz[scale=1em/1cm]{\draw
+  (0, 0) -- (1, 0.5);}
+\end{example}
+به یاد داشته باشید که مختصات دارای بُعد هم مقیاس می‌شوند، که ممکن است پیامدهای ناخواسته
+داشته باشد. راه مقاوم‌تر تغییر مقدارهای بی‌بُعد کلیدهای \cargv{x} و \cargv{y} است.
+\begin{example}
+\tikz[x=1in, y=1in]{\draw
+  (0, 0) -- (1, 0.5);}
+\tikz[x=1em, y=10ex]{\draw
+  (0, 0) -- (1, 0.5);}
+\end{example}
+
+در واقع می‌توانید هنگام کشیدن تصویر مختصات سه‌بعدی مشخص کنید. به‌طور پیش‌فرض مختصات سوم
+به‌صورت برداری تفسیر می‌شود که \(45\) درجه به پایین-چپ اشاره می‌کند و کمی کوتاه‌تر
+است.\footnote{به‌طور رسمی \((0, 0, 1)\) همان \((-0.385, -0.385)\) است.}
+این اثر یک تصویر موازی (یا آکسونومتریک) را می‌دهد.
+\begin{example}[vertical_mode, examplewidth=0.85\linewidth]
+\begin{tikzpicture}[scale=2]
+  \draw (0, 0, 0) -- (0, 0, 1) -- (0, 1, 1) --
+    (0, 1, 0) -- cycle;
+  \draw (1, 0, 0) -- (1, 0, 1) -- (1, 1, 1) --
+    (1, 1, 0) -- cycle;
+  \draw (0, 0, 0) -- (1, 0, 0) (0, 0, 1) -- (1, 0, 1)
+    (0, 1, 1) -- (1, 1, 1) (1, 1, 0) -- (0, 1, 0);
+\end{tikzpicture}
+\end{example}
+طول و جهت را می‌توان با کلید \cargv{z} تغییر داد.
+
+گاهی ممکن است مشخص‌کردن مسیر با مختصات نسبت به نقطهٔ قبلی به جای مختصات مطلق آسان‌تر
+باشد. برای این کار \ltx{++} را پیش از مختصات بگذارید، که به‌صورت نقطهٔ مشخص‌شدهٔ قبلی
+به‌علاوهٔ این بردار تفسیر می‌شود.
+\begin{example}
+\begin{tikzpicture}[scale=2]
+  \draw (0, 0) -- ++(0, 1) --
+    ++(1, 0) -- ++(0, -1) --
+    cycle;
+  \draw (1.5, 0) -- ++(0, 1) --
+    ++(1, 0) -- ++(0, -1) --
+    cycle;
+\end{tikzpicture}
+\end{example}
+
+مقیاس‌گذاری تنها تبدیلی نیست که می‌توان به نقطه‌ها اعمال کرد. می‌توان چرخاند، جابه‌جا کرد یا
+با مشخص‌کردن ماتریس یک تبدیل خطی دلخواه اعمال کرد. برای شرح مفصل مستندات را ببینید.
+\begin{example}
+\begin{tikzpicture}[rotate=45]
+  \draw (0, 0) -- (0, 1) --
+    (1, 1) -- (1, 0) -- cycle;
+\end{tikzpicture}
+\end{example}
+می‌توان تبدیل‌ها را به یک فرمان تکی هم اعمال کرد.
+\begin{example}
+\begin{tikzpicture}
+  \draw (0, 0) -- (1, 1);
+  \draw[red, xshift=1cm]
+    (0, 0) -- (1, 1);
+\end{tikzpicture}
+\end{example}
+اگر می‌خواهید یک تبدیل یکسان را به بیش از یک فرمان درون همان تصویر اعمال کنید، می‌توانید
+از محیط \ei{scope} استفاده کنید. این به‌ویژه وقتی مفید است که تصویر شما از بیش از یک
+زیرتصویر ساخته شده باشد که هر کدام کم‌وبیش مستقل‌اند.
+\begin{example}[vertical_mode, examplewidth=0.7\linewidth]
+\begin{tikzpicture}
+  \begin{scope}[rotate=45]
+    \draw (0, 0) rectangle (1, 1);
+    \draw (0, 0) -- (1, 1);
+  \end{scope}
+  \begin{scope}[xshift=2cm]
+    \draw (0.5, 0.5) circle [radius=0.5];
+    \draw (0, 0) -- (1, 1);
+  \end{scope}
+\end{tikzpicture}
+\end{example}
+
+وقتی تصاویر \TikZ{} درون متن قرار می‌گیرند، انتهای پایینشان روی خط پایهٔ متن می‌نشیند.
+اگر می‌خواهید این را تغییر دهید، می‌توانید از کلید \cargv{baseline} برای تنظیم مختصات
+\(y\) که خط پایه باید در آن باشد استفاده کنید. اگر موقعیتی مشخص نشود، پیش‌فرض \(0\) است.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+text \tikz{\draw (0, 0) circle [radius=1em];}
+text \tikz[baseline]{\draw
+  (0, 0) circle [radius=1em];}
+text \tikz[baseline=-0.5ex]{\draw
+  (0, 0) circle [radius=1em];} text
+\end{example}
+
+\section{استفادهٔ مجدد از تصویرها}
+
+گاهی ممکن است بخواهید همان تصویر را در چند جا درون تصویری بزرگ‌تر بکشید. هرچند می‌توانید
+از فرمان‌های شرح‌داده‌شده در \autoref{sec:simple_commands} استفاده کنید، این مشکل‌ساز است،
+چون تغییر جایگذاری یا سبکشان کار ساده‌ای نیست. \TikZ{} روش خود را برای تعریف تصویرهای
+کوچک‌تر دارد، به نام «pic». آن‌ها را می‌توان با دادن \cargv{\carg{name}/.pic=\carg{commands}}
+به محیط یا فرمان \TikZ{} ساخت و سپس با فراخوانی فرمان \csi{pic} به کار برد. نمونه‌ای در
+\autoref{lst:pics} آمده است.
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.9\linewidth]
+\begin{tikzpicture}[
+  heart/.pic={
+    \draw (0,0) .. controls (-1, 0.7) and (-0.2, 1.7)
+    .. (0, 1) .. controls  (0.2, 1.7) and (1, 0.7)
+    .. (0, 0);
+  },
+]
+  \pic at (0, 0) {heart};
+  \pic[red] at (1, 1) {heart};
+
+  \begin{scope}[xshift=2cm, every pic/.style={scale=0.2}]
+    \draw (0, 0) pic {heart} -- (1, 1) pic {heart} --
+      (0, 1) pic {heart} -- (1, 0) pic {heart} -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{example}
+  \caption{مثالی از استفادهٔ pic‌ها در \TikZ{}.}\label{lst:pics}
+\end{listing}
+
+اگر خود را در حال تکرار فرمان‌های ساده فراوان (برای مثال کشیدن خط‌های مقیاس روی یک محور)
+یافتید، می‌توانید کدتان را با استفاده از فرمان \csi{foreach} ساده کنید. این فرمان فرمان
+ترسیم را برای هر مقدار در یک فهرست تکرار می‌کند، تا بتوانید کد تکرارشونده را یک بار بنویسید
+و فقط لازم باشد بخش‌های مهم را تغییر دهید.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\begin{tikzpicture}
+  \draw (0, 0) circle[radius=1cm];
+  \foreach \i in {0, 60, 120, 180, 240, 300} {
+    \draw (0, 0) -- (\i: 1);
+    \fill (\i: 1) circle[radius=0.1cm];
+  }
+\end{tikzpicture}
+\end{example}
+اگر مقدارهای شما دنبالهٔ حسابی ساده‌ای هستند، فقط کافی است دو مقدار اول و آخرین مقدار را
+بدهید و بقیه را با سه نقطه جایگزین کنید.
+\begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+\begin{tikzpicture}
+  \draw (0, 0) circle[radius=1cm];
+  \foreach \i in {0, 20, ..., 340} {
+    \draw (0, 0) -- (\i: 1);
+    \fill (\i: 1) circle[radius=0.1cm];
+  }
+\end{tikzpicture}
+\end{example}
+می‌توانید با جداکردن بخش‌های متناظر با \ltx{/} روی جفت‌ها هم تکرار کنید.
+\begin{example}
+\begin{tikzpicture}
+  \foreach \i/\j in {0/a,
+    1/b, 2/c, 3/d} {
+    \node[draw] at (\i, 0) {\j};
+  }
+\end{tikzpicture}
+\end{example}
+
+\section{کتابخانه‌ها}
+
+\pai{pgf} و \TikZ{} به \LaTeX{} وابسته نیستند. در واقع می‌توان آن‌ها را با هر سامانهٔ مبتنی
+بر \TeX{} یا حتی با خود \TeX{} به کار برد. به همین دلیل \TikZ{} سامانهٔ افزونهٔ خود را دارد
+که از فرمان \cs{usepackage} در \LaTeX{} استفاده نمی‌کند. افزونه‌های \TikZ{} کتابخانه نام
+دارند و می‌توان با فرمان \csi{usetikzlibrary} که فهرستی از کتابخانه‌ها با جداکنندهٔ ویرگول
+می‌گیرد بارگذاری‌شان کرد.
+
+برای مثال اگر قصد دارید مسئله‌های هندسی بکشید، اغلب خود را در جست‌وجوی محل برخورد اشیا
+می‌یابید. هرچند می‌توانید مختصات دقیقشان را دستی محاسبه کنید، کتابخانهٔ
+\cargv{intersections} این کار را برایتان انجام می‌دهد. نمونه‌ای در
+\autoref{lst:intersections} آمده است.
+
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+%!showbegin !hide
+% In preamble
+\usetikzlibrary{intersections}
+% ...
+%!showend !hide
+
+\begin{tikzpicture}
+  \draw[name path=O] (0, 0) circle [radius=1];
+  \draw[name path=L] (-2, -1.5) -- (3, 1);
+
+  \fill[red, name intersections={of=O and L}]
+    (intersection-1) circle[radius=2pt]
+    (intersection-2) circle[radius=2pt];
+\end{tikzpicture}
+\end{example}
+  \caption{مثالی از استفادهٔ کتابخانهٔ \cargv{intersections}.}\label{lst:intersections}
+\end{listing}
+
+کتابخانه‌های دیگر شمار شکل‌های موجود را گسترش می‌دهند. برای مثال کتابخانهٔ
+\cargv{arrows.meta} اگر نوک پیکان کلاسیک را دوست ندارید، نوک‌های پیکان اضافی فراوانی تعریف
+می‌کند. برخی در \autoref{lst:arrows.meta} نشان داده شده‌اند.
+
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+%!showbegin !hide
+% In preamble
+\usetikzlibrary{arrows.meta}
+% ...
+%!showend !hide
+
+\tikzset{every path/.style={ultra thick}} %!hide2
+\tikz{\draw[->] (0, 0) -- (1, 1);}
+\tikz{\draw[-{Circle}] (0, 0) -- (1, 1);}
+\tikz{\draw[-{Stealth}] (0, 0) -- (1, 1);}
+\tikz{\draw[-{Stealth[round]}] (0, 0) -- (1, 1);}
+\tikz{\draw[-{Diamond[open]}] (0, 0) -- (1, 1);}
+\end{example}
+  \caption{برخی نوک‌های پیکان تعریف‌شده در کتابخانهٔ \cargv{arrows.meta}.}\label{lst:arrows.meta}
+\end{listing}
+
+می‌توانید محاسبات اضافی روی مختصات موجود انجام دهید. کتابخانهٔ \cargv{calc} با احاطه‌کردن
+آن‌ها درون نمادهای \verb|$| این امکان را به شما می‌دهد. نمونه‌ای در \autoref{lst:calc} آمده
+است.
+
+\begin{listing}
+  \begin{example}[vertical_mode, examplewidth=0.8\linewidth]
+%!showbegin !hide
+% In preamble
+\usetikzlibrary{calc}
+% ...
+%!showend !hide
+
+\begin{tikzpicture}
+  \coordinate (A) at (1, -1);
+  \coordinate (B) at (0, 1);
+  \draw[red, ->] (0, 0) -- node[above] {\(A\)} (A);
+  \draw[blue, ->] (0, 0) -- node[left] {\(B\)} (B);
+  \draw[green, ->] (0, 0) --
+      node[below right] {\(A+2B\)} ($(A)+2*(B)$);
+\end{tikzpicture}
+\end{example}
+  \caption{مثالی از استفادهٔ کتابخانهٔ \cargv{calc}.}\label{lst:calc}
+\end{listing}
+
+اگر در نوشتارتان کد \TikZ{} فراوانی دارید، ممکن است متوجه شوید کامپایل آن بسیار بیشتر
+طول می‌کشد. دلیلش این است که \TikZ{} هر تصویر را در هر گذر \LaTeX{} دوباره می‌کشد. اگر این
+آزاردهنده شد، می‌توانید تصاویرتان را در پرونده‌های بیرونی نگه دارید و در اجراهای بعدی دوباره
+به کار ببرید. برای این کار ساده کد زیر را در مقدمه‌تان بگذارید.
+\begin{minted}{latex}
+\usetikzlibrary{external}
+\tikzexternalize
+\end{minted}
+این روش محدودیت‌هایی دارد، اما باید برای بیشتر کاربردها کافی باشد. اگر مشکل پیش آمد در
+مستندات دربارهٔ آن بخوانید.
+
+این‌ها تنها کتابخانه‌ها نیستند---شکل‌های گرهٔ اضافی، چشم‌انداز سه‌بعدی واقعی، ماتریس‌ها،
+نقشه‌های ذهنی و بسیار بیشتر هم هست. بیشتر آن‌ها در مستندات بستهٔ \pai*{pgf} شرح داده شده‌اند.
+اگر راه‌حل مشکلتان را اینجا نیافتید آن را ببینید.

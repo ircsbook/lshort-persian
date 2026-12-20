@@ -34,6 +34,14 @@ jobs:
             biber python3-pygments make \
             fonts-hosny-amiri fonts-vazirmatn
 
+      # src/ asks for "Source Sans Pro"; TeX Live 2026 only ships "Source Sans 3".
+      - name: Install Source Sans Pro
+        run: |
+          curl -sL -o /tmp/ssp.zip "https://github.com/adobe-fonts/source-sans/releases/download/2.045R-ro%2F1.095R-it/source-sans-pro-2.045R-ro-1.095R-it.zip"
+          sudo mkdir -p /usr/share/fonts/source-sans-pro
+          sudo unzip -qj /tmp/ssp.zip '*/OTF/SourceSansPro-*.otf' -d /usr/share/fonts/source-sans-pro
+          sudo fc-cache -f
+
       - name: Check TeX Live version
         run: |
           xelatex --version
